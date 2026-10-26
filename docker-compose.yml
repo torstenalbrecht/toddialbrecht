@@ -1,0 +1,9 @@
+services:
+  portfolio::
+    image: nginx:alpine
+    container_name: portfolio
+    restart: always
+    volumes:
+      - /data/sites/torstenalbrecht/site:/usr/share/nginx/html:ro
+    ports:
+      - "127.0.0.1:3005:80"
