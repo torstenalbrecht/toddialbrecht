@@ -18,6 +18,7 @@
     --afd: #90286B;
     --kudo: #F58301;
     --bike: #5A1A43;
+    --hs: #201A1E;
     --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
     --font-sans: 'IBM Plex Sans', -apple-system, Segoe UI, sans-serif;
     --font-mono: 'IBM Plex Mono', 'SFMono-Regular', Consolas, monospace;
@@ -474,7 +475,7 @@
     margin:0 0 8px;
   }
   footer p{margin:0;color:var(--ink-soft);font-size:0.92rem;}
-  footer .contact-links{display:flex;gap:18px;font-size:0.9rem;}
+  footer .contact-links{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:0.9rem;}
   footer .contact-links a{text-decoration:underline;text-underline-offset:3px;}
   .fineprint{
     margin-top:26px;
@@ -549,6 +550,19 @@
   }
   @media (max-width:520px){ .skills{grid-template-columns:1fr;} }
 
+  .tab.hs .chip{background:var(--hs);border:1px solid var(--ink-soft);}
+  .hs-accent{background:var(--hs);}
+  .hs-mock{background:#F4F3F4;padding:20px;color:#201A1E;}
+  .hs-entry{background:#fff;border:1px solid #DCD8DB;border-left:3px solid #90286B;border-radius:2px;padding:14px 16px;}
+  .hs-meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-family:var(--font-mono);font-size:0.7rem;color:#6B6468;margin-bottom:8px;}
+  .hs-entry blockquote{margin:0 0 10px;font-family:var(--font-serif);font-size:0.98rem;color:#201A1E;background:#FFF1DF;padding:6px 10px;border-radius:2px;}
+  .hs-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;}
+  .hs-tags span{font-size:0.72rem;padding:2px 8px;border:1px solid #DCD8DB;border-radius:2px;}
+  .hs-hash{font-family:var(--font-mono);font-size:0.68rem;color:#6B6468;}
+  .hs-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap;}
+  .hs-btn{font-size:0.78rem;padding:7px 12px;border:1px solid #201A1E;border-radius:2px;}
+  .hs-btn.primary{background:#90286B;border-color:#90286B;color:#fff;}
+
   @media (max-width:760px){
     .hero{grid-template-columns:1fr;}
     .panel-grid{grid-template-columns:1fr;}
@@ -581,14 +595,15 @@
       <div class="row"><span><span class="dot"></span>AfD-Monitor</span><span>active dev</span></div>
       <div class="row"><span><span class="dot"></span>Kudo Cards</span><span>active dev</span></div>
       <div class="row"><span><span class="dot"></span>Bikepacking-Planer</span><span>in use</span></div>
-      <div class="row"><span>Infra</span><span>Hetzner · Docker · Cloudflare Tunnel</span></div>
+      <div class="row"><span><span class="dot"></span>HateShield</span><span>active dev</span></div>
+      <div class="row"><span>Infra</span><span>Docker · Cloudflare Tunnel</span></div>
     </div>
   </section>
 
   <section class="projects" id="projekte">
     <div class="section-head">
       <h2>Ausgewählte Projekte</h2>
-      <span>4 von mehreren</span>
+      <span>5 von mehreren</span>
     </div>
 
     <div class="tabs" role="tablist">
@@ -603,6 +618,9 @@
       </button>
       <button class="tab bike" role="tab" aria-selected="false" id="tab-bike" aria-controls="panel-bike" onclick="showPanel('bike')">
         <span class="chip"></span>Bikepacking-Planer
+      </button>
+      <button class="tab hs" role="tab" aria-selected="false" id="tab-hs" aria-controls="panel-hs" onclick="showPanel('hs')">
+        <span class="chip"></span>HateShield
       </button>
     </div>
 
@@ -628,7 +646,7 @@
             <ul>
               <li><b>Rolle</b> — Konzept, Architektur, Entwicklung, Betrieb</li>
               <li><b>Besonderheit</b> — vollständiges eigenes Design-System</li>
-              <li><b>Deployment</b> — Hetzner, containerisiert</li>
+              <li><b>Deployment</b> — self-hosted, containerisiert</li>
               <li><b>Status</b> — im produktiven Einsatz, laufend erweitert</li>
             </ul>
           </div>
@@ -810,6 +828,50 @@
         </div>
       </div>
 
+      <!-- HATESHIELD -->
+      <div class="panel" id="panel-hs" role="tabpanel" aria-labelledby="tab-hs">
+        <div class="panel-head">
+          <div>
+            <div class="accent-bar hs-accent"></div>
+            <h3>HateShield</h3>
+            <p class="tagline">Erste Hilfe bei Hass, Mobbing und Hetze im Netz — damit Betroffene wissen, was jetzt zu tun ist, und Beweise sichern, bevor sie gelöscht werden.</p>
+          </div>
+          <span class="status-pill">active dev</span>
+        </div>
+
+        <div class="panel-grid">
+          <div>
+            <p>Wer online angegriffen wird, steht oft allein da: Der Beitrag kann jederzeit verschwinden, und niemand sagt einem, ob und wie man ihn melden oder anzeigen kann. HateShield setzt genau dort an. Herzstück ist ein Beweis-Protokoll: Vorfälle mit Plattform, Datum, Link, Wortlaut und Screenshots erfassen und mit einem Klick als geordnetes PDF für Polizei, Anwält:innen oder Schule exportieren.</p>
+            <p>Jeder Screenshot erhält einen SHA-256-Prüfwert, damit sich später belegen lässt, dass er nicht verändert wurde. Alle Daten bleiben ausschließlich im Browser der Betroffenen — kein Konto, kein Server, der etwas speichert. Als Nächstes folgt ein Assistent, der in drei Fragen zu den passenden Schritten und Anlaufstellen führt.</p>
+          </div>
+          <div>
+            <ul>
+              <li><b>Rolle</b> — Idee, Konzept, Entwicklung, Betrieb</li>
+              <li><b>Prinzip</b> — Daten verlassen nie das Gerät der Betroffenen</li>
+              <li><b>Sicherheit</b> — strikte Content-Security-Policy, keine externen Ressourcen</li>
+              <li><b>Status</b> — Beweis-Protokoll fertig, Assistent in Arbeit</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mock-frame">
+          <div class="mock-bar"><div class="dots"><i></i><i></i><i></i></div>hateshield.org/protokoll</div>
+          <div class="mock-body hs-mock">
+            <div class="hs-entry">
+              <div class="hs-meta"><span>Vorfall 3 · Instagram · Kommentar</span><span>gesichert 14.10.2026, 21:07</span></div>
+              <blockquote>„[Wortlaut des Kommentars, unverändert übernommen]"</blockquote>
+              <div class="hs-tags"><span>Beleidigung</span><span>Bedrohung</span><span>gemeldet: ja</span></div>
+              <div class="hs-hash">screenshot_03.png · SHA-256 9f2c…e41a</div>
+            </div>
+            <div class="hs-actions"><span class="hs-btn">Vorfall hinzufügen</span><span class="hs-btn primary">PDF für Anzeige erstellen</span></div>
+          </div>
+        </div>
+
+        <div class="panel-footer">
+          <a class="btn primary" href="https://hateshield.org">Live-Demo ansehen</a>
+        </div>
+      </div>
+
     </div>
   </section>
 
@@ -837,7 +899,7 @@
       <ol class="timeline">
         <li class="now">
           <div class="when">Mai 2026 – heute</div>
-          <div class="what"><h3>Product Owner</h3><div class="org">Agila Haustierversicherung AG, Hannover</div>
+          <div class="what"><h3>Product Owner</h3><div class="org">Versicherungsunternehmen, Hannover</div>
           <p>Technische Verantwortung und Weiterentwicklung der Antragsstrecke, Koordination der Entwickler, Ressourcen- und Quartalsplanung.</p></div>
         </li>
         <li>
