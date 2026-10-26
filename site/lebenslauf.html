@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lebenslauf Torsten Albrecht</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+  :root{
+    --ink:#201A1E; --ink-soft:#5E585C; --paper:#FFFFFF; --grey:#EAEAEA;
+    --line:rgba(32,26,30,0.13); --magenta:#90286B; --orange:#F58301;
+    --serif:'Source Serif 4', Georgia, serif;
+    --sans:'IBM Plex Sans', -apple-system, 'Segoe UI', sans-serif;
+    --mono:'IBM Plex Mono', Consolas, monospace;
+  }
+  @page{size:A4;margin:0;}
+  *{box-sizing:border-box;}
+  html,body{margin:0;background:#D9D6D8;}
+  body{font-family:var(--sans);color:var(--ink);font-size:8.9pt;line-height:1.4;-webkit-font-smoothing:antialiased;}
+  .page{
+    width:210mm;min-height:297mm;margin:12mm auto;background:var(--paper);
+    display:grid;grid-template-columns:62mm 1fr;box-shadow:0 4px 24px rgba(0,0,0,0.12);
+    position:relative;overflow:hidden;
+  }
+  .page::before{content:"";position:absolute;left:0;right:0;top:0;height:4mm;background:linear-gradient(90deg,var(--magenta) 0 70%,var(--orange) 70% 100%);}
+  aside{background:var(--grey);padding:16mm 8mm 12mm 10mm;}
+  main{padding:16mm 13mm 12mm 11mm;}
+
+  h1{font-family:var(--serif);font-weight:500;font-size:24pt;line-height:1.05;margin:0 0 3mm;}
+  .role{font-family:var(--mono);font-size:8.4pt;color:var(--magenta);letter-spacing:0.02em;margin-bottom:7mm;}
+  .purpose{font-family:var(--serif);font-size:11pt;line-height:1.32;border-left:2.5px solid var(--magenta);padding-left:4mm;margin:0 0 9mm;}
+
+  aside h2, main h2{
+    font-family:var(--mono);font-weight:500;font-size:7.8pt;letter-spacing:0.08em;text-transform:uppercase;
+    color:var(--ink-soft);margin:0 0 3mm;padding-bottom:1.6mm;border-bottom:1px solid var(--line);
+  }
+  aside section{margin-bottom:6mm;}
+  aside p, aside li{font-size:8.1pt;}
+  aside ul{list-style:none;margin:0;padding:0;}
+  aside li{padding:1.1mm 0;border-bottom:1px solid var(--line);}
+  aside li:last-child{border-bottom:none;}
+  aside .k{display:block;font-weight:600;font-size:8.4pt;color:var(--ink);}
+  aside .v{color:var(--ink-soft);}
+  .contact a{color:var(--ink);text-decoration:none;}
+
+  main section{margin-bottom:6mm;}
+  .job{display:grid;grid-template-columns:25mm 1fr;gap:4mm;padding:2.2mm 0;border-bottom:1px solid var(--line);break-inside:avoid;}
+  .job:last-child{border-bottom:none;}
+  .when{font-family:var(--mono);font-size:7.8pt;color:var(--ink-soft);padding-top:1mm;}
+  .job h3{font-family:var(--serif);font-weight:500;font-size:11.5pt;margin:0;line-height:1.2;}
+  .org{font-size:8.6pt;font-weight:500;color:var(--magenta);margin:0.6mm 0 1.4mm;}
+  .job ul{margin:0;padding-left:3.6mm;}
+  .job li{margin:0.5mm 0;color:#3A3438;}
+  .job li::marker{color:var(--orange);}
+  .now .when{color:var(--orange);font-weight:500;}
+
+  .projects{display:grid;grid-template-columns:1fr 1fr;gap:3mm;}
+  .proj{background:#FAF7F9;border-top:2.5px solid var(--magenta);padding:2.6mm 3mm;break-inside:avoid;}
+  .proj:nth-child(even){border-top-color:var(--orange);}
+  .proj b{display:block;font-family:var(--serif);font-weight:500;font-size:10.5pt;}
+  .proj span{font-size:8.4pt;color:var(--ink-soft);}
+  .web{font-family:var(--mono);font-size:7.8pt;color:var(--ink-soft);margin-top:2.5mm;}
+
+  .page2{grid-template-columns:62mm 1fr;}
+  .page2 main{padding-top:16mm;}
+
+  @media print{
+    html,body{background:#fff;}
+    .page{margin:0;box-shadow:none;break-after:page;height:297mm;min-height:0;}
+    .page:last-child{break-after:auto;}
+  }
+  @media screen and (max-width:820px){
+    .page{width:auto;min-height:0;margin:0;grid-template-columns:1fr;}
+    aside{padding:12mm 6mm 6mm;}
+    main{padding:6mm;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= SEITE 1 ================= -->
+<div class="page">
+  <aside>
+    <h1>Torsten<br>Albrecht</h1>
+    <div class="role">Product Owner · IT-Leitung · Entwicklung</div>
+    <p class="purpose">„Ich möchte das Unmögliche versuchen, um zu zeigen, dass es machbar ist."</p>
+
+    <section class="contact">
+      <h2>Kontakt</h2>
+      <ul>
+        <li><span class="k">E-Mail</span><a href="mailto:kontakt@torstenalbrecht.com">kontakt@torstenalbrecht.com</a></li>
+        <li><span class="k">Telefon</span><span class="v">+49 511 3700 5283</span></li>
+        <li><span class="k">Web</span><a href="https://torstenalbrecht.com">torstenalbrecht.com</a></li>
+        <li><span class="k">Standort</span><span class="v">Hannover</span></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Kompetenzen</h2>
+      <ul>
+        <li><span class="k">Leadership &amp; Coaching</span><span class="v">Teamführung, Mitarbeitendenentwicklung, wertebasierte Führung, Moderation, Scrum Master, Kanban</span></li>
+        <li><span class="k">Projektmanagement</span><span class="v">Agile und Wasserfall-Projekte, Stakeholder-Kommunikation, Reporting an die Geschäftsführung</span></li>
+        <li><span class="k">Softwareentwicklung</span><span class="v">Python, React, Full Stack Development</span></li>
+        <li><span class="k">Datenbanken</span><span class="v">PostgreSQL, MariaDB</span></li>
+        <li><span class="k">DevOps &amp; Cloud</span><span class="v">Kubernetes, Docker, Git, CI/CD, Microsoft Azure, Amazon AWS</span></li>
+        <li><span class="k">Künstliche Intelligenz</span><span class="v">TensorFlow, LLMs, KI-gestützte Workflows, Data Science, Visualisierung</span></li>
+        <li><span class="k">Sonstiges</span><span class="v">IT-Operations, Netzwerk- &amp; Infrastruktur-Management</span></li>
+      </ul>
+    </section>
+
+  </aside>
+
+  <main>
+    <section>
+      <h2>Berufserfahrung</h2>
+
+      <div class="job now">
+        <div class="when">05/2026 – heute</div>
+        <div>
+          <h3>Product Owner</h3>
+          <div class="org">Agila Haustierversicherung AG, Hannover</div>
+          <ul>
+            <li>Technische Verantwortung und Weiterentwicklung der Antragsstrecke</li>
+            <li>Koordination der Entwickler und Ressourcenplanung</li>
+            <li>Planung der Quartale, Abstimmung von Erweiterungen mit den Product Ownern</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="job">
+        <div class="when">11/2023 – 04/2026</div>
+        <div>
+          <h3>Agile Master</h3>
+          <div class="org">HDI AG, Hannover</div>
+          <ul>
+            <li>Begleitung der agilen Transformation im Bereich Digital Workplace</li>
+            <li>Etablierung von Daily Stand-ups, Planungs-Sessions und Retrospektiven</li>
+            <li>Höhere Liefergeschwindigkeit und termingerechte Zusagen gegenüber Kunden</li>
+            <li>Führung nach Werten; Coaching von Mitarbeitenden und Führungskräften</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="job">
+        <div class="when">10/2022 – 10/2023</div>
+        <div>
+          <h3>IT-Projektmanager / Agile Coach</h3>
+          <div class="org">HDI AG, Hannover</div>
+          <ul>
+            <li>Leitung der Migration von SharePoint und lokalem Exchange in die Cloud; Projekt- und Meilensteinpläne, Stakeholder-Kommunikation</li>
+            <li>Neugestaltung der Netzwerkanbindung für Vertreter- und Niederlassungsbüros: mehr Sicherheit, geringere Kosten; Fortschrittsberichte an den Vorstand</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="job">
+        <div class="when">02/2019 – 09/2022</div>
+        <div>
+          <h3>Leiter IT-Operations</h3>
+          <div class="org">ÜSTRA, Hannover</div>
+          <ul>
+            <li>Disziplinarische und technische Verantwortung für 40 Mitarbeitende</li>
+            <li>Netzwerk- und Infrastrukturbetrieb in einer 24/7-kritischen Umgebung</li>
+            <li>Leitung von Software-Entwicklungs- und Datenanalyse-Aktivitäten</li>
+            <li>Projektleitung WLAN für Fahrgäste; Dienstleistermanagement und Auswahlprozesse</li>
+            <li>Transformation hin zu selbstorganisiertem Arbeiten und agiler Lieferung</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="job">
+        <div class="when">01/2017 – 01/2019</div>
+        <div>
+          <h3>Abteilungsleiter IT-Operations</h3>
+          <div class="org">Dirk Rossmann GmbH</div>
+          <ul>
+            <li>Führung von 20 Mitarbeitenden (disziplinarisch und technisch)</li>
+            <li>Verantwortung für Mainframe, Output-Management, Windows-Dienste, Anwendungsmanagement und Backup</li>
+            <li>Restrukturierung der Abteilung; Entwicklung von „Heartbeat" als einheitliches Liefermodell</li>
+            <li>Projektleitung DMS sowie Identity- &amp; Access-Management für 40.000 Mitarbeitende</li>
+          </ul>
+        </div>
+      </div>
+
+    </section>
+  </main>
+</div>
+
+<!-- ================= SEITE 2 ================= -->
+<div class="page page2">
+  <aside>
+    <section>
+      <h2>Ausbildung</h2>
+      <ul>
+        <li><span class="k">Lehre zum Chemielaboranten</span><span class="v">Karlsruhe · 1998 – 2002<br>Qualifikation: Chemielaborant</span></li>
+        <li><span class="k">University of Applied Sciences Karlsruhe</span><span class="v">1998 – 2002</span></li>
+        <li><span class="k">University of Applied Sciences Hannover</span><span class="v">2003 – 2005</span></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Zertifikate</h2>
+      <ul>
+        <li>Scrum.org — Scrum Master, Facilitation</li>
+        <li>Kanban — Kanban System Design</li>
+        <li>Management 3.0 — Foundation Workshop</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Engagement &amp; Ehrenamt</h2>
+      <ul>
+        <li>Betreiber von Tor-Middle-Services</li>
+        <li>Betreiber von Tor-Snowflake-Services</li>
+        <li>Kandidat für das Schöffenamt</li>
+        <li>Wahlhelfer</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Persönlich</h2>
+      <p>Ich setze mich aktiv gegen Hass und Aufwiegelung im Netz ein und stelle sichere Kommunikationskanäle für politisch Verfolgte bereit.</p>
+    </section>
+  </aside>
+
+  <main>
+    <section>
+      <h2>Berufserfahrung (Fortsetzung)</h2>
+
+      <div class="job">
+        <div class="when">04/2015 – 12/2016</div>
+        <div>
+          <h3>System Engineer</h3>
+          <div class="org">Dirk Rossmann GmbH</div>
+          <ul>
+            <li>Verantwortung für lokales Microsoft Exchange und Active Directory</li>
+            <li>Zusammenarbeit mit Microsoft an der Weiterentwicklung von Exchange Server 2016</li>
+            <li>Migrationstests zu Microsoft 365</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="job">
+        <div class="when">02/2015 – 03/2015</div>
+        <div>
+          <h3>Senior System Engineer</h3>
+          <div class="org">HMMM GmbH, Bremen</div>
+          <ul>
+            <li>Gesamtverantwortung für die lokalen Exchange-Systeme</li>
+            <li>Projektleitung Integration von macOS-Geräten in die Microsoft-Landschaft</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="job">
+        <div class="when">08/2009 – 01/2015</div>
+        <div>
+          <h3>Senior System Engineer</h3>
+          <div class="org">affilinet GmbH, Hannover</div>
+          <ul>
+            <li>Verwaltung des europaweiten Active Directory über sieben Standorte</li>
+            <li>Hauptverantwortlich für Exchange und den Betrieb der eigenen Rechenzentren inkl. Backup</li>
+            <li>Unterstützung von Software-Entwicklungsinitiativen</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="job">
+        <div class="when">03/2008 – 07/2009</div>
+        <div>
+          <h3>System Engineer</h3>
+          <div class="org">antispameurope GmbH, Hannover</div>
+          <ul>
+            <li>Aufbau und Erweiterung der Linux-Server- und Mailumgebung auf Basis von Postfix</li>
+            <li>Hauptverantwortung für lokale Exchange-Systeme</li>
+            <li>Front- und Back-End-Entwicklung; automatisierte Mail-Verschlüsselung</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="job">
+        <div class="when">10/2007 – 02/2008</div>
+        <div>
+          <h3>System Engineer</h3>
+          <div class="org">1&amp;1 Internet AG, Karlsruhe</div>
+          <ul>
+            <li>Pflege der Microsoft-Server-Landschaft und der weltweiten Exchange-Umgebung</li>
+            <li>Third-Level-Support</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Eigene Projekte</h2>
+      <div class="projects">
+        <div class="proj"><b>Vetilino</b><span>KI-gestützte Antragsstrecke für Tierversicherungen auf Basis mehrerer zusammenarbeitender Agenten</span></div>
+        <div class="proj"><b>AfD-Monitor</b><span>KI-unterstützte, quellentransparente Dokumentation parlamentarischer Aktivitäten</span></div>
+        <div class="proj"><b>Bikepacking-Planer</b><span>Renn- und Trainingsplaner mit Simulation, Wetter- und Versorgungsdaten sowie Smarttrainer-Anbindung</span></div>
+        <div class="proj"><b>Kudo Cards</b><span>Anerkennungskarten nach Management-3.0-Prinzipien, selbst betrieben inkl. eigenem Mailserver</span></div>
+      </div>
+      <div class="web">Details und Beispiele: torstenalbrecht.com</div>
+    </section>
+  </main>
+</div>
+
+</body>
+</html>

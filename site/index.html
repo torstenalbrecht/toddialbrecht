@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Torsten Albrecht — Entwickler</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+  :root{
+    --ink: #201A1E;
+    --ink-soft: #6B6468;
+    --paper: #FFFFFF;
+    --paper-dim: #EAEAEA;
+    --line: rgba(32,26,30,0.14);
+    --wire: #90286B;
+    --wire-soft: rgba(144,40,107,0.10);
+    --vetilino: #F58301;
+    --afd: #90286B;
+    --kudo: #F58301;
+    --bike: #5A1A43;
+    --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+    --font-sans: 'IBM Plex Sans', -apple-system, Segoe UI, sans-serif;
+    --font-mono: 'IBM Plex Mono', 'SFMono-Regular', Consolas, monospace;
+  }
+  :root:not([data-theme="light"]){
+    @media (prefers-color-scheme: dark){
+      --ink: #F5F3F4;
+      --ink-soft: #B9B3B7;
+      --paper: #201A1E;
+      --paper-dim: #2B242A;
+      --line: rgba(245,243,244,0.14);
+      --wire: #D97BB3;
+      --wire-soft: rgba(217,123,179,0.12);
+    }
+  }
+  :root[data-theme="dark"]{
+    --ink: #F5F3F4;
+    --ink-soft: #B9B3B7;
+    --paper: #201A1E;
+    --paper-dim: #2B242A;
+    --line: rgba(245,243,244,0.14);
+    --wire: #D97BB3;
+    --wire-soft: rgba(217,123,179,0.12);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--font-sans);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+  ::selection{background:var(--wire-soft);}
+
+  .wrap{
+    max-width:1080px;
+    margin:0 auto;
+    padding:0 clamp(20px,5vw,48px);
+  }
+
+  /* ---------- HEADER ---------- */
+  header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:28px clamp(20px,5vw,48px);
+    border-bottom:1px solid var(--line);
+  }
+  .mark{
+    font-family:var(--font-mono);
+    font-size:0.95rem;
+    letter-spacing:0.02em;
+  }
+  header nav{
+    display:flex;
+    gap:28px;
+    font-size:0.92rem;
+  }
+  header nav a{
+    text-decoration:none;
+    border-bottom:1px solid transparent;
+    padding-bottom:2px;
+    transition:border-color .15s ease;
+  }
+  header nav a:hover, header nav a:focus-visible{border-color:currentColor;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:clamp(56px,10vw,108px) 0 clamp(40px,7vw,72px);
+    display:grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap:48px;
+    align-items:end;
+  }
+  .hero h1{
+    font-family:var(--font-serif);
+    font-weight:500;
+    font-size:clamp(2.4rem,5.4vw,4.1rem);
+    line-height:1.05;
+    margin:0 0 22px;
+    max-width:14ch;
+  }
+  .hero p.lede{
+    font-size:1.08rem;
+    color:var(--ink-soft);
+    max-width:46ch;
+    margin:0;
+  }
+  .status{
+    font-family:var(--font-mono);
+    font-size:0.82rem;
+    color:var(--ink-soft);
+    border:1px solid var(--line);
+    border-radius:2px;
+    padding:16px 18px;
+    background:var(--paper-dim);
+  }
+  .status .row{
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    padding:5px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .status .row:last-child{border-bottom:none;}
+  .status .dot{
+    display:inline-block;
+    width:7px;height:7px;
+    border-radius:50%;
+    background:var(--wire);
+    margin-right:8px;
+    vertical-align:middle;
+  }
+
+  /* ---------- PROJECTS ---------- */
+  .projects{padding:clamp(32px,6vw,56px) 0 60px;}
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    border-bottom:1px solid var(--line);
+    padding-bottom:14px;
+    margin-bottom:28px;
+  }
+  .section-head h2{
+    font-family:var(--font-serif);
+    font-weight:500;
+    font-size:1.5rem;
+    margin:0;
+  }
+  .section-head span{
+    font-family:var(--font-mono);
+    font-size:0.8rem;
+    color:var(--ink-soft);
+  }
+
+  .tabs{
+    display:flex;
+    gap:8px;
+    margin-bottom:0;
+  }
+  .tab{
+    font-family:var(--font-sans);
+    font-size:0.95rem;
+    font-weight:500;
+    background:none;
+    border:1px solid var(--line);
+    border-bottom:none;
+    color:var(--ink-soft);
+    padding:12px 20px;
+    cursor:pointer;
+    border-radius:3px 3px 0 0;
+    position:relative;
+    top:1px;
+  }
+  .tab[aria-selected="true"]{
+    color:var(--ink);
+    background:var(--paper);
+    border-bottom:1px solid var(--paper);
+  }
+  .tab .chip{
+    display:inline-block;
+    width:8px;height:8px;
+    border-radius:50%;
+    margin-right:8px;
+    vertical-align:middle;
+  }
+  .tab.vet .chip{background:var(--vetilino);}
+  .tab.afd .chip{background:var(--afd);}
+  .tab.kudo .chip{background:var(--kudo);}
+
+  .panel-outer{
+    border:1px solid var(--line);
+    border-radius:0 3px 3px 3px;
+    padding:clamp(24px,4vw,44px);
+  }
+  .panel{display:none;}
+  .panel.active{display:block;}
+
+  .panel-head{
+    display:grid;
+    grid-template-columns: 1fr auto;
+    gap:24px;
+    align-items:start;
+    margin-bottom:24px;
+  }
+  .panel-head h3{
+    font-family:var(--font-serif);
+    font-weight:500;
+    font-size:1.9rem;
+    margin:0 0 8px;
+  }
+  .panel-head .tagline{
+    color:var(--ink-soft);
+    font-size:1rem;
+    max-width:52ch;
+    margin:0;
+  }
+  .accent-bar{width:44px;height:3px;border-radius:2px;margin-bottom:14px;}
+  .vet-accent{background:var(--vetilino);}
+  .afd-accent{background:var(--afd);}
+  .kudo-accent{background:var(--kudo);}
+
+  .status-pill{
+    font-family:var(--font-mono);
+    font-size:0.76rem;
+    padding:5px 10px;
+    border-radius:2px;
+    border:1px solid var(--line);
+    white-space:nowrap;
+    height:fit-content;
+  }
+
+  .panel-grid{
+    display:grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap:36px;
+  }
+  .panel-grid p{margin:0 0 14px;color:var(--ink-soft);}
+  .panel-grid ul{margin:0;padding-left:0;list-style:none;}
+  .panel-grid li{
+    padding:10px 0;
+    border-bottom:1px solid var(--line);
+    font-size:0.95rem;
+  }
+  .panel-grid li:last-child{border-bottom:none;}
+  .panel-grid li b{color:var(--ink);font-weight:600;}
+
+  .stack-label{
+    font-family:var(--font-mono);
+    font-size:0.78rem;
+    color:var(--ink-soft);
+    margin:22px 0 10px;
+  }
+  .stack-tags{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  .stack-tags span{
+    font-family:var(--font-mono);
+    font-size:0.78rem;
+    padding:5px 10px;
+    background:var(--paper-dim);
+    border:1px solid var(--line);
+    border-radius:2px;
+  }
+  .method-list{margin:0;padding-left:0;list-style:none;}
+  .method-list li{
+    padding:10px 0;
+    border-bottom:1px solid var(--line);
+    font-size:0.9rem;
+    color:var(--ink-soft);
+  }
+  .method-list li:last-child{border-bottom:none;}
+  .method-list li b{color:var(--ink);font-weight:600;}
+
+  .footer-stack{
+    margin-top:22px;
+    padding-top:22px;
+    border-top:1px solid var(--line);
+  }
+  .footer-stack .stack-label{margin:0 0 10px;}
+
+  .mock-frame{
+    margin-top:26px;
+    border:1px solid var(--line);
+    border-radius:3px;
+    overflow:hidden;
+  }
+  .mock-bar{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    padding:9px 12px;
+    background:var(--paper-dim);
+    border-bottom:1px solid var(--line);
+    font-family:var(--font-mono);
+    font-size:0.74rem;
+    color:var(--ink-soft);
+  }
+  .mock-bar .dots{display:flex;gap:5px;margin-right:8px;}
+  .mock-bar .dots i{width:7px;height:7px;border-radius:50%;background:var(--line);display:block;}
+  .mock-body{padding:0;}
+  .mock-body img{display:block;width:100%;height:auto;}
+
+  /* placeholder visual mocks built with CSS instead of images */
+  .vet-mock{
+    background: linear-gradient(180deg, #16302B 0%, #16302B 62px, #EEF2E9 62px, #EEF2E9 100%);
+    padding:0;
+    min-height:220px;
+    position:relative;
+  }
+  .vet-mock .topbar{
+    height:62px;
+    display:flex;
+    align-items:center;
+    padding:0 20px;
+    color:#EEF2E9;
+    font-family:var(--font-serif);
+    font-size:1rem;
+    justify-content:space-between;
+  }
+  .vet-mock .topbar .cta{
+    font-family:var(--font-mono);
+    font-size:0.72rem;
+    background:#D9694F;
+    color:#16302B;
+    padding:6px 12px;
+    border-radius:2px;
+  }
+  .vet-mock .body{
+    padding:22px 20px 26px;
+    color:#16302B;
+  }
+  .vet-mock .card{
+    background:#fff;
+    border:1px solid rgba(22,48,43,0.12);
+    border-radius:4px;
+    padding:16px;
+    max-width:340px;
+  }
+  .vet-mock .card .row{display:flex;justify-content:space-between;font-size:0.85rem;padding:6px 0;border-bottom:1px solid rgba(22,48,43,0.08);}
+  .vet-mock .card .row:last-child{border:none;}
+  .vet-mock .card .total{font-weight:600;color:#D9694F;}
+
+  .afd-mock{
+    background:#F5F6F8;
+    min-height:220px;
+    padding:20px;
+    color:#20293A;
+  }
+  .afd-mock .searchbar{
+    display:flex;
+    gap:8px;
+    margin-bottom:16px;
+  }
+  .afd-mock .searchbar input{
+    flex:1;
+    font-family:var(--font-mono);
+    font-size:0.8rem;
+    padding:8px 10px;
+    border:1px solid #C7CDDA;
+    border-radius:2px;
+    background:#fff;
+    color:#20293A;
+  }
+  .afd-mock .searchbar button{
+    font-family:var(--font-mono);
+    font-size:0.78rem;
+    padding:8px 14px;
+    background:var(--afd);
+    color:#fff;
+    border:none;
+    border-radius:2px;
+  }
+  .afd-mock .entry{
+    background:#fff;
+    border:1px solid #DDE1EA;
+    border-left:3px solid var(--afd);
+    border-radius:2px;
+    padding:12px 14px;
+    margin-bottom:10px;
+    font-size:0.84rem;
+  }
+  .afd-mock .entry .meta{
+    font-family:var(--font-mono);
+    font-size:0.7rem;
+    color:#6B7385;
+    margin-bottom:5px;
+  }
+
+  .kudo-mock{
+    background: linear-gradient(135deg, #FFF3E6 0%, #FDEFF6 100%);
+    min-height:220px;
+    padding:24px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+  }
+  .kudo-mock .card{
+    background:#fff;
+    border-radius:10px;
+    width:260px;
+    box-shadow:0 6px 20px rgba(32,26,30,0.12);
+    overflow:hidden;
+  }
+  .kudo-mock .card .banner{
+    background:var(--kudo);
+    color:#fff;
+    padding:16px;
+    font-family:var(--font-serif);
+    font-size:1.1rem;
+  }
+  .kudo-mock .card .body{
+    padding:16px;
+  }
+  .kudo-mock .card .lines span{
+    display:block;
+    height:8px;
+    background:#EEE;
+    border-radius:4px;
+    margin-bottom:8px;
+  }
+  .kudo-mock .card .lines span:nth-child(2){width:80%;}
+  .kudo-mock .card .lines span:nth-child(3){width:60%;}
+  .kudo-mock .card .footer{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:0 16px 16px;
+    font-family:var(--font-mono);
+    font-size:0.72rem;
+    color:var(--ink-soft);
+  }
+
+  .panel-footer{
+    display:flex;
+    gap:14px;
+    margin-top:26px;
+  }
+  .btn{
+    display:inline-block;
+    font-size:0.92rem;
+    font-weight:500;
+    padding:11px 20px;
+    border-radius:3px;
+    text-decoration:none;
+    border:1px solid var(--ink);
+  }
+  .btn.primary{background:var(--ink);color:var(--paper);}
+  .btn.ghost{color:var(--ink);}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    border-top:1px solid var(--line);
+    padding:36px clamp(20px,5vw,48px) 44px;
+  }
+  .footer-grid{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    flex-wrap:wrap;
+    gap:20px;
+  }
+  footer h4{
+    font-family:var(--font-serif);
+    font-weight:500;
+    font-size:1.4rem;
+    margin:0 0 8px;
+  }
+  footer p{margin:0;color:var(--ink-soft);font-size:0.92rem;}
+  footer .contact-links{display:flex;gap:18px;font-size:0.9rem;}
+  footer .contact-links a{text-decoration:underline;text-underline-offset:3px;}
+  .fineprint{
+    margin-top:26px;
+    font-family:var(--font-mono);
+    font-size:0.72rem;
+    color:var(--ink-soft);
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+
+  .tab.bike .chip{background:var(--bike);}
+  .bike-accent{background:var(--bike);}
+  .hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px;}
+  .tabs{flex-wrap:wrap;}
+
+  .bike-mock{background:#FBF8FA;padding:18px 20px 20px;}
+  .bike-mock svg{display:block;width:100%;height:120px;}
+  .bike-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px;}
+  .bike-stats div{background:#fff;border:1px solid #EAEAEA;border-radius:3px;padding:10px 12px;}
+  .bike-stats .k{display:block;font-family:var(--font-mono);font-size:0.68rem;color:#6B6468;}
+  .bike-stats .v{display:block;font-family:var(--font-serif);font-size:1.3rem;color:#201A1E;}
+  .bike-stats .v.small{font-size:0.9rem;padding-top:4px;color:#90286B;}
+
+  /* ---------- WERDEGANG ---------- */
+  .cv{padding:clamp(40px,7vw,72px) 0 64px;background:var(--paper);}
+  .cv-grid{display:grid;grid-template-columns:1fr 1.6fr;gap:clamp(28px,5vw,64px);}
+  .cv-intro{align-self:start;position:sticky;top:24px;}
+  .cv-intro blockquote{
+    margin:0 0 20px;padding:0 0 0 18px;border-left:3px solid var(--wire);
+    font-family:var(--font-serif);font-size:1.35rem;line-height:1.3;color:var(--ink);
+  }
+  .cv-intro p{color:var(--ink-soft);margin:0 0 24px;}
+  .cv-facts{display:grid;grid-template-columns:1fr;gap:0;margin-bottom:24px;border-top:1px solid var(--line);}
+  .cv-facts div{display:flex;align-items:baseline;gap:14px;padding:10px 0;border-bottom:1px solid var(--line);}
+  .cv-facts .n{font-family:var(--font-serif);font-size:1.6rem;color:var(--wire);min-width:4.2ch;}
+  .cv-facts .l{font-size:0.88rem;color:var(--ink-soft);}
+
+  .timeline{list-style:none;margin:0;padding:0;position:relative;}
+  .timeline::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:1px;background:var(--line);}
+  .timeline li{position:relative;padding:0 0 28px 34px;}
+  .timeline li::before{
+    content:"";position:absolute;left:2px;top:6px;width:11px;height:11px;border-radius:50%;
+    background:var(--paper);border:2px solid var(--wire);
+  }
+  .timeline li.now::before{background:var(--vetilino);border-color:var(--vetilino);}
+  .timeline li.earlier::before{border-color:var(--ink-soft);}
+  .timeline .when{font-family:var(--font-mono);font-size:0.78rem;color:var(--ink-soft);margin-bottom:4px;}
+  .timeline h3{font-family:var(--font-serif);font-weight:500;font-size:1.25rem;margin:0;}
+  .timeline .org{font-size:0.9rem;color:var(--wire);font-weight:500;margin:2px 0 8px;}
+  .timeline p{margin:0;color:var(--ink-soft);font-size:0.94rem;max-width:60ch;}
+
+  .skills{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:40px;}
+  .skill{background:var(--paper-dim);border-radius:3px;padding:18px;border-top:3px solid var(--wire);}
+  .skill:nth-child(even){border-top-color:var(--vetilino);}
+  .skill h4{margin:0 0 8px;font-size:0.98rem;font-weight:600;}
+  .skill p{margin:0;font-size:0.88rem;color:var(--ink-soft);}
+
+  .cv-bottom{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:36px;padding-top:28px;border-top:1px solid var(--line);}
+  .cv-bottom h4{font-family:var(--font-serif);font-weight:500;font-size:1.1rem;margin:0 0 10px;}
+  ul.plain{list-style:none;margin:0;padding:0;}
+  ul.plain li{font-size:0.9rem;color:var(--ink-soft);padding:6px 0;border-bottom:1px solid var(--line);}
+  ul.plain li:last-child{border-bottom:none;}
+
+  @media (max-width:860px){
+    .cv-grid{grid-template-columns:1fr;}
+    .cv-intro{position:static;}
+    .skills{grid-template-columns:repeat(2,1fr);}
+    .cv-bottom{grid-template-columns:1fr;}
+    .bike-stats{grid-template-columns:1fr;}
+  }
+  @media (max-width:520px){ .skills{grid-template-columns:1fr;} }
+
+  @media (max-width:760px){
+    .hero{grid-template-columns:1fr;}
+    .panel-grid{grid-template-columns:1fr;}
+    .panel-head{grid-template-columns:1fr;}
+    header nav{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="mark">torstenalbrecht.com</div>
+  <nav>
+    <a href="#projekte">Projekte</a>
+    <a href="#werdegang">Werdegang</a>
+    <a href="#kontakt">Kontakt</a>
+  </nav>
+</header>
+
+<div class="wrap">
+
+  <section class="hero">
+    <div>
+      <h1>Teams führen, Produkte verantworten, Systeme selbst bauen.</h1>
+      <p class="lede">Product Owner, ehemaliger Leiter IT-Operations und Entwickler. Fast zwei Jahrzehnte zwischen Rechenzentrum, Teamführung und eigenem Code — heute baue ich KI-gestützte Anwendungen vom Konzept bis zum Betrieb.</p>
+      <div class="hero-cta"><a class="btn primary" href="#werdegang">Werdegang ansehen</a><a class="btn ghost" href="lebenslauf.pdf">Lebenslauf (PDF)</a></div>
+    </div>
+    <div class="status">
+      <div class="row"><span><span class="dot"></span>Vetilino</span><span>production</span></div>
+      <div class="row"><span><span class="dot"></span>AfD-Monitor</span><span>active dev</span></div>
+      <div class="row"><span><span class="dot"></span>Kudo Cards</span><span>active dev</span></div>
+      <div class="row"><span><span class="dot"></span>Bikepacking-Planer</span><span>in use</span></div>
+      <div class="row"><span>Infra</span><span>Hetzner · Docker · Cloudflare Tunnel</span></div>
+    </div>
+  </section>
+
+  <section class="projects" id="projekte">
+    <div class="section-head">
+      <h2>Ausgewählte Projekte</h2>
+      <span>4 von mehreren</span>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab vet" role="tab" aria-selected="true" id="tab-vet" aria-controls="panel-vet" onclick="showPanel('vet')">
+        <span class="chip"></span>Vetilino
+      </button>
+      <button class="tab afd" role="tab" aria-selected="false" id="tab-afd" aria-controls="panel-afd" onclick="showPanel('afd')">
+        <span class="chip"></span>AfD-Monitor
+      </button>
+      <button class="tab kudo" role="tab" aria-selected="false" id="tab-kudo" aria-controls="panel-kudo" onclick="showPanel('kudo')">
+        <span class="chip"></span>Kudo Cards
+      </button>
+      <button class="tab bike" role="tab" aria-selected="false" id="tab-bike" aria-controls="panel-bike" onclick="showPanel('bike')">
+        <span class="chip"></span>Bikepacking-Planer
+      </button>
+    </div>
+
+    <div class="panel-outer">
+
+      <!-- VETILINO -->
+      <div class="panel active" id="panel-vet" role="tabpanel" aria-labelledby="tab-vet">
+        <div class="panel-head">
+          <div>
+            <div class="accent-bar vet-accent"></div>
+            <h3>Vetilino</h3>
+            <p class="tagline">Multi-Agent-KI-Plattform für Tierkrankenversicherung — vom Fragebogen bis zum unterschriftsreifen Tarif, ohne Sachbearbeiter dazwischen.</p>
+          </div>
+          <span class="status-pill">production</span>
+        </div>
+
+        <div class="panel-grid">
+          <div>
+            <p>Ein Nutzer beantwortet 15 Fragen zu seinem Tier — Rasse, Alter, Vorerkrankungen, Budget. Im Hintergrund arbeiten mehrere spezialisierte Agenten zusammen: einer führt das Gespräch, einer prüft das Risiko, einer kalkuliert den Tarif in Echtzeit. Das Ergebnis: ein individuelles Angebot in Sekunden statt Tagen.</p>
+            <p>Läuft in zwei Varianten parallel — eine schlanke Version mit direkter Tarifberechnung für schnelle Integrationen, und eine vollständige Version mit Login, E-Mail-Versand und echter Antragsstrecke.</p>
+          </div>
+          <div>
+            <ul>
+              <li><b>Rolle</b> — Konzept, Architektur, Entwicklung, Betrieb</li>
+              <li><b>Besonderheit</b> — vollständiges eigenes Design-System</li>
+              <li><b>Deployment</b> — Hetzner, containerisiert</li>
+              <li><b>Status</b> — im produktiven Einsatz, laufend erweitert</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mock-frame">
+          <div class="mock-bar"><div class="dots"><i></i><i></i><i></i></div>vetilino.app/antrag</div>
+          <div class="mock-body vet-mock">
+            <div class="topbar">
+              <span>Vetilino</span>
+              <span class="cta">Tarif anfragen</span>
+            </div>
+            <div class="body">
+              <div class="card">
+                <div class="row"><span>Hund · 3 Jahre · Mischling</span><span></span></div>
+                <div class="row"><span>Grundschutz</span><span>18,40 €/Monat</span></div>
+                <div class="row"><span>OP-Schutz</span><span>+ 9,90 €/Monat</span></div>
+                <div class="row total"><span>Monatsbeitrag</span><span>28,30 €</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-footer">
+          <a class="btn primary" href="#">Live-Demo ansehen</a>
+          <a class="btn ghost" href="#">Case Study lesen</a>
+        </div>
+      </div>
+
+      <!-- AFD-MONITOR -->
+      <div class="panel" id="panel-afd" role="tabpanel" aria-labelledby="tab-afd">
+        <div class="panel-head">
+          <div>
+            <div class="accent-bar afd-accent"></div>
+            <h3>AfD-Monitor</h3>
+            <p class="tagline">Ein durchsuchbares Archiv parlamentarischer Aktivität — Anträge, Reden und Abstimmungsverhalten, aufbereitet für Recherche und Öffentlichkeit.</p>
+          </div>
+          <span class="status-pill">active dev</span>
+        </div>
+
+        <div class="panel-grid">
+          <div>
+            <p>Öffentliche Parlamentsdaten sind vorhanden, aber verstreut und schwer auswertbar. AfD-Monitor sammelt Anträge, Reden und Abstimmungen aus Bundestag und Landtagen fortlaufend, macht sie durchsuch- und filterbar und stellt sie in einer neutralen, quellentransparenten Oberfläche bereit — als Werkzeug für Journalismus, Recherche und zivilgesellschaftliche Arbeit.</p>
+            <div class="stack-label">Methodik</div>
+            <ul class="method-list">
+              <li><b>Quellenprinzip</b> — jeder Eintrag verlinkt auf das amtliche Original: Plenarprotokoll, Drucksache oder Abstimmungsliste. Keine Aussage ohne Primärquelle.</li>
+              <li><b>Erfassung</b> — automatisierter, täglicher Abgleich mit den offenen Datenquellen von Bundestag und Landtagen; manuelle Stichprobenprüfung vor Veröffentlichung.</li>
+              <li><b>Einordnung</b> — Zitate und Abstimmungen werden unverändert wiedergegeben; Kommentierung und Bewertung sind sichtbar von der reinen Dokumentation getrennt.</li>
+              <li><b>Korrekturen</b> — Fehler werden offen vermerkt und mit Datum protokolliert, nicht stillschweigend geändert.</li>
+            </ul>
+          </div>
+          <div>
+            <ul>
+              <li><b>Rolle</b> — Konzept, Datenpipeline, Entwicklung</li>
+              <li><b>Zielgruppe</b> — Journalist:innen, Rechercheure, Öffentlichkeit</li>
+              <li><b>Prinzip</b> — jede Aussage mit Primärquelle verlinkt</li>
+              <li><b>Status</b> — in aktiver Entwicklung</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mock-frame">
+          <div class="mock-bar"><div class="dots"><i></i><i></i><i></i></div>afd-monitor.de/suche</div>
+          <div class="mock-body afd-mock">
+            <div class="searchbar">
+              <input type="text" value="Migration · Sachsen · 2026" readonly>
+              <button>Suchen</button>
+            </div>
+            <div class="entry">
+              <div class="meta">Landtag Sachsen · Plenarprotokoll · 12.03.2026</div>
+              Redebeitrag zum Antrag „Grenzkontrollen ausweiten" — Quelle: Landtag-Protokoll, S. 44
+            </div>
+            <div class="entry">
+              <div class="meta">Bundestag · Namentliche Abstimmung · 04.02.2026</div>
+              Abstimmungsverhalten zu Drucksache 20/xxxx — Quelle: Bundestag Open Data
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-footer">
+          <a class="btn primary" href="#">Live-Demo ansehen</a>
+        </div>
+      </div>
+
+      <!-- KUDO CARDS -->
+      <div class="panel" id="panel-kudo" role="tabpanel" aria-labelledby="tab-kudo">
+        <div class="panel-head">
+          <div>
+            <div class="accent-bar kudo-accent"></div>
+            <h3>Kudo Cards</h3>
+            <p class="tagline">Digitale Anerkennungskarten für Kolleg:innen — kurz, persönlich, per Mail verschickt, ohne Umweg über Slack-Kanäle oder Wall-of-Fame-Tools.</p>
+          </div>
+          <span class="status-pill">active dev</span>
+        </div>
+
+        <div class="panel-grid">
+          <div>
+            <p>Acht Kartenmotive nach Management-3.0-Prinzipien — von „Ich danke dir" bis „Gut gemacht" — jede mit eigenem Farbklima und Icon. Absender wählt eine Karte, schreibt eine kurze Nachricht, die Karte kommt direkt per Mail an. Kein Login, kein Konto, keine Sammlung persönlicher Daten über das Nötigste hinaus.</p>
+            <p>Bewusst reduziert auf genau eine Aufgabe: eine Karte schreiben und abschicken. Ein server-seitiges Captcha hält Spam-Versand fern, ohne dass Empfänger:innen etwas davon merken.</p>
+          </div>
+          <div>
+            <ul>
+              <li><b>Rolle</b> — Konzept, Design, Entwicklung, Mailinfrastruktur</li>
+              <li><b>Besonderheit</b> — eigener Mailserver statt Drittanbieter</li>
+              <li><b>Deployment</b> — zwei Container, self-hosted</li>
+              <li><b>Status</b> — in aktiver Entwicklung</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mock-frame">
+          <div class="mock-bar"><div class="dots"><i></i><i></i><i></i></div>kudocardsfrom.me</div>
+          <div class="mock-body kudo-mock">
+            <div class="card">
+              <div class="banner">Gut gemacht!</div>
+              <div class="body lines">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="footer">
+                <span>An: t.krause@team.de</span>
+                <span>Senden →</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-footer">
+          <a class="btn primary" href="#">Live-Demo ansehen</a>
+        </div>
+      </div>
+
+      <!-- BIKEPACKING-PLANER -->
+      <div class="panel" id="panel-bike" role="tabpanel" aria-labelledby="tab-bike">
+        <div class="panel-head">
+          <div>
+            <div class="accent-bar bike-accent"></div>
+            <h3>Bikepacking-Planer</h3>
+            <p class="tagline">Renn- und Trainingsplaner für Ultracycling — von der GPX-Strecke über Etappen, Schlaf und Versorgung bis zur Wahrscheinlichkeit, das Ziel in der geplanten Zeit zu erreichen.</p>
+          </div>
+          <span class="status-pill">in use</span>
+        </div>
+
+        <div class="panel-grid">
+          <div>
+            <p>Strecke wählen oder eigenen GPX-Track hochladen, Fahrerprofil hinterlegen — der Planer rechnet daraus einen Tag-für-Tag-Plan mit Etappen, Schlafstrategie und Schlafdefizit, Versorgungspunkten aus OpenStreetMap sowie Ernährung und Flüssigkeitsbedarf. Eine Monte-Carlo-Simulation spielt den Plan tausendfach mit historischem Wetter durch und zeigt, wo die echten Risiken liegen.</p>
+            <p>Dazu kommt der Trainingsteil: mehrwöchige Trainingspläne für Ultra-, Gravel- und Cyclocross-Ziele, KI-gestützte Wochenauswertung und ein Indoor-Modus, der Workouts direkt über Bluetooth auf dem Smarttrainer fährt. Mehrbenutzerfähig mit Passkey-Login und strikter Datentrennung.</p>
+          </div>
+          <div>
+            <ul>
+              <li><b>Rolle</b> — Idee, Modellierung, Entwicklung, Betrieb</li>
+              <li><b>Besonderheit</b> — Physik-, Wetter- und Schlafmodell in einer reproduzierbaren Simulation</li>
+              <li><b>Anlass</b> — Vorbereitung auf ein ~1.900-km-Bikepacking-Rennen</li>
+              <li><b>Status</b> — im eigenen Einsatz, laufend erweitert</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mock-frame">
+          <div class="mock-bar"><div class="dots"><i></i><i></i><i></i></div>bikepacking.torstenalbrecht.com/simulation</div>
+          <div class="mock-body bike-mock">
+            <svg viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0,100 L40,92 L80,95 L120,70 L150,78 L190,52 L230,64 L270,40 L310,58 L350,48 L390,72 L430,60 L470,82 L510,66 L550,88 L600,84 L600,120 L0,120 Z" fill="rgba(144,40,107,0.12)"/>
+              <path d="M0,100 L40,92 L80,95 L120,70 L150,78 L190,52 L230,64 L270,40 L310,58 L350,48 L390,72 L430,60 L470,82 L510,66 L550,88 L600,84" fill="none" stroke="#90286B" stroke-width="2"/>
+              <g stroke="#F58301" stroke-width="1.5" stroke-dasharray="3 3">
+                <line x1="130" y1="0" x2="130" y2="120"/><line x1="260" y1="0" x2="260" y2="120"/>
+                <line x1="380" y1="0" x2="380" y2="120"/><line x1="500" y1="0" x2="500" y2="120"/>
+              </g>
+            </svg>
+            <div class="bike-stats">
+              <div><span class="k">Finish unter 5 Tagen</span><span class="v">68 %</span></div>
+              <div><span class="k">Median</span><span class="v">4 T 19 h</span></div>
+              <div><span class="k">Größtes Risiko</span><span class="v small">Tag 3 · 140 km ohne Versorgung</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-footer">
+          <a class="btn primary" href="https://bikepacking.torstenalbrecht.com">Live-Demo ansehen</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</div>
+
+<section class="cv" id="werdegang">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Werdegang</h2>
+      <span>seit 2007</span>
+    </div>
+
+    <div class="cv-grid">
+      <aside class="cv-intro">
+        <blockquote>„Ich möchte das Unmögliche versuchen, um zu zeigen, dass es machbar ist."</blockquote>
+        <p>Vom Third-Level-Support über die Verantwortung für Rechenzentren und Exchange-Landschaften bis zur Führung von 40 Mitarbeitenden in einer 24/7-kritischen Umgebung. Heute verantworte ich als Product Owner eine digitale Antragsstrecke — und schreibe den Code für meine eigenen Produkte selbst.</p>
+        <div class="cv-facts">
+          <div><span class="n">40</span><span class="l">Mitarbeitende disziplinarisch geführt</span></div>
+          <div><span class="n">40.000</span><span class="l">Nutzer:innen im IAM-Projekt</span></div>
+          <div><span class="n">19</span><span class="l">Jahre IT-Praxis</span></div>
+        </div>
+        <a class="btn primary" href="lebenslauf.pdf">Lebenslauf als PDF</a>
+      </aside>
+
+      <ol class="timeline">
+        <li class="now">
+          <div class="when">Mai 2026 – heute</div>
+          <div class="what"><h3>Product Owner</h3><div class="org">Agila Haustierversicherung AG, Hannover</div>
+          <p>Technische Verantwortung und Weiterentwicklung der Antragsstrecke, Koordination der Entwickler, Ressourcen- und Quartalsplanung.</p></div>
+        </li>
+        <li>
+          <div class="when">Nov 2023 – Apr 2026</div>
+          <div class="what"><h3>Agile Master</h3><div class="org">HDI AG, Hannover</div>
+          <p>Agile Transformation im Bereich Digital Workplace, höhere Liefergeschwindigkeit und verlässliche Zusagen, wertebasiertes Coaching von Mitarbeitenden und Führungskräften.</p></div>
+        </li>
+        <li>
+          <div class="when">Okt 2022 – Okt 2023</div>
+          <div class="what"><h3>IT-Projektmanager / Agile Coach</h3><div class="org">HDI AG, Hannover</div>
+          <p>Leitung der Cloud-Migration von SharePoint und Exchange, Neugestaltung der Netzwerkanbindung für Vertriebsstandorte, Reporting an den Vorstand.</p></div>
+        </li>
+        <li>
+          <div class="when">Feb 2019 – Sep 2022</div>
+          <div class="what"><h3>Leiter IT-Operations</h3><div class="org">ÜSTRA, Hannover</div>
+          <p>Führung von 40 Mitarbeitenden, 24/7-Betrieb von Netzwerk und Infrastruktur, Software-Entwicklung und Datenanalyse, Rollout des Fahrgast-WLANs.</p></div>
+        </li>
+        <li>
+          <div class="when">Jan 2017 – Jan 2019</div>
+          <div class="what"><h3>Abteilungsleiter IT-Operations</h3><div class="org">Dirk Rossmann GmbH</div>
+          <p>Führung von 20 Mitarbeitenden, Mainframe bis Backup-Services, Liefermodell „Heartbeat", DMS sowie Identity- &amp; Access-Management für 40.000 Mitarbeitende.</p></div>
+        </li>
+        <li class="earlier">
+          <div class="when">2007 – 2016</div>
+          <div class="what"><h3>System Engineer / Senior System Engineer</h3><div class="org">Dirk Rossmann · HMMM · affilinet · antispameurope · 1&amp;1</div>
+          <p>Exchange- und Active-Directory-Verantwortung bis europaweit über sieben Standorte, Rechenzentrumsbetrieb, Linux- und Postfix-Mailumgebungen, Zusammenarbeit mit Microsoft an Exchange Server 2016.</p></div>
+        </li>
+      </ol>
+    </div>
+
+    <div class="skills">
+      <div class="skill"><h4>Führung &amp; Coaching</h4><p>Teamführung, Mitarbeitendenentwicklung, wertebasierte Führung, Moderation, Scrum, Kanban</p></div>
+      <div class="skill"><h4>Projekt &amp; Produkt</h4><p>Agile und klassische Projekte, Stakeholder-Kommunikation, Reporting an Geschäftsführung und Vorstand</p></div>
+      <div class="skill"><h4>Entwicklung &amp; Betrieb</h4><p>Python, React, Full Stack, PostgreSQL, MariaDB, Docker, Kubernetes, CI/CD, Azure, AWS</p></div>
+      <div class="skill"><h4>Künstliche Intelligenz</h4><p>LLM-Anwendungen und Multi-Agent-Systeme, KI-gestützte Workflows, Data Science, Visualisierung</p></div>
+    </div>
+
+    <div class="cv-bottom">
+      <div>
+        <h4>Zertifikate</h4>
+        <ul class="plain">
+          <li>Scrum.org — Scrum Master, Facilitation</li>
+          <li>Kanban System Design</li>
+          <li>Management 3.0 — Foundation Workshop</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Engagement &amp; Ehrenamt</h4>
+        <ul class="plain">
+          <li>Betrieb von Tor-Middle- und Snowflake-Diensten für sichere Kommunikation</li>
+          <li>Wahlhelfer · Kandidat für das Schöffenamt</li>
+          <li>Aktiv gegen Hass und Aufwiegelung im Netz</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Ausbildung</h4>
+        <ul class="plain">
+          <li>Ausbildung zum Chemielaboranten, Karlsruhe</li>
+          <li>Studium an den Hochschulen Karlsruhe und Hannover</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="kontakt">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>Ein neues Projekt?</h4>
+        <p>Ich entwickle und betreibe Systeme von Anfang bis Ende — schreiben Sie mir kurz, worum es geht.</p>
+        <div class="footer-stack">
+          <div class="stack-label">Womit ich arbeite</div>
+          <div class="stack-tags">
+            <span>Python / FastAPI</span><span>Node.js / Express</span><span>PostgreSQL</span><span>Redis</span><span>Docker / Podman</span><span>Keycloak</span><span>Cloudflare Tunnel</span>
+          </div>
+        </div>
+      </div>
+      <div class="contact-links">
+        <a href="mailto:kontakt@torstenalbrecht.com">kontakt@torstenalbrecht.com</a>
+        <a href="impressum.html">Impressum</a>
+        <a href="datenschutz.html">Datenschutz</a>
+      </div>
+    </div>
+    <div class="fineprint">
+      <span>Torsten Albrecht — Entwicklung &amp; Betrieb</span>
+      <span>Blog unter blog.torstenalbrecht.com</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function showPanel(name){
+    document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', t.id === 'tab-'+name ? 'true' : 'false'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-'+name));
+  }
+</script>
+
+</body>
+</html>

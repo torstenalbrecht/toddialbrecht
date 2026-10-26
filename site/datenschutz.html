@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Datenschutz · Torsten Albrecht</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+  :root{
+    --ink:#201A1E; --ink-soft:#6B6468; --paper:#FFFFFF; --paper-dim:#EAEAEA;
+    --line:rgba(32,26,30,0.14); --wire:#90286B; --accent:#F58301;
+    --serif:'Source Serif 4', Georgia, serif;
+    --sans:'IBM Plex Sans', -apple-system, 'Segoe UI', sans-serif;
+    --mono:'IBM Plex Mono', Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --ink:#F5F3F4; --ink-soft:#B9B3B7; --paper:#201A1E; --paper-dim:#2B242A;
+      --line:rgba(245,243,244,0.14); --wire:#D97BB3;
+    }
+  }
+  :root[data-theme="dark"]{
+    --ink:#F5F3F4; --ink-soft:#B9B3B7; --paper:#201A1E; --paper-dim:#2B242A;
+    --line:rgba(245,243,244,0.14); --wire:#D97BB3;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;}
+  a{color:var(--wire);text-underline-offset:3px;}
+  a:focus-visible{outline:2px solid var(--wire);outline-offset:2px;}
+  header{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between;padding:28px clamp(16px,5vw,48px);border-bottom:1px solid var(--line);}
+  header .mark{font-family:var(--mono);font-size:0.95rem;color:var(--ink);text-decoration:none;}
+  header nav{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:0.92rem;}
+  header nav a{color:var(--ink);text-decoration:none;}
+  header nav a[aria-current="page"]{border-bottom:1px solid currentColor;}
+  main{max-width:720px;margin:0 auto;padding:clamp(40px,8vw,80px) clamp(16px,5vw,48px) 72px;}
+  h1{font-family:var(--serif);font-weight:500;font-size:clamp(2rem,5vw,2.8rem);line-height:1.1;margin:0 0 10px;}
+  .stand{font-family:var(--mono);font-size:0.8rem;color:var(--ink-soft);margin:0 0 40px;}
+  h2{font-family:var(--serif);font-weight:500;font-size:1.3rem;margin:36px 0 10px;padding-top:20px;border-top:1px solid var(--line);}
+  p, address{margin:0 0 12px;color:var(--ink-soft);font-style:normal;}
+  .card{background:var(--paper-dim);border-left:3px solid var(--wire);padding:18px 20px;border-radius:2px;}
+  .card p, .card address{color:var(--ink);margin:0;}
+  .todo{background:#FFF1DF;color:#7A3F00;padding:1px 6px;border-radius:2px;font-family:var(--mono);font-size:0.85em;}
+  footer{border-top:1px solid var(--line);padding:24px clamp(16px,5vw,48px);font-family:var(--mono);font-size:0.75rem;color:var(--ink-soft);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+  footer a{color:var(--ink-soft);}
+  ul{margin:0 0 12px;padding-left:20px;color:var(--ink-soft);}
+  li{margin:4px 0;}
+  .none{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0 0;padding:0;list-style:none;}
+  .none li{background:var(--paper-dim);border-top:3px solid var(--accent);padding:12px 14px;margin:0;border-radius:2px;color:var(--ink);font-size:0.92rem;}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="mark" href="index.html">torstenalbrecht.com</a>
+  <nav>
+    <a href="index.html">Startseite</a>
+    <a href="impressum.html">Impressum</a>
+    <a href="datenschutz.html" aria-current="page">Datenschutz</a>
+  </nav>
+</header>
+
+<main>
+  <h1>Datenschutzerklärung</h1>
+  <p class="stand">Stand: Oktober 2026</p>
+
+  <p>Diese Seite ist eine einfache, statische Website. Sie soll so wenig personenbezogene Daten wie möglich verarbeiten.</p>
+  <ul class="none">
+    <li>Keine Cookies</li>
+    <li>Kein Tracking, keine Webanalyse</li>
+    <li>Keine Einbindungen von Drittanbietern</li>
+    <li>Schriften lokal gehostet</li>
+  </ul>
+
+  <h2>1. Verantwortlicher</h2>
+  <div class="card">
+    <address>
+      Torsten Albrecht<br>
+      <span class="todo">[Straße und Hausnummer]</span><br>
+      <span class="todo">[PLZ]</span> Hannover<br>
+      E-Mail: <a href="mailto:kontakt@torstenalbrecht.com">kontakt@torstenalbrecht.com</a>
+    </address>
+  </div>
+
+  <h2>2. Hosting</h2>
+  <p>Die Website liegt auf einem Server der Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen, Deutschland. Mit Hetzner besteht ein Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO. Der Webserver dieser Seite schreibt keine Zugriffsprotokolle.</p>
+
+  <h2>3. Auslieferung über Cloudflare</h2>
+  <p>Die Seite wird über das Netzwerk der Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA, ausgeliefert. Dabei verarbeitet Cloudflare technisch notwendige Daten Ihres Aufrufs, vor allem Ihre IP-Adresse, Datum und Uhrzeit, die aufgerufene Adresse sowie Browser- und Geräteinformationen. Das dient der sicheren und stabilen Auslieferung der Seite und der Abwehr von Angriffen.</p>
+  <p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Mein berechtigtes Interesse liegt im sicheren Betrieb der Website. Mit Cloudflare besteht ein Vertrag zur Auftragsverarbeitung. Für die Übermittlung in die USA ist Cloudflare nach dem EU-U.S. Data Privacy Framework zertifiziert (Art. 45 DSGVO). Zusätzlich gelten Standardvertragsklauseln der EU-Kommission. Weitere Informationen: <a href="https://www.cloudflare.com/de-de/privacypolicy/">Datenschutzerklärung von Cloudflare</a>.</p>
+
+  <h2>4. Kontakt per E-Mail</h2>
+  <p>Wenn Sie mir eine E-Mail schreiben, verarbeite ich Ihre Adresse und den Inhalt Ihrer Nachricht, um Ihre Anfrage zu beantworten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, wenn es um ein mögliches Vertragsverhältnis geht, sonst Art. 6 Abs. 1 lit. f DSGVO. Ich lösche die Nachricht, sobald sie erledigt ist, außer gesetzliche Aufbewahrungspflichten stehen dem entgegen.</p>
+
+  <h2>5. Lebenslauf zum Download</h2>
+  <p>Der Lebenslauf wird als PDF-Datei direkt von dieser Website ausgeliefert. Beim Download werden keine weiteren Daten erhoben als beim normalen Seitenaufruf (siehe Abschnitt 3).</p>
+
+  <h2>6. Verlinkte Projekte</h2>
+  <p>Diese Seite verlinkt auf eigene Projekte unter anderen Adressen, zum Beispiel bikepacking.torstenalbrecht.com. Diese Anwendungen haben jeweils eine eigene Datenschutzerklärung. Für den Blog unter blog.torstenalbrecht.com gilt diese Erklärung entsprechend.</p>
+
+  <h2>7. Ihre Rechte</h2>
+  <p>Sie haben jederzeit das Recht auf:</p>
+  <ul>
+    <li>Auskunft über die zu Ihrer Person gespeicherten Daten (Art. 15 DSGVO)</li>
+    <li>Berichtigung unrichtiger Daten (Art. 16 DSGVO)</li>
+    <li>Löschung (Art. 17 DSGVO) und Einschränkung der Verarbeitung (Art. 18 DSGVO)</li>
+    <li>Datenübertragbarkeit (Art. 20 DSGVO)</li>
+    <li>Widerspruch gegen Verarbeitungen auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO (Art. 21 DSGVO)</li>
+  </ul>
+  <p>Eine formlose E-Mail an <a href="mailto:kontakt@torstenalbrecht.com">kontakt@torstenalbrecht.com</a> genügt.</p>
+
+  <h2>8. Beschwerderecht</h2>
+  <p>Sie können sich bei einer Datenschutz-Aufsichtsbehörde beschweren. Für diese Website zuständig ist die Landesbeauftragte für den Datenschutz Niedersachsen, Prinzenstraße 5, 30159 Hannover.</p>
+</main>
+
+<footer>
+  <span>Torsten Albrecht</span>
+  <span><a href="impressum.html">Impressum</a></span>
+</footer>
+
+</body>
+</html>
