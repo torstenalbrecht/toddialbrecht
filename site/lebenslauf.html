@@ -54,11 +54,11 @@
   .job li::marker{color:var(--orange);}
   .now .when{color:var(--orange);font-weight:500;}
 
-  .projects{display:grid;grid-template-columns:1fr 1fr;gap:3mm;}
+  .projects{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2.5mm;}
   .proj{background:#FAF7F9;border-top:2.5px solid var(--magenta);padding:2.6mm 3mm;break-inside:avoid;}
   .proj:nth-child(even){border-top-color:var(--orange);}
   .proj b{display:block;font-family:var(--serif);font-weight:500;font-size:10.5pt;}
-  .proj span{font-size:8.4pt;color:var(--ink-soft);}
+  .proj span{font-size:7.9pt;line-height:1.35;color:var(--ink-soft);}
   .web{font-family:var(--mono);font-size:7.8pt;color:var(--ink-soft);margin-top:2.5mm;}
 
   .page2{grid-template-columns:62mm 1fr;}
@@ -89,7 +89,7 @@
       <h2>Kontakt</h2>
       <ul>
         <li><span class="k">E-Mail</span><a href="mailto:kontakt@torstenalbrecht.com">kontakt@torstenalbrecht.com</a></li>
-        <li><span class="k">Telefon</span><span class="v">+49 511 3700 5283</span></li>
+        <li><span class="k">Telefon</span><span class="v">+49 171 5298459</span></li>
         <li><span class="k">Web</span><a href="https://torstenalbrecht.com">torstenalbrecht.com</a></li>
         <li><span class="k">Standort</span><span class="v">Hannover</span></li>
       </ul>
@@ -115,14 +115,26 @@
       <h2>Berufserfahrung</h2>
 
       <div class="job now">
-        <div class="when">05/2026 – heute</div>
+        <div class="when">11/2026 – heute</div>
+        <div>
+          <h3>Berufliche Neuorientierung &amp; eigene Projekte</h3>
+          <div class="org">Hannover</div>
+          <ul>
+            <li>Konzeption, Entwicklung und Betrieb eigener Anwendungen von der Idee bis zur Infrastruktur: Crisis in Data, HateShield, Kopfwetter, ultracycling.app</li>
+            <li>Suche nach einer neuen Aufgabe in Führung, Produktverantwortung oder Softwareentwicklung</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="job">
+        <div class="when">05/2026 – 10/2026</div>
         <div>
           <h3>Product Owner</h3>
           <div class="org">Versicherungsunternehmen, Hannover</div>
           <ul>
             <li>Technische Verantwortung und Weiterentwicklung der Antragsstrecke</li>
             <li>Koordination der Entwickler und Ressourcenplanung</li>
-            <li>Planung der Quartale, Abstimmung von Erweiterungen mit den Product Ownern</li>
+            <li>Quartalsplanung und Abstimmung von Erweiterungen</li>
           </ul>
         </div>
       </div>
@@ -134,8 +146,7 @@
           <div class="org">HDI AG, Hannover</div>
           <ul>
             <li>Begleitung der agilen Transformation im Bereich Digital Workplace</li>
-            <li>Etablierung von Daily Stand-ups, Planungs-Sessions und Retrospektiven</li>
-            <li>Höhere Liefergeschwindigkeit und termingerechte Zusagen gegenüber Kunden</li>
+            <li>Höhere Liefergeschwindigkeit und verlässliche Zusagen</li>
             <li>Führung nach Werten; Coaching von Mitarbeitenden und Führungskräften</li>
           </ul>
         </div>
@@ -148,7 +159,7 @@
           <div class="org">HDI AG, Hannover</div>
           <ul>
             <li>Leitung der Migration von SharePoint und lokalem Exchange in die Cloud; Projekt- und Meilensteinpläne, Stakeholder-Kommunikation</li>
-            <li>Neugestaltung der Netzwerkanbindung für Vertreter- und Niederlassungsbüros: mehr Sicherheit, geringere Kosten; Fortschrittsberichte an den Vorstand</li>
+            <li>Neue Netzwerkanbindung für Vertreter- und Niederlassungsbüros: sicherer und günstiger; Berichte an den Vorstand</li>
           </ul>
         </div>
       </div>
@@ -162,7 +173,7 @@
             <li>Disziplinarische und technische Verantwortung für 40 Mitarbeitende</li>
             <li>Netzwerk- und Infrastrukturbetrieb in einer 24/7-kritischen Umgebung</li>
             <li>Leitung von Software-Entwicklungs- und Datenanalyse-Aktivitäten</li>
-            <li>Projektleitung WLAN für Fahrgäste; Dienstleistermanagement und Auswahlprozesse</li>
+            <li>Projektleitung Fahrgast-WLAN; Dienstleistermanagement</li>
             <li>Transformation hin zu selbstorganisiertem Arbeiten und agiler Lieferung</li>
           </ul>
         </div>
@@ -175,12 +186,12 @@
           <div class="org">Dirk Rossmann GmbH</div>
           <ul>
             <li>Führung von 20 Mitarbeitenden (disziplinarisch und technisch)</li>
-            <li>Verantwortung für Mainframe, Output-Management, Windows-Dienste, Anwendungsmanagement und Backup</li>
-            <li>Restrukturierung der Abteilung; Entwicklung von „Heartbeat" als einheitliches Liefermodell</li>
+            <li>Verantwortung für Mainframe, Output-Management, Windows-Dienste und Backup; Liefermodell „Heartbeat"</li>
             <li>Projektleitung DMS sowie Identity- &amp; Access-Management für 40.000 Mitarbeitende</li>
           </ul>
         </div>
       </div>
+
 
     </section>
   </main>
@@ -235,7 +246,6 @@
           <ul>
             <li>Verantwortung für lokales Microsoft Exchange und Active Directory</li>
             <li>Zusammenarbeit mit Microsoft an der Weiterentwicklung von Exchange Server 2016</li>
-            <li>Migrationstests zu Microsoft 365</li>
           </ul>
         </div>
       </div>
@@ -260,7 +270,6 @@
           <ul>
             <li>Verwaltung des europaweiten Active Directory über sieben Standorte</li>
             <li>Hauptverantwortlich für Exchange und den Betrieb der eigenen Rechenzentren inkl. Backup</li>
-            <li>Unterstützung von Software-Entwicklungsinitiativen</li>
           </ul>
         </div>
       </div>
@@ -272,7 +281,6 @@
           <div class="org">antispameurope GmbH, Hannover</div>
           <ul>
             <li>Aufbau und Erweiterung der Linux-Server- und Mailumgebung auf Basis von Postfix</li>
-            <li>Hauptverantwortung für lokale Exchange-Systeme</li>
             <li>Front- und Back-End-Entwicklung; automatisierte Mail-Verschlüsselung</li>
           </ul>
         </div>
@@ -295,7 +303,7 @@
       <h2>Eigene Projekte</h2>
       <div class="projects">
         <div class="proj"><b>AfD-Monitor</b><span>Quellentransparente Dokumentation parlamentarischer Aktivitäten aus offenen Daten</span></div>
-        <div class="proj"><b>Conflicts in Data</b><span>Täglicher Lagebericht zu Gaza und Sudan aus ACLED, HDX, ReliefWeb und Bundestag, Deutsch und Englisch</span></div>
+        <div class="proj"><b>Crisis in Data</b><span>Daten und Diagramme zu den Krisen in Gaza und Sudan aus HDX, ReliefWeb und Bundestag, Deutsch und Englisch</span></div>
         <div class="proj"><b>HateShield</b><span>Erste Hilfe bei Hass im Netz: Beweissicherung mit Prüfwerten, Filter für soziale Netzwerke</span></div>
         <div class="proj"><b>Kopfwetter</b><span>Ende-zu-Ende verschlüsseltes Stimmungstagebuch für Web, iOS und Android</span></div>
         <div class="proj"><b>ultracycling.app</b><span>Renn- und Trainingsplaner mit Simulation, Wetter- und Versorgungsdaten sowie Smarttrainer-Anbindung</span></div>

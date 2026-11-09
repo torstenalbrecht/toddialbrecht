@@ -628,7 +628,12 @@
   .kw-entry .lines span:nth-child(2){width:86%;}
   .kw-entry .lines span:nth-child(3){width:52%;margin-bottom:0;}
 
-  .stories{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+  .stories{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;}
+  .story h3 a{color:var(--ink);text-decoration:none;}
+  .story h3 a:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--area-aut);}
+  .story .state{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;}
+  .story .read{font-weight:600;color:var(--area-aut);text-decoration:none;font-family:var(--font-sans);}
+  .story .read:hover{text-decoration:underline;}
   .story{border:1px solid var(--line);border-top:3px solid var(--area-aut);border-radius:2px;padding:22px 22px 20px;display:flex;flex-direction:column;gap:10px;}
   .story .genre{font-family:var(--font-mono);font-size:0.74rem;color:var(--ink-soft);}
   .story h3{font-family:var(--font-serif);font-weight:500;font-size:1.35rem;line-height:1.2;margin:0;}
@@ -674,7 +679,7 @@
       <div class="hero-cta"><a class="btn primary" href="#werdegang">Werdegang ansehen</a><a class="btn ghost" href="lebenslauf.pdf">Lebenslauf (PDF)</a></div>
     </div>
     <nav class="area-index" aria-label="Bereiche">
-      <a href="#aktivist"><span class="sw" style="background:var(--area-akt)"></span><b>Aktivist</b><span>AfD-Monitor · Conflicts in Data · HateShield</span></a>
+      <a href="#aktivist"><span class="sw" style="background:var(--area-akt)"></span><b>Aktivist</b><span>AfD-Monitor · Crisis in Data · HateShield</span></a>
       <a href="#entwickler"><span class="sw" style="background:var(--area-dev)"></span><b>Entwickler</b><span>Kopfwetter · ultracycling.app</span></a>
       <a href="#autor"><span class="sw" style="background:var(--area-aut)"></span><b>Autor</b><span>Kurzgeschichten</span></a>
     </nav>
@@ -690,7 +695,7 @@
         <span class="chip"></span>AfD-Monitor
       </button>
       <button class="tab cid" role="tab" aria-selected="false" id="tab-cid" aria-controls="panel-cid" data-group="akt" onclick="showPanel('akt','cid')">
-        <span class="chip"></span>Conflicts in Data
+        <span class="chip"></span>Crisis in Data
       </button>
       <button class="tab hs" role="tab" aria-selected="false" id="tab-hs" aria-controls="panel-hs" data-group="akt" onclick="showPanel('akt','hs')">
         <span class="chip"></span>HateShield
@@ -753,20 +758,20 @@
         <div class="panel-head">
           <div>
             <div class="accent-bar cid-accent"></div>
-            <h3>Conflicts in Data</h3>
+            <h3>Crisis in Data</h3>
             <p class="tagline">Ein täglicher, zweisprachiger Lagebericht zu den Kriegen in Gaza und im Westjordanland sowie im Sudan — aus offenen Daten, mit Quelle zu jeder Zahl.</p>
           </div>
           <span class="status-pill">active dev</span>
         </div>
         <div class="panel-grid">
           <div>
-            <p>Wer verstehen will, was in Gaza oder im Sudan passiert, muss Lagebilder aus vielen Quellen zusammensuchen. Conflicts in Data führt sie an einem Ort zusammen: Gewaltereignisse aus ACLED, humanitäre Kennzahlen aus HDX HAPI, Berichte von UN und Hilfsorganisationen über ReliefWeb und die Befassung im Bundestag über die DIP-Schnittstelle.</p>
-            <p>Daraus entstehen Tagesberichte, Karten und Zeitreihen auf Deutsch und Englisch. Eine offen dokumentierte Methodik erklärt, wie Meldungen den Konflikten zugeordnet werden und wo die Daten an ihre Grenzen stoßen.</p>
+            <p>Wer verstehen will, was in Gaza oder im Sudan passiert, muss Lagebilder aus vielen Quellen zusammensuchen. Crisis in Data führt sie an einem Ort zusammen: humanitäre Kennzahlen aus HDX HAPI, tägliche Opferzahlen aus Gaza, Berichte von UN und Hilfsorganisationen über ReliefWeb und die Befassung im Bundestag über die DIP-Schnittstelle.</p>
+            <p>Daraus entstehen Diagramme, Zeitreihen und eine kurze, KI-gestützte Tageszusammenfassung auf Deutsch und Englisch. Eine offen dokumentierte Methodik erklärt, wie Meldungen den Konflikten zugeordnet werden und wo die Daten an ihre Grenzen stoßen.</p>
           </div>
           <div>
             <ul>
               <li><b>Rolle</b> — Idee, Datenmodell, Entwicklung, Betrieb</li>
-              <li><b>Quellen</b> — ACLED, HDX HAPI, ReliefWeb, Bundestag DIP</li>
+              <li><b>Quellen</b> — HDX HAPI, ReliefWeb, Bundestag DIP</li>
               <li><b>Sprachen</b> — Deutsch und Englisch</li>
               <li><b>Status</b> — in aktiver Entwicklung</li>
             </ul>
@@ -776,19 +781,19 @@
           <div class="mock-bar"><div class="dots"><i></i><i></i><i></i></div>conflictsindata.org/lage</div>
           <div class="mock-body cid-mock">
             <div class="cid-top">
-              <div class="cid-logo"><svg width="26" height="20" viewBox="0 0 26 20" aria-hidden="true"><rect x="5" y="4" width="6" height="12" fill="#2F5D8A"/><rect x="14" y="8" width="6" height="8" fill="#C8963E"/><line x1="1" y1="16.5" x2="25" y2="16.5" stroke="#1E2733" stroke-width="1.4"/></svg>Conflicts in Data</div>
+              <div class="cid-logo"><svg width="26" height="20" viewBox="0 0 26 20" aria-hidden="true"><rect x="5" y="4" width="6" height="12" fill="#2F5D8A"/><rect x="14" y="8" width="6" height="8" fill="#C8963E"/><line x1="1" y1="16.5" x2="25" y2="16.5" stroke="#1E2733" stroke-width="1.4"/></svg>Crisis in Data</div>
               <div class="cid-meta">Lagebericht · [Datum] · DE | EN</div>
             </div>
             <div class="cid-cols">
               <div class="cid-col" style="--g:#2F5D8A">
                 <h4>Gaza &amp; Westjordanland</h4>
-                <div class="cid-row"><span>Gewaltereignisse<small>ACLED</small></span><svg viewBox="0 0 70 18" aria-hidden="true"><polyline points="0,12 10,10 20,13 30,7 40,9 50,5 60,8 70,6" fill="none" stroke="#2F5D8A" stroke-width="1.6"/></svg></div>
+                <div class="cid-row"><span>Opfer und Verletzte<small>tägliche Meldungen</small></span><svg viewBox="0 0 70 18" aria-hidden="true"><polyline points="0,12 10,10 20,13 30,7 40,9 50,5 60,8 70,6" fill="none" stroke="#2F5D8A" stroke-width="1.6"/></svg></div>
                 <div class="cid-row"><span>Humanitäre Lage<small>HDX HAPI</small></span><svg viewBox="0 0 70 18" aria-hidden="true"><polyline points="0,9 10,9 20,8 30,10 40,8 50,11 60,9 70,10" fill="none" stroke="#2F5D8A" stroke-width="1.6"/></svg></div>
                 <div class="cid-row"><span>Neue Berichte<small>ReliefWeb</small></span><svg viewBox="0 0 70 18" aria-hidden="true"><polyline points="0,14 10,8 20,11 30,6 40,12 50,7 60,10 70,5" fill="none" stroke="#2F5D8A" stroke-width="1.6"/></svg></div>
               </div>
               <div class="cid-col" style="--g:#C8963E">
                 <h4>Sudan</h4>
-                <div class="cid-row"><span>Gewaltereignisse<small>ACLED</small></span><svg viewBox="0 0 70 18" aria-hidden="true"><polyline points="0,10 10,12 20,9 30,11 40,6 50,8 60,5 70,7" fill="none" stroke="#C8963E" stroke-width="1.6"/></svg></div>
+                <div class="cid-row"><span>Vertreibung<small>HDX HAPI</small></span><svg viewBox="0 0 70 18" aria-hidden="true"><polyline points="0,10 10,12 20,9 30,11 40,6 50,8 60,5 70,7" fill="none" stroke="#C8963E" stroke-width="1.6"/></svg></div>
                 <div class="cid-row"><span>Humanitäre Lage<small>HDX HAPI</small></span><svg viewBox="0 0 70 18" aria-hidden="true"><polyline points="0,12 10,11 20,11 30,9 40,10 50,8 60,8 70,7" fill="none" stroke="#C8963E" stroke-width="1.6"/></svg></div>
                 <div class="cid-row"><span>Neue Berichte<small>ReliefWeb</small></span><svg viewBox="0 0 70 18" aria-hidden="true"><polyline points="0,9 10,13 20,8 30,10 40,7 50,11 60,6 70,9" fill="none" stroke="#C8963E" stroke-width="1.6"/></svg></div>
               </div>
@@ -796,7 +801,7 @@
           </div>
         </div>
         <div class="panel-footer">
-          <a class="btn primary" href="https://conflictsindata.org">Conflicts in Data öffnen</a>
+          <a class="btn primary" href="https://conflictsindata.org">Crisis in Data öffnen</a>
         </div>
       </div>
 
@@ -954,26 +959,20 @@
   <section class="area" id="autor">
     <div class="area-head">
       <h2>Autor</h2>
-      <p><span class="todo">[Ein, zwei Sätze dazu, was du schreibst — Themen, Genres, Ton.]</span></p>
+      <p>Neben Code und Daten schreibe ich Kurzgeschichten. Zwei davon kann man hier vollständig lesen.</p>
     </div>
     <div class="stories">
       <article class="story">
-        <div class="genre"><span class="todo">[Genre]</span></div>
-        <h3><span class="todo">[Titel der Geschichte]</span></h3>
-        <p><span class="todo">[Ein bis zwei Sätze als Anriss — worum geht es, ohne das Ende zu verraten.]</span></p>
-        <div class="state"><span class="todo">[z. B. „erschienen in …" oder „in Arbeit"]</span></div>
+        <div class="genre">Spionage · Beirut, 2026</div>
+        <h3><a href="geschichten/drei-wochen.html">Drei Wochen</a></h3>
+        <p>Ein Container ändert achtundvierzig Stunden vor dem Zugriff seine Route. Drei Menschen wussten davon, und Mara Lenz hat einen alten Trick, um herauszufinden, wer redet.</p>
+        <div class="state"><a class="read" href="geschichten/drei-wochen.html">Geschichte lesen</a><span>rund 19 Minuten</span></div>
       </article>
       <article class="story">
-        <div class="genre"><span class="todo">[Genre]</span></div>
-        <h3><span class="todo">[Titel der Geschichte]</span></h3>
-        <p><span class="todo">[Ein bis zwei Sätze als Anriss — worum geht es, ohne das Ende zu verraten.]</span></p>
-        <div class="state"><span class="todo">[z. B. „erschienen in …" oder „in Arbeit"]</span></div>
-      </article>
-      <article class="story">
-        <div class="genre"><span class="todo">[Genre]</span></div>
-        <h3><span class="todo">[Titel der Geschichte]</span></h3>
-        <p><span class="todo">[Ein bis zwei Sätze als Anriss — worum geht es, ohne das Ende zu verraten.]</span></p>
-        <div class="state"><span class="todo">[z. B. „erschienen in …" oder „in Arbeit"]</span></div>
+        <div class="genre">Horror · Wüstenhagen</div>
+        <h3><a href="geschichten/der-strahlkoenig.html">Der Strahlkönig</a></h3>
+        <p>Für vier Euro kauft Herbert Kowalski auf einer Haushaltsauflösung einen alten Toaster aus Chrom. Er macht den besten Toast seit Jahren. Und er tickt, auch wenn er ausgeschaltet ist.</p>
+        <div class="state"><a class="read" href="geschichten/der-strahlkoenig.html">Geschichte lesen</a><span>rund 8 Minuten</span></div>
       </article>
     </div>
   </section>
@@ -990,7 +989,7 @@
     <div class="cv-grid">
       <aside class="cv-intro">
         <blockquote>„Ich möchte das Unmögliche versuchen, um zu zeigen, dass es machbar ist."</blockquote>
-        <p>Vom Third-Level-Support über die Verantwortung für Rechenzentren und Exchange-Landschaften bis zur Führung von 40 Mitarbeitenden in einer 24/7-kritischen Umgebung. Heute verantworte ich als Product Owner eine digitale Antragsstrecke — und schreibe den Code für meine eigenen Produkte selbst.</p>
+        <p>Vom Third-Level-Support über die Verantwortung für Rechenzentren und Exchange-Landschaften bis zur Führung von 40 Mitarbeitenden in einer 24/7-kritischen Umgebung. Zuletzt habe ich als Product Owner eine digitale Antragsstrecke verantwortet. Derzeit entwickle ich eigene Produkte und suche eine neue Aufgabe in Führung, Produktverantwortung oder Softwareentwicklung.</p>
         <div class="cv-facts">
           <div><span class="n">40</span><span class="l">Mitarbeitende disziplinarisch geführt</span></div>
           <div><span class="n">40.000</span><span class="l">Nutzer:innen im IAM-Projekt</span></div>
@@ -1001,7 +1000,12 @@
 
       <ol class="timeline">
         <li class="now">
-          <div class="when">Mai 2026 – heute</div>
+          <div class="when">seit Nov 2026</div>
+          <div class="what"><h3>Berufliche Neuorientierung &amp; eigene Projekte</h3><div class="org">Hannover</div>
+          <p>Konzeption, Entwicklung und Betrieb eigener Anwendungen wie Crisis in Data, HateShield, Kopfwetter und ultracycling.app. Offen für eine neue Aufgabe in Führung, Produktverantwortung oder Softwareentwicklung.</p></div>
+        </li>
+        <li>
+          <div class="when">Mai 2026 – Okt 2026</div>
           <div class="what"><h3>Product Owner</h3><div class="org">Versicherungsunternehmen, Hannover</div>
           <p>Technische Verantwortung und Weiterentwicklung der Antragsstrecke, Koordination der Entwickler, Ressourcen- und Quartalsplanung.</p></div>
         </li>

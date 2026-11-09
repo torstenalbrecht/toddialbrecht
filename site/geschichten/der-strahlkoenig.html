@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Der Strahlkönig · Torsten Albrecht</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+  :root{
+    --ink:#201A1E; --ink-soft:#6B6468; --paper:#FFFFFF; --paper-dim:#EAEAEA;
+    --line:rgba(32,26,30,0.14); --wire:#90286B; --accent:#F58301; --aut:#5A1A43;
+    --serif:'Source Serif 4', Georgia, serif;
+    --sans:'IBM Plex Sans', -apple-system, 'Segoe UI', sans-serif;
+    --mono:'IBM Plex Mono', Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --ink:#F1EDEF; --ink-soft:#B9B3B7; --paper:#1C171A; --paper-dim:#2B242A;
+      --line:rgba(245,243,244,0.14); --wire:#D97BB3; --aut:#C88AAE;
+    }
+  }
+  :root[data-theme="dark"]{
+    --ink:#F1EDEF; --ink-soft:#B9B3B7; --paper:#1C171A; --paper-dim:#2B242A;
+    --line:rgba(245,243,244,0.14); --wire:#D97BB3; --aut:#C88AAE;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;}
+  a{color:var(--wire);text-underline-offset:3px;}
+  a:focus-visible{outline:2px solid var(--wire);outline-offset:2px;}
+  header{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between;padding:28px clamp(16px,5vw,48px);border-bottom:1px solid var(--line);}
+  header .mark{font-family:var(--mono);font-size:0.95rem;color:var(--ink);text-decoration:none;}
+  header nav{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:0.92rem;}
+  header nav a{color:var(--ink);text-decoration:none;}
+  header nav a:hover{text-decoration:underline;}
+
+  .title{max-width:38rem;margin:0 auto;padding:clamp(48px,9vw,96px) clamp(16px,5vw,32px) 8px;}
+  .kicker{font-size:0.9rem;color:var(--ink-soft);margin:0 0 18px;}
+  .title h1{font-family:var(--serif);font-weight:500;font-size:clamp(2.6rem,7vw,4.4rem);line-height:1.02;margin:0 0 18px;padding-top:18px;border-top:4px solid var(--aut);width:fit-content;}
+  .sub{font-family:var(--serif);font-size:1.15rem;color:var(--ink-soft);margin:0 0 6px;}
+  .meta{font-family:var(--mono);font-size:0.8rem;color:var(--ink-soft);margin:14px 0 0;}
+
+  article.story-text{max-width:38rem;margin:0 auto;padding:28px clamp(16px,5vw,32px) 40px;
+    font-family:var(--serif);font-size:clamp(1.08rem,1.6vw,1.2rem);line-height:1.72;hyphens:auto;-webkit-hyphens:auto;}
+  .story-text p{margin:0;}
+  .story-text p + p{text-indent:1.4em;}
+  .story-text p.place{font-style:italic;color:var(--ink-soft);margin:0 0 8px;text-indent:0;}
+  .story-text h2.part{font-family:var(--serif);font-weight:500;font-size:1.15rem;color:var(--aut);text-align:center;margin:2.6em 0 1.2em;letter-spacing:0.04em;}
+  .story-text h2.part + p, .story-text hr + p{text-indent:0;}
+  .story-text hr.break{border:0;height:1.6em;margin:1.8em 0;text-align:center;}
+  .story-text hr.break::before{content:"·  ·  ·";color:var(--ink-soft);letter-spacing:0.3em;}
+  .story-text p:last-child::after{content:"";display:inline-block;width:0.55em;height:0.55em;background:var(--aut);margin-left:0.4em;vertical-align:0.05em;}
+
+  .todo{background:#FFF1DF;color:#7A3F00;padding:1px 6px;border-radius:2px;font-family:var(--mono);font-size:0.85em;}
+  .placeholder{border:1px dashed var(--line);border-radius:3px;padding:28px;text-align:center;color:var(--ink-soft);font-family:var(--sans);font-size:1rem;}
+
+  .after{max-width:38rem;margin:0 auto 72px;padding:24px clamp(16px,5vw,32px) 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:0.95rem;}
+  .after a{color:var(--ink);text-decoration:none;}
+  .after a:hover{text-decoration:underline;}
+  .after .next{text-align:right;}
+  .after small{display:block;color:var(--ink-soft);font-size:0.8rem;margin-bottom:2px;}
+  footer{border-top:1px solid var(--line);padding:24px clamp(16px,5vw,48px);font-family:var(--mono);font-size:0.75rem;color:var(--ink-soft);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+  footer a{color:var(--ink-soft);}
+  @media print{header,footer,.after{display:none;} body{background:#fff;color:#000;}}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="mark" href="../">torstenalbrecht.com</a>
+  <nav aria-label="Seiten">
+    <a href="../#autor">Alle Geschichten</a>
+    <a href="../impressum.html">Impressum</a>
+    <a href="../datenschutz.html">Datenschutz</a>
+  </nav>
+</header>
+
+<main>
+  <div class="title">
+    <p class="kicker">Kurzgeschichte · Horror</p>
+    <h1>Der Strahlkönig</h1>
+    <p class="meta">Torsten Albrecht · rund 1.600 Wörter · Lesezeit etwa 8 Minuten</p>
+  </div>
+
+  <article class="story-text" lang="de">
+    <p>Den Toaster kaufte Herbert Kowalski an einem Samstag im Mai für vier Euro. Die Haushaltsauflösung war im alten Haus der Witwe Brandes am Ende des Lindenwegs, und später sagte er sich, er hätte es merken müssen. Kein anderer Gegenstand auf den Tapeziertischen war so sauber gewesen. Die Kristallvasen waren staubig, die Bücherkisten rochen nach Keller, und die Kittelschürzen hingen an einer Wäscheleine wie Gehenkte. Nur der Toaster glänzte. Er war aus Chrom, rundlich wie ein Buick aus den Fünfzigern, und auf der Front stand in geschwungener Schrift ELEKTRA STRAHLKÖNIG.</p>
+    <p>„Der hat ihr gehört“, sagte der Neffe, der an der Kasse saß, ein dicker Mann mit Schweißflecken unter den Achseln. „Hat sie jeden Morgen benutzt. Jeden Morgen bis zum Schluss.“</p>
+    <p>Herbert fragte nicht, wie der Schluss ausgesehen hatte. Im Ort erzählte man sich, dass die alte Brandes in ihrer Küche gefunden worden war. Mehr erzählte man nicht, und Herbert war zweiundsechzig und lange genug in Wüstenhagen, um zu wissen, dass das, worüber in so einem Ort nicht geredet wird, meistens das Wichtigste ist.</p>
+    <p>Er kaufte den Toaster trotzdem. Seiner war im Winter kaputtgegangen, und seit Renate tot war, hatte er sich nicht um einen neuen gekümmert. Renate hatte sich um solche Dinge gekümmert. Renate hatte sich um alles gekümmert.</p>
+    <hr class="break" aria-hidden="true">
+    <p>Am ersten Morgen funktionierte er tadellos.</p>
+    <p>Herbert steckte zwei Scheiben Toastbrot hinein, drückte den Hebel nach unten und hörte, wie die Heizdrähte anfingen zu knistern, ein trockenes, zufriedenes Geräusch. Nach zwei Minuten sprangen die Scheiben heraus. Ding. Sie waren goldbraun und gleichmäßig, wie aus der Werbung.</p>
+    <p>„Na also“, sagte Herbert zu niemandem.</p>
+    <p>Er bestrich sie mit Butter und Erdbeermarmelade aus dem Aldi, aß sie am Küchenfenster und sah hinaus auf den Garten, wo Renates Rosen verwilderten. Es war der beste Toast, den er seit Jahren gegessen hatte. Er wusste nicht, warum ihn das beunruhigte. Es beunruhigte ihn aber.</p>
+    <hr class="break" aria-hidden="true">
+    <p>Am dritten Morgen bemerkte er das Ticken.</p>
+    <p>Es kam, als der Toaster ausgeschaltet war. Der Stecker steckte, aber der Hebel war oben. Herbert stand in Unterhemd und Hausschuhen an der Kaffeemaschine und hörte es: tick … tick … tick. Langsam und regelmäßig, ungefähr wie ein Herz in Ruhe.</p>
+    <p>Das ist das Metall, dachte er. Das dehnt sich aus. Altes Zeug macht Geräusche.</p>
+    <p>Nur war der Toaster kalt. Er legte die Hand darauf, um es zu prüfen, und das Chrom war kühl wie ein Grabstein im Oktober.</p>
+    <p>Tick.</p>
+    <p>Er zog die Hand weg.</p>
+    <p>Danach steckte er Brot hinein, weil es Morgen war und man am Morgen Toast isst. Das Ticken hörte auf, sobald die Drähte glühten. Herbert merkte erst beim Abwasch, wie sehr er sich darüber gefreut hatte, und das gefiel ihm nicht.</p>
+    <hr class="break" aria-hidden="true">
+    <p>Ab da wurde es schlimmer, aber langsam. Schlimme Dinge passieren selten auf einen Schlag, das hätte Renate ihm sagen können. Krebs zum Beispiel. Erst ist es nur ein Husten.</p>
+    <p>In der zweiten Woche wurde der Toast dunkler. Herbert stellte den Regler auf 2, dann auf 1, und am Ende auf die äußerste Kerbe, wo nur noch ein kleiner Punkt war. Die Scheiben kamen trotzdem schwarz heraus, an den Rändern verkohlt und in der Mitte noch rauchend. In der Küche roch es wie nach einem Grillabend, der schiefgegangen ist.</p>
+    <p>In der dritten Woche hörte das Ticken nicht mehr auf, auch nicht nachts.</p>
+    <p>Er lag oben im Ehebett, auf seiner Seite, weil er Renates Seite noch immer nicht benutzte, und hörte es durch die Decke. Tick … tick … tick. Es war schneller geworden. Er dachte an einen Hund, der hechelt, und dann an etwas, das in der Dunkelheit auf seine Mahlzeit wartet.</p>
+    <p>Er hat Hunger, dachte Herbert, und dann: Sei kein Idiot, Herbert. Es ist ein Toaster. Du bist alt und allein und redest mit Rosen.</p>
+    <p>Am nächsten Morgen kaufte er beim Edeka vier Packungen Toastbrot. Die Kassiererin, die junge mit dem Nasenring, sah ihn komisch an. Er fütterte den Toaster den ganzen Vormittag, Scheibe um Scheibe. Er aß nichts davon und warf das verkohlte Zeug in den Biomüll. Das Ticken wurde dabei langsamer, ruhiger, beinahe zufrieden.</p>
+    <p>Satt wurde der Toaster aber nicht. Herbert kannte das von Renates Bruder Klaus, der getrunken hatte, bis die Leber aufgab: Satt wird man nie, man wird höchstens kurz still.</p>
+    <hr class="break" aria-hidden="true">
+    <p>Am 14. Juni verschwand Mausi.</p>
+    <p>Mausi war Renates Katze gewesen, eine dicke, getigerte Diva von vierzehn Jahren, die Herbert nie gemocht hatte und die ihn ebenfalls nie gemocht hatte. Trotzdem gingen sie seit Renates Beerdigung höflich miteinander um, wie zwei Witwer im selben Wartezimmer.</p>
+    <p>Am Morgen stand ihr Napf voll in der Küche, und von ihr fehlte jede Spur.</p>
+    <p>Herbert suchte im Garten, im Schuppen und unter der Veranda. Er rief „Mausi, Mausi, Mausimaus“, genau wie Renate es immer getan hatte, und kam sich dabei vor wie ein Gespenst, das die Stimme einer Toten trägt.</p>
+    <p>Als er in die Küche zurückkam, roch es dort.</p>
+    <p>Es war kein Brotgeruch. Es roch süßlich und schwer, nach verbranntem Haar.</p>
+    <p>Der Toaster stand auf der Arbeitsplatte, wo er immer stand, und glänzte. Der Hebel war unten. Herbert hatte ihn nicht heruntergedrückt, dessen war er sich sicher. Die Schlitze glühten orange, in einem tiefen, pulsierenden Rot, und das Ticken war wieder da, und es war das Geräusch eines Herzens nach dem Essen.</p>
+    <p>Aus dem linken Schlitz ragten drei getigerte Haare. Sie kräuselten sich in der Hitze und wurden schwarz.</p>
+    <p>Nein, dachte Herbert. Nein. Unmöglich. Da passt keine Katze rein. Da passt nicht mal eine Maus rein. Das ist physikalisch …</p>
+    <p>Ding.</p>
+    <p>Der Hebel sprang hoch. Es kam nichts heraus.</p>
+    <p>Herbert Kowalski, ehemals Schichtleiter bei der Zuckerfabrik und seit 1987 Mitglied im Schützenverein, stand in seiner Küche und machte sich in die Hose, nur ein bisschen, aber er spürte es warm.</p>
+    <hr class="break" aria-hidden="true">
+    <p>Er versuchte es auf drei Arten.</p>
+    <p>Erstens zog er den Stecker. Er griff das Kabel mit einem Topflappen, als wäre es eine Schlange, und riss es aus der Dose. Das Glühen hielt an. Im Ticken hörte er etwas, das wie Lachen klang.</p>
+    <p>Zweitens wickelte er den Toaster in zwei blaue Säcke, fuhr ihn mit dem Passat zum Wertstoffhof an der B65 und warf ihn in den Container für Elektroschrott. Der Mann in der orangefarbenen Weste fragte: „Funktioniert der nicht mehr?“ Herbert sagte: „Doch. Das ist ja das Problem.“ Der Mann lachte, weil er es für einen Witz hielt.</p>
+    <p>Als Herbert am Abend heimkam, stand der Toaster auf der Arbeitsplatte. Der Stecker steckte, und die blauen Säcke lagen ordentlich gefaltet daneben, wie Renate Geschirrtücher gefaltet hatte, auf Kante.</p>
+    <p>Tick. Tick. Tick.</p>
+    <p>Drittens holte er den Vorschlaghammer aus dem Schuppen.</p>
+    <p>Er stellte den Toaster auf die Steinplatten der Terrasse, unter den freien Himmel. Irgendwie kam ihm das wichtig vor, als könne Gott dort besser zusehen. Er hob den Hammer über den Kopf, so wie früher beim Zaunpfählesetzen, als sein Rücken das noch hergab.</p>
+    <p>Er war sich ziemlich sicher, dass der Toaster ihn ansah. Augen hatte er nicht, aber das Chrom spiegelte, und in der Spiegelung sah Herbert sich selbst, verzerrt, gestreckt und mit einem riesigen Kopf, so wie einen in der Geisterbahn die Zerrspiegel zeigen. Das Gesicht im Chrom lächelte, Herbert selbst lächelte nicht.</p>
+    <p>Er schlug zu.</p>
+    <p>Der Hammer prallte ab, als hätte er einen Amboss getroffen. Der Rückstoß fuhr ihm durch beide Arme bis in die Schultern. Etwas in seinem Rücken machte knack, ein Geräusch wie ein Ast im Winter, und Herbert ging auf die Knie. Der Hammer fiel klirrend auf die Steine.</p>
+    <p>Der Toaster hatte keinen Kratzer.</p>
+    <p>Ding, machte er leise. Es klang fast zärtlich.</p>
+    <hr class="break" aria-hidden="true">
+    <p>Den Notarzt rief er nicht. Er kroch in die Küche, weil das Telefon dort hing, das alte, mit der Schnur. Sein Rücken brannte. Als er sich an der Arbeitsplatte hochzog, war der Toaster schon wieder da. Herbert hatte nicht gesehen, wie er hereingekommen war, und er wollte es auch nicht sehen. Er stand neben dem Telefon, und seine Schlitze glühten.</p>
+    <p>Sie waren breiter geworden.</p>
+    <p>Herbert sah es ganz deutlich. Am Morgen waren sie noch schmal genug für eine Scheibe Toast gewesen, Standardmaß Golden Toast. Jetzt hätte man eine Hand hineinlegen können oder einen Unterarm, und sie wurden noch breiter, langsam, wie ein Mund, der sich zum Gähnen öffnet.</p>
+    <p>Die Hitze schlug ihm ins Gesicht, und seine Augenbrauen kräuselten sich.</p>
+    <p>Er dachte an die Witwe Brandes, die man in ihrer Küche gefunden hatte, und daran, dass niemand im Ort erzählte, wie. Er dachte an den dicken Neffen und an die Erleichterung in seinem Gesicht, als Herbert die vier Euro auf den Tapeziertisch gelegt hatte. Jeden Morgen bis zum Schluss.</p>
+    <p>Er dachte an Renate.</p>
+    <p>Du hast dich nie um solche Sachen gekümmert, Herbert, sagte Renate in seinem Kopf, ganz ruhig, ohne jeden Vorwurf. Das hab immer ich gemacht.</p>
+    <p>Die Heizdrähte sangen.</p>
+    <hr class="break" aria-hidden="true">
+    <p>Man fand Herbert Kowalski elf Tage später, weil der Briefträger sich über den vollen Kasten wunderte. Über den Zustand der Küche wird in Wüstenhagen nicht geredet. Gesagt wird nur, dass es nach Grillabend roch und dass die Polizei die Fenster lange offen ließ.</p>
+    <p>Die Haushaltsauflösung war im August. Es gab Kristallvasen, Bücherkisten und eine Wäscheleine voller Hemden, die im Wind hingen wie Gehenkte.</p>
+    <p>Auf dem Tapeziertisch ganz vorn stand ein Toaster aus Chrom, rundlich wie ein alter Buick, auf der Front die geschwungene Schrift ELEKTRA STRAHLKÖNIG. Er war das einzige Ding auf dem ganzen Hof, das sauber war, und er glänzte in der Sonne.</p>
+    <p>Eine junge Frau mit Nasenring nahm ihn in die Hand. Sie arbeitete beim Edeka und war gerade in ihre erste eigene Wohnung gezogen.</p>
+    <p>„Was soll der kosten?“, fragte sie.</p>
+    <p>Hätte sie genau hingehört, und das tat niemand, hätte sie es hören können, leise und geduldig, wie ein Herz kurz vor dem Frühstück:</p>
+    <p>Tick.</p>
+    <p>Tick.</p>
+    <p>Tick.</p>
+  </article>
+
+  <nav class="after" aria-label="Weiterlesen">
+    <a href="../#autor"><small>Zurück</small>Alle Geschichten</a>
+    <a class="next" href="drei-wochen.html"><small>Nächste Geschichte</small>Drei Wochen</a>
+  </nav>
+</main>
+
+<footer>
+  <span>© Torsten Albrecht</span>
+  <span><a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></span>
+</footer>
+
+</body>
+</html>

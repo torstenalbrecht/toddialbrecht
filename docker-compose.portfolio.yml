@@ -1,0 +1,15 @@
+services:
+  portfolio:
+    image: caddy:2-alpine
+    container_name: portfolio-site
+    restart: unless-stopped
+    volumes:
+      # Verzeichnis site/: index, impressum, datenschutz, lebenslauf (html+pdf), fonts/
+      - ./portfolio/site:/usr/share/caddy:ro
+      - ./portfolio/Caddyfile:/etc/caddy/Caddyfile:ro
+    networks:
+      - cloudflared_net
+
+networks:
+  cloudflared_net:
+    external: true

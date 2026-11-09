@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Drei Wochen · Torsten Albrecht</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+  :root{
+    --ink:#201A1E; --ink-soft:#6B6468; --paper:#FFFFFF; --paper-dim:#EAEAEA;
+    --line:rgba(32,26,30,0.14); --wire:#90286B; --accent:#F58301; --aut:#5A1A43;
+    --serif:'Source Serif 4', Georgia, serif;
+    --sans:'IBM Plex Sans', -apple-system, 'Segoe UI', sans-serif;
+    --mono:'IBM Plex Mono', Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --ink:#F1EDEF; --ink-soft:#B9B3B7; --paper:#1C171A; --paper-dim:#2B242A;
+      --line:rgba(245,243,244,0.14); --wire:#D97BB3; --aut:#C88AAE;
+    }
+  }
+  :root[data-theme="dark"]{
+    --ink:#F1EDEF; --ink-soft:#B9B3B7; --paper:#1C171A; --paper-dim:#2B242A;
+    --line:rgba(245,243,244,0.14); --wire:#D97BB3; --aut:#C88AAE;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;}
+  a{color:var(--wire);text-underline-offset:3px;}
+  a:focus-visible{outline:2px solid var(--wire);outline-offset:2px;}
+  header{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between;padding:28px clamp(16px,5vw,48px);border-bottom:1px solid var(--line);}
+  header .mark{font-family:var(--mono);font-size:0.95rem;color:var(--ink);text-decoration:none;}
+  header nav{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:0.92rem;}
+  header nav a{color:var(--ink);text-decoration:none;}
+  header nav a:hover{text-decoration:underline;}
+
+  .title{max-width:38rem;margin:0 auto;padding:clamp(48px,9vw,96px) clamp(16px,5vw,32px) 8px;}
+  .kicker{font-size:0.9rem;color:var(--ink-soft);margin:0 0 18px;}
+  .title h1{font-family:var(--serif);font-weight:500;font-size:clamp(2.6rem,7vw,4.4rem);line-height:1.02;margin:0 0 18px;padding-top:18px;border-top:4px solid var(--aut);width:fit-content;}
+  .sub{font-family:var(--serif);font-size:1.15rem;color:var(--ink-soft);margin:0 0 6px;}
+  .meta{font-family:var(--mono);font-size:0.8rem;color:var(--ink-soft);margin:14px 0 0;}
+
+  article.story-text{max-width:38rem;margin:0 auto;padding:28px clamp(16px,5vw,32px) 40px;
+    font-family:var(--serif);font-size:clamp(1.08rem,1.6vw,1.2rem);line-height:1.72;hyphens:auto;-webkit-hyphens:auto;}
+  .story-text p{margin:0;}
+  .story-text p + p{text-indent:1.4em;}
+  .story-text p.place{font-style:italic;color:var(--ink-soft);margin:0 0 8px;text-indent:0;}
+  .story-text h2.part{font-family:var(--serif);font-weight:500;font-size:1.15rem;color:var(--aut);text-align:center;margin:2.6em 0 1.2em;letter-spacing:0.04em;}
+  .story-text h2.part + p, .story-text hr + p{text-indent:0;}
+  .story-text hr.break{border:0;height:1.6em;margin:1.8em 0;text-align:center;}
+  .story-text hr.break::before{content:"·  ·  ·";color:var(--ink-soft);letter-spacing:0.3em;}
+  .story-text p:last-child::after{content:"";display:inline-block;width:0.55em;height:0.55em;background:var(--aut);margin-left:0.4em;vertical-align:0.05em;}
+
+  .todo{background:#FFF1DF;color:#7A3F00;padding:1px 6px;border-radius:2px;font-family:var(--mono);font-size:0.85em;}
+  .placeholder{border:1px dashed var(--line);border-radius:3px;padding:28px;text-align:center;color:var(--ink-soft);font-family:var(--sans);font-size:1rem;}
+
+  .after{max-width:38rem;margin:0 auto 72px;padding:24px clamp(16px,5vw,32px) 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:0.95rem;}
+  .after a{color:var(--ink);text-decoration:none;}
+  .after a:hover{text-decoration:underline;}
+  .after .next{text-align:right;}
+  .after small{display:block;color:var(--ink-soft);font-size:0.8rem;margin-bottom:2px;}
+  footer{border-top:1px solid var(--line);padding:24px clamp(16px,5vw,48px);font-family:var(--mono);font-size:0.75rem;color:var(--ink-soft);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+  footer a{color:var(--ink-soft);}
+  @media print{header,footer,.after{display:none;} body{background:#fff;color:#000;}}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="mark" href="../">torstenalbrecht.com</a>
+  <nav aria-label="Seiten">
+    <a href="../#autor">Alle Geschichten</a>
+    <a href="../impressum.html">Impressum</a>
+    <a href="../datenschutz.html">Datenschutz</a>
+  </nav>
+</header>
+
+<main>
+  <div class="title">
+    <p class="kicker">Kurzgeschichte · Spionage</p>
+    <h1>Drei Wochen</h1>
+    <p class="sub">Eine Geschichte aus dem Umfeld von <em>Der stille Index</em></p>
+    <p class="meta">Torsten Albrecht · rund 3.800 Wörter · Lesezeit etwa 19 Minuten</p>
+  </div>
+
+  <article class="story-text" lang="de">
+    <p class="place">Beirut, Frühjahr 2026</p>
+    <h2 class="part">I</h2>
+    <p>Im April kam der Khamsin aus der Wüste und legte einen gelben Schleier über die Stadt. Er drang durch die Fensterritzen, setzte sich in die Falten der Vorhänge, knirschte zwischen den Zähnen. Die Leute in Achrafieh sagten, er mache die Menschen gereizt und die Hunde verrückt, und Mara Lenz, die seit vier Jahren in Beirut lebte und noch immer nicht wusste, ob sie die Stadt liebte oder nur nicht mehr ohne sie konnte, hatte in diesem April keinen Grund, ihnen zu widersprechen.</p>
+    <p>Von ihrer Dachterrasse in der Rue Gouraud sah sie bei klarem Wetter bis zum Hafen. An diesem Morgen sah sie nur die Silhouette der Getreidesilos, oder das, was von ihnen übrig war: eine zerbrochene Wand aus Beton, die seit der Explosion im August 2020 dort stand wie ein Zahnstumpf, halb eingestürzt, nie abgerissen. Niemand hatte sich einigen können, ob sie ein Mahnmal sein sollte oder ein Schandfleck. Also stand sie einfach weiter herum, wie so vieles in dieser Stadt.</p>
+    <p>Mara trank ihren Kaffee, türkisch, mit Kardamom, und las zum dritten Mal die Nachricht aus Berlin, die in der Nacht auf dem sicheren Kanal der Residentur eingegangen war.</p>
+    <p><em>Lieferung LEVANT-7 nicht in Tartus angekommen. Umgeleitet nach Latakia, 48 h vor geplantem Zugriff. Bitte Quellenlage prüfen. Hollmann.</em></p>
+    <p>Hollmann war der Residenturleiter. Er schrieb Nachrichten wie Telegramme, ohne Artikel, ohne Höflichkeit, und er schrieb nie <em>Bitte</em> ohne Grund. <em>Quellenlage prüfen</em> hieß in seiner Sprache: Irgendwo ist ein Loch, und es ist deins.</p>
+    <p>LEVANT-7 war ein Container. Vierzig Fuß, blau, deklariert als landwirtschaftliche Maschinenteile, verschifft aus einem Hafen am Schwarzen Meer über Beirut nach Syrien. Darin, wenn die Informationen stimmten: Steuerungsmodule für Drohnen, die in drei Monaten über irgendeinem Dorf im Südlibanon oder im Norden Israels oder irgendwo im Irak abgestürzt wären, mit einer Sprengladung unter dem Bauch. Die Israelis hatten Interesse. Die Amerikaner auch. Die Deutschen hatten die Quelle, und deshalb hatten die Deutschen etwas zu verkaufen. So funktionierte das hier. Man tauschte. Ein Container gegen eine Telefonnummer, eine Telefonnummer gegen einen Namen.</p>
+    <p>Mara hatte die Information vor fünf Wochen bekommen. Sie hatte sie geprüft, verfeinert, mit einer Containernummer und einem Liegeplatz unterfüttert und nach Berlin gemeldet. Berlin hatte sie weitergegeben. Und achtundvierzig Stunden vor dem Zugriff hatte der Container seine Richtung geändert, als hätte ihm jemand ins Ohr geflüstert.</p>
+    <p>Sie stellte die Tasse ab. Unten auf der Rue Gouraud hupte ein Taxi, lange und sinnlos, wie alle Taxis in Beirut.</p>
+    <p>Wer hatte es gewusst?</p>
+    <p>Sie zählte, wie sie es gelernt hatte, nicht die Menschen, die es hätten wissen können, sondern die Menschen, die es gewusst hatten. Die Kette, durch die eine Information gegangen war, Glied für Glied.</p>
+    <p>Yusuf, der den ersten Hinweis gebracht hatte. Aber Yusuf kannte nur die Route, nicht die Containernummer. Und Yusuf war in Tunis gewesen, als der Container umgeleitet wurde.</p>
+    <p>Berlin. Aber in Berlin wussten es so viele, dass ein Leck dort keine Frage war, sondern eine Wahrscheinlichkeit, und Hollmann hätte ihr nicht geschrieben, wenn er Berlin im Verdacht gehabt hätte.</p>
+    <p>Und dann die drei, die ihr geholfen hatten, aus einem vagen Hinweis eine Containernummer zu machen.</p>
+    <p>Nour Haddad – keine Verwandtschaft mit Yusuf, Haddad hießen in der Levante so viele wie in Deutschland Schmidt –, eine Speditionskauffrau in einem Büro in Karantina, die Frachtpapiere sah, bevor sie jemand anderes sah.</p>
+    <p>Elie Matar, der Fahrer der Residentur, ein schweigsamer Maronit aus Jounieh mit Händen wie Schaufeln, der Mara zu jedem Treffen fuhr und auf jedem Parkplatz wartete und nie eine Frage stellte.</p>
+    <p>Und Rami Khoury.</p>
+    <p>Sie sah wieder auf den Hafen, auf den Zahnstumpf der Silos im gelben Dunst. Rami arbeitete dort unten. Zollverwaltung, Abteilung Containerprüfung, ein Schreibtisch in einer Baracke mit Klimaanlage, die nur an geraden Tagen funktionierte. Er hatte ihr den Liegeplatz gegeben. Er hatte ihr gesagt, wann der Container geröntgt werden sollte und wann nicht. Er hatte die Containernummer vor ihr gekannt.</p>
+    <p>Sie mochte ihn. Das war das Problem.</p>
+    <h2 class="part">II</h2>
+    <p>Abu Nadim saß an seinem Tisch im Café Younes in Hamra, wie jeden Dienstag und jeden Donnerstag seit, wie er behauptete, 1974. Er war ein kleiner Mann von achtzig Jahren mit einer Baskenmütze, einer dicken Brille und einem Gebiss, das beim Lachen klapperte. Er hatte in seinem Leben für den libanesischen Militärgeheimdienst gearbeitet, für die Syrer und, eine Weile in den Achtzigern, für die Franzosen, und er hatte, wie er gern sagte, keinen von ihnen jemals betrogen, sondern nur keinem von ihnen alles erzählt.</p>
+    <p>Mara hatte ihn vor vier Jahren kennengelernt, als sie neu in Beirut war und Hollmann sie zu ihm geschickt hatte, mit den Worten: „Der Alte weiß, wie die Stadt atmet. Hör ihm zu und glaub ihm die Hälfte.“ Sie hatte ihm zugehört. Inzwischen glaubte sie ihm etwa zwei Drittel.</p>
+    <p>Sie setzte sich zu ihm, bestellte einen Kaffee, und eine Weile redeten sie über den Khamsin und über die Preise für Brot und über einen Neffen von Abu Nadim, der nach Kanada gegangen war und nie anrief. Dann schob er seine Tasse ein Stück zur Seite, ein Zeichen, dass er bereit war, zuzuhören.</p>
+    <p>„Ein Brunnen ist vergiftet“, sagte sie. Sie redeten Französisch, mit arabischen Brocken, und sie redeten nie in Namen.</p>
+    <p>„Wie viele Brunnen hast du?“</p>
+    <p>„Drei.“</p>
+    <p>Er nickte langsam. „Und du weißt nicht, welcher.“</p>
+    <p>„Nein.“</p>
+    <p>„Hast du einen Lieblingsbrunnen?“</p>
+    <p>Sie sah ihn an. Er lächelte mit seinem klappernden Gebiss.</p>
+    <p>„Man hat immer einen“, sagte er. „Und man hofft immer, dass es nicht der ist. Das ist menschlich. Es ist auch der Grund, warum man es meistens zu spät merkt.“</p>
+    <p>Der Kellner brachte ihren Kaffee. Abu Nadim wartete, bis er wieder gegangen war.</p>
+    <p>„Es gibt einen alten Trick“, sagte er. „So alt, dass jeder ihn kennt. Und gerade weil jeder ihn kennt, glaubt niemand, dass man ihn noch benutzt.“ Er tippte mit dem Zeigefinger auf den Tisch, dreimal, an drei verschiedenen Stellen. „Du gibst jedem Brunnen einen anderen Stein. Eine kleine Sache. Etwas, das wichtig klingt, aber nicht wichtig ist. Ein Name, eine Nummer, ein Ort. Für jeden einen anderen. Und dann wartest du, welcher Stein irgendwo anders wieder auftaucht.“</p>
+    <p>„Und wenn keiner auftaucht?“</p>
+    <p>„Dann war es keiner deiner Brunnen. Oder der Vergifter ist klüger als du.“ Er zuckte mit den Schultern. „Beides kommt vor.“</p>
+    <p>„Wie lange?“</p>
+    <p>„Wie lange es dauert?“ Er trank einen Schluck, behielt ihn eine Weile im Mund, schluckte. „Bei den Syrern drei Tage. Bei den Iranern eine Woche, die sind gründlich. Bei den Israelis erfährst du es nie, die haben schon gewusst, was du ihnen nicht erzählt hast.“ Er lachte, und das Gebiss klapperte. „Bei allen anderen – zwei, drei Wochen. Je nachdem, wie viele Hände dazwischen sind.“</p>
+    <p>Sie trank ihren Kaffee. Er war zu süß.</p>
+    <p>„Und wenn du weißt, welcher Brunnen es ist?“</p>
+    <p>Abu Nadim sah sie lange an, über die dicke Brille hinweg, und für einen Moment war nichts Großväterliches mehr in seinem Gesicht.</p>
+    <p>„Dann, meine Tochter, hast du ein anderes Problem. Dann musst du entscheiden, ob du den Brunnen zuschüttest oder ob du weiter daraus trinkst und nur aufpasst, was du hineinwirfst.“ Er zog die Tasse wieder zu sich heran. „Die meisten schütten zu. Die Klugen trinken weiter. Die ganz Klugen fragen sich vorher, warum der Brunnen vergiftet ist.“</p>
+    <h2 class="part">III</h2>
+    <p>Sie legte die Steine in einer Woche.</p>
+    <p>Nour bekam ihren am Montag, in dem engen Büro in Karantina, zwischen Aktenordnern und einem Ventilator, der den gelben Staub nur von einer Ecke in die andere schob. Mara fragte sie nach Frachtpapieren für ein Schiff, das in zehn Tagen aus Mersin erwartet wurde, und erwähnte nebenbei, dass Berlin sich besonders für eine Ladung auf der <em>Al Waha</em> interessiere, einem Frachter unter der Flagge von Togo. Die <em>Al Waha</em> existierte. Sie lag seit einem halben Jahr mit Maschinenschaden in Piräus und würde nie wieder irgendwohin fahren. Nour schrieb den Namen auf einen Notizzettel, wie sie alles aufschrieb, und nickte.</p>
+    <p>Elie bekam seinen am Mittwoch. Er fuhr sie die Küstenstraße nach Norden, nach Batroun, zu einem Treffen, das es nicht gab, und auf halber Strecke ließ Mara ihr Diensttelefon klingeln und führte ein Gespräch mit niemandem. Sie sagte in schlechtem Arabisch, damit er sicher war, sie zu verstehen, dass das Lager in Chekka, das neben der Zementfabrik, in der nächsten Woche wichtig werde. Es gab in Chekka neben der Zementfabrik kein Lager. Es gab dort ein Feld mit Olivenbäumen und einen Kiosk, der Zigaretten verkaufte. Elie sah im Rückspiegel nicht zu ihr hin. Er sah nie im Rückspiegel zu ihr hin.</p>
+    <p>Rami bekam seinen am Freitag.</p>
+    <p>Sie trafen sich, wie immer, an den Taubenfelsen von Raouché, kurz vor Sonnenuntergang, wenn die Corniche voll war mit Spaziergängern, Familien, Männern mit Angelruten, Verkäufern von Kaffee und gerösteten Kichererbsen. Zwei Menschen, die an der Brüstung lehnten und aufs Meer sahen, waren hier so unsichtbar wie zwei Steine am Strand. Der Khamsin hatte sich für ein paar Stunden gelegt, und das Licht über dem Wasser war klar und kupfern.</p>
+    <p>Rami war Anfang vierzig, schmal, mit früh ergrautem Haar und einer Brille, die er ständig hochschob. Er trug immer denselben dunkelblauen Pullover, egal bei welchem Wetter, weil er, wie er einmal gesagt hatte, in der Baracke am Hafen sonst erfriere. Er hatte die Angewohnheit, beim Reden die Hände zu bewegen, als spiele er ein unsichtbares Instrument, und tatsächlich spielte er eines: die Oud, abends, in seiner Wohnung in Mar Mikhaël, für seine Tochter.</p>
+    <p>„Maya hat gefragt, ob die deutsche Dame wieder Schokolade mitbringt“, sagte er zur Begrüßung.</p>
+    <p>Mara zog eine Tafel aus der Tasche, Ritter Sport, Marzipan, die Maya beim letzten Mal so gemocht hatte, dass sie die Verpackung aufbewahrt hatte. Rami steckte sie ein und lächelte, und Mara spürte, wie etwas in ihr sich zusammenzog.</p>
+    <p>„Wie geht es ihr?“</p>
+    <p>Er schob die Brille hoch. „Die Werte sind schlechter. Die Ärzte im Hôtel-Dieu sagen, sie braucht bald eine Transplantation. Hier ist das schwierig. In Paris gäbe es ein Programm, aber das kostet.“ Er zuckte mit den Schultern, eine Bewegung, in der sechs Jahre Bankenkrise lagen, eingefrorene Konten, eine Währung, die neunzig Prozent ihres Werts verloren hatte. „Wir schaffen das. Inschallah.“</p>
+    <p>Sie redeten eine Weile über Maya, über die Schule, über ein Lied, das sie auf der Oud lernen wollte, ein altes Lied von Fairuz, das jedes Kind in Beirut kannte und das Rami seiner Tochter abends vorspielte, bis sie einschlief. Dann, als die Sonne den Horizont berührte und die Felsen schwarz wurden, kam Mara zur Sache.</p>
+    <p>Sie fragte ihn nach dem Röntgenplan für die nächsten zwei Wochen. Und dann, beiläufig, mit genau der richtigen Mischung aus Müdigkeit und Wichtigkeit, sagte sie, dass Berlin jetzt eine Firma im Blick habe, eine Firma namens <em>Levant Marine Supply</em>, registriert in Limassol, die angeblich als Empfänger für die nächste Lieferung dienen sollte.</p>
+    <p><em>Levant Marine Supply</em> gab es nicht. Mara hatte den Namen am Vorabend auf ihrer Dachterrasse erfunden, mit einem Glas Wein und einer Liste zypriotischer Firmennamen, die sie aus einem Register abgeschrieben hatte, um sicherzugehen, dass es keinen Treffer gab.</p>
+    <p>Rami schob die Brille hoch. „Levant Marine Supply“, wiederholte er. „Ich kann nachsehen, ob was durchkommt.“</p>
+    <p>„Danke, Rami.“</p>
+    <p>Er sah aufs Meer. Die Sonne war weg. Hinter ihnen gingen die Straßenlaternen an, eine nach der anderen.</p>
+    <p>„Mara“, sagte er. Er benutzte ihren Vornamen selten. „Wenn das hier irgendwann aufhört – meine Arbeit für euch –, was passiert dann?“</p>
+    <p>„Dann hört es auf.“</p>
+    <p>„Einfach so?“</p>
+    <p>„Wir sorgen dafür, dass es dir gut geht. Das ist das Versprechen.“</p>
+    <p>Er nickte, langsam. Dann lächelte er wieder, das schiefe Lächeln, das sie mochte.</p>
+    <p>„Ihr Deutschen. Ihr versprecht immer alles so ordentlich.“</p>
+    <h2 class="part">IV</h2>
+    <p>Dann wartete sie.</p>
+    <p>In der ersten Woche passierte nichts. Sie arbeitete, schrieb Berichte, ging zu einem Empfang in der französischen Botschaft, wo sie mit einem Attaché über Weinbau in der Bekaa-Ebene redete und mit einer Kollegin aus der Wirtschaftsabteilung über Kindergärten. Hollmann fragte zweimal nach dem Stand. Sie sagte: „Ich prüfe.“ Er sagte: „Prüf schneller.“</p>
+    <p>In der zweiten Woche kam Yusuf aus Tunis.</p>
+    <p>Sie trafen sich in einem Hotelzimmer im fünften Stock des Albergo in Gemmayzeh, einem alten Haus mit Kachelböden und einem Dachgarten voller Bougainvillea, das sie nur für ihn benutzte. Er kam pünktlich, wie immer, und setzte sich auf den Stuhl am Fenster, und sie bestellte Kaffee beim Zimmerservice, und als er kam, ließ Yusuf ihn stehen, bis er kalt war, und trank ihn dann in kleinen, vorsichtigen Schlucken, als wäre er heiß.</p>
+    <p>Er brachte nichts Neues über LEVANT-7. Er brachte eine Route über Libyen, ein paar Namen in Sfax, eine Beobachtung über einen Mann, der zu oft in einem bestimmten Hotel in Tunis abstieg. Mara schrieb alles auf. Am Ende, als er schon aufstand, blieb er an der Tür stehen.</p>
+    <p>„Sie sehen müde aus, Madame.“</p>
+    <p>„Der Khamsin.“</p>
+    <p>„Nein.“ Er schüttelte den Kopf. „Das ist nicht der Wind. Das ist, wenn man jemandem nicht mehr glaubt und es ihm noch nicht sagen darf.“</p>
+    <p>Sie sah ihn an. Er lächelte, ein bisschen traurig.</p>
+    <p>„Ich kenne das Gesicht“, sagte er. „Ich sehe es jeden Morgen im Spiegel.“</p>
+    <p>Dann ging er.</p>
+    <p>In der dritten Woche begann sie, nachts nicht zu schlafen. Sie lag auf dem Bett unter dem Ventilator und sah an die Decke und ging die drei Gesichter durch, wieder und wieder. Nour mit ihrem Notizzettel. Elie, der nie in den Rückspiegel sah. Rami, der die Brille hochschob und von seiner Tochter erzählte. Sie versuchte, sich vorzustellen, wie jeder von ihnen sie verriet. Bei Nour gelang es ihr leicht. Bei Elie mühsam. Bei Rami gar nicht.</p>
+    <p>Genau das, hätte Abu Nadim gesagt, ist das Problem.</p>
+    <h2 class="part">V</h2>
+    <p>Am einundzwanzigsten Tag saß sie mit Henrik Sjöberg auf dem Dach eines Hauses in Mar Mikhaël, das einem schwedischen Fotografen gehörte, der nie da war. Der Khamsin war endgültig weitergezogen, und die Nacht war warm und klar, und unten in den Gassen spielte aus irgendeiner Bar Musik, die sich mit dem Lärm der Generatoren mischte. Sie tranken Arak mit Wasser, milchig weiß in hohen Gläsern, und aßen Pistazien aus einer Papiertüte.</p>
+    <p>Henrik erzählte von seinem Boot. Er hatte damals schon angefangen, davon zu reden, obwohl er noch kein Holz besaß und keine Werkstatt, nur eine Zeichnung, die er auf eine Serviette gemalt hatte und in der Brieftasche mit sich trug. Mara hörte zu, und das Arak machte die Sterne weicher.</p>
+    <p>„Die Franzosen sind übrigens nervös“, sagte er irgendwann, zwischen dem Kiel und dem Mast.</p>
+    <p>„Die Franzosen sind immer nervös.“</p>
+    <p>„Diesmal mehr als sonst.“ Er knackte eine Pistazie. „Ihr Mann im Hafen hat ihnen vor zwei Wochen einen Namen verkauft. Eine zypriotische Firma. Sie haben alles umgegraben, Limassol, Nikosia, die Register, die Banken. Nichts. Die Firma existiert nicht. Jetzt fragen sie herum, ob jemand anderes etwas weiß. Sie haben auch uns gefragt.“</p>
+    <p>Mara hielt ihr Glas fest.</p>
+    <p>„Wie heißt die Firma?“</p>
+    <p>„Levant Marine Supply.“ Er sprach es übertrieben englisch aus, wie einen Witz. „Klingt wie ein Laden für Bootszubehör. Vielleicht sollte ich da mein Holz kaufen.“</p>
+    <p>Sie lachte. Sie hörte sich lachen, an der richtigen Stelle, in der richtigen Länge, und dachte, dass sie es gut machte. Dann trank sie das Glas aus, in einem Zug, und goss sich nach, ohne Wasser.</p>
+    <p>Drei Wochen. Abu Nadim hatte recht gehabt. <em>Bei allen anderen – zwei, drei Wochen. Je nachdem, wie viele Hände dazwischen sind.</em></p>
+    <p>Nicht die Syrer. Nicht die Iraner. Die Franzosen.</p>
+    <p>Rami hatte nicht an den Feind verkauft. Er hatte an Freunde verkauft, an einen befreundeten Dienst, an Menschen, die mit ihr auf denselben Empfängen standen und über Weinbau in der Bekaa redeten. Er hatte doppelt kassiert, bei den Deutschen und bei den Franzosen, für dieselbe Information. Für ein Programm in Paris, das eine Transplantation bezahlte.</p>
+    <p>Und irgendwo auf dem Weg von Rami zu den Franzosen und von den Franzosen zu ihren Partnern und zu deren Partnern, durch all die Hände, die dazwischen waren, war die Containernummer von LEVANT-7 an jemanden gegangen, der sie nach Damaskus weitergab. Vielleicht durch Gier. Vielleicht durch Nachlässigkeit. Vielleicht durch einen Tausch, den irgendein Franzose für klug gehalten hatte.</p>
+    <p>Rami hatte niemanden verraten. Er hatte nur eine Information zweimal verkauft. Und achtundvierzig Stunden vor dem Zugriff war ein Container nach Latakia abgebogen, und in drei Monaten würde irgendwo eine Drohne fliegen, die nicht hätte fliegen sollen.</p>
+    <p>„Du bist still, Lenz“, sagte Henrik.</p>
+    <p>„Ich denke nach.“</p>
+    <p>„Worüber?“</p>
+    <p>Sie sah über die Dächer, über die Generatoren und die Satellitenschüsseln und die Wäscheleinen, in Richtung Hafen, wo in der Dunkelheit der Zahnstumpf der Silos stand.</p>
+    <p>„Weißt du, was das Schlimmste an unserem Beruf ist?“, sagte sie. Das Arak sprach jetzt mit, sie merkte es und ließ es zu. „Nicht, dass Leute sterben. Das passiert. Das ist der Preis, das wissen alle vorher. Das Schlimmste ist, dass man nie erfährt, ob man es hätte verhindern können.“</p>
+    <p>Henrik sah sie lange an. Dann legte er ihr eine schwere, warme Hand auf die Schulter und ließ sie dort, ohne etwas zu sagen, bis die Musik in der Bar unten aufhörte.</p>
+    <p>Er fragte nicht, wer es war. Das war das, was einer Freundschaft in ihrem Beruf am nächsten kam.</p>
+    <h2 class="part">VI</h2>
+    <p>Hollmann brauchte für seine Entscheidung vier Minuten.</p>
+    <p>„Abschalten“, sagte er. Sie saßen im abhörsicheren Raum der Residentur, einem fensterlosen Kasten im Keller der Botschaft, in dem es nach Teppich und Ozon roch. „Sofort. Keine Abfindung, er hat doppelt kassiert. Keine Übergabe an die Libanesen, das ist nicht unser Stil, und die Franzosen sollen ihren Dreck selbst wegmachen. Du sagst ihm, dass die Zusammenarbeit beendet ist. Wenn er fragt, warum, sagst du: Umstrukturierung.“</p>
+    <p>„Er hat eine Tochter. Sie braucht eine Transplantation.“</p>
+    <p>Hollmann sah sie an, über seine Lesebrille hinweg. Er war kein grausamer Mann. Er war ein Mann, der seit dreißig Jahren in Städten wie dieser arbeitete und der gelernt hatte, dass Mitleid ein Luxus war, den man sich nicht leisten konnte, solange andere Menschen noch am Leben waren.</p>
+    <p>„Lenz“, sagte er. „Wegen dieser Transplantation fliegt in drei Monaten eine Drohne über ein Dorf. Willst du mir erzählen, wessen Kind dann wichtiger ist?“</p>
+    <p>Sie wollte es ihm nicht erzählen. Sie hatte keine Antwort darauf. Sie hatte nie eine gehabt.</p>
+    <hr class="break" aria-hidden="true">
+    <p>Sie trafen sich ein letztes Mal an den Taubenfelsen. Es war Abend, wie immer, und die Corniche war voll, wie immer, und die Sonne ging über dem Meer unter, kupfern und gleichgültig.</p>
+    <p>Rami kam fünf Minuten zu spät, was er sonst nie tat. Er lehnte sich neben sie an die Brüstung, schob die Brille hoch und sah aufs Wasser. Er sagte nichts. Sie sagte auch nichts. Sie standen eine Weile so, zwei Steine am Strand.</p>
+    <p>„Maya hat nach der Schokolade gefragt“, sagte er schließlich.</p>
+    <p>Mara hatte keine dabei. Sie hatte sie in der Botschaft auf dem Schreibtisch liegen lassen, absichtlich oder nicht, sie wusste es selbst nicht.</p>
+    <p>„Das nächste Mal“, sagte sie.</p>
+    <p>Er nickte. Er wusste, dass es kein nächstes Mal geben würde. Sie sah es an der Art, wie er nickte, an der Art, wie seine Hände still auf der Brüstung lagen und kein unsichtbares Instrument spielten.</p>
+    <p>„Rami“, sagte sie. „Die Zusammenarbeit ist beendet. Berlin strukturiert um.“</p>
+    <p>Er lachte leise, nicht bitter, fast erleichtert.</p>
+    <p>„Umstrukturierung“, sagte er. „Natürlich.“</p>
+    <p>Sie hätte ihm sagen können, dass sie es wusste. Die Franzosen, Levant Marine Supply, die drei Wochen. Sie hätte ihn fragen können, warum, obwohl sie die Antwort kannte. Sie hätte ihn anschreien können oder um Entschuldigung bitten. Sie tat nichts davon. Sie griff in ihre Tasche und gab ihm einen Umschlag.</p>
+    <p>Er wog ihn in der Hand, ohne ihn zu öffnen.</p>
+    <p>„Was ist das?“</p>
+    <p>„Für Maya.“</p>
+    <p>Es war nicht das Geld der Residentur. Hollmann hatte gesagt: keine Abfindung. Es war ihr eigenes, abgehoben in drei Tranchen von drei verschiedenen Automaten, in Dollar, weil das libanesische Pfund nichts mehr wert war. Es reichte nicht für eine Transplantation in Paris. Es reichte für ein paar Monate Dialyse, vielleicht für einen Flug.</p>
+    <p>Rami sah sie an. Hinter der Brille waren seine Augen nass, aber seine Stimme war ruhig.</p>
+    <p>„Du weißt es“, sagte er.</p>
+    <p>Sie antwortete nicht. Das war Antwort genug.</p>
+    <p>Er steckte den Umschlag in die Innentasche seines dunkelblauen Pullovers. Dann legte er für einen Moment seine Hand auf ihre, auf der Brüstung, kurz und leicht, und nahm sie wieder weg.</p>
+    <p>„Ihr Deutschen“, sagte er. „Ihr versprecht immer alles so ordentlich.“</p>
+    <p>Er drehte sich um und ging die Corniche hinunter, in Richtung Ain el-Mreisseh, zwischen den Spaziergängern und den Verkäufern und den Familien mit Kinderwagen, ein schmaler Mann in einem zu warmen Pullover, und sie sah ihm nach, bis sie ihn nicht mehr von den anderen unterscheiden konnte.</p>
+    <p>Sie sah ihn nie wieder.</p>
+    <hr class="break" aria-hidden="true">
+    <p>Im Juni ging Mara noch einmal in den Hafen, mit einem Vorwand und einem Ausweis der Botschaft. In der Baracke der Zollverwaltung, an dem Schreibtisch unter der Klimaanlage, die nur an geraden Tagen funktionierte, saß eine junge Frau, die sie nicht kannte. Sie fragte nach Rami Khoury. Die Frau zuckte mit den Schultern. Gekündigt, sagte sie. Oder versetzt. Sie wisse es nicht genau.</p>
+    <p>In Mar Mikhaël war die Wohnung im dritten Stock leer. Kein Name am Klingelschild. Die Nachbarin im zweiten Stock, eine alte Frau mit einem Rosenkranz, sagte, die Familie sei vor ein paar Wochen weggezogen, nachts, mit einem Lieferwagen. Nach Zypern vielleicht. Oder nach Frankreich. Das Mädchen sei krank gewesen. Man habe abends oft Musik gehört, ein Instrument, ganz leise. Seit sie weg seien, sei es still.</p>
+    <p>Mara fragte nicht weiter. Sie wusste, dass es zwei Möglichkeiten gab. Entweder Rami hatte mit ihrem Geld und dem der Franzosen seine Tochter genommen und war gegangen, irgendwohin, wo es ein Krankenhaus gab und ein Programm. Oder jemand anderes, jemand, dem LEVANT-7 mehr bedeutet hatte als den Franzosen, hatte herausgefunden, woher die Containernummer stammte, und war nachts mit einem Lieferwagen gekommen.</p>
+    <p>Sie würde es nie erfahren. Sie hatte es Henrik auf dem Dach gesagt, betrunken, und sie hatte damals noch nicht gewusst, wie recht sie hatte.</p>
+    <hr class="break" aria-hidden="true">
+    <p>Im Café Younes in Hamra saß Abu Nadim an seinem Tisch, wie jeden Dienstag. Mara setzte sich zu ihm. Er sah sie lange an und schob dann seine Tasse ein Stück zur Seite.</p>
+    <p>„Du hast den Brunnen gefunden“, sagte er.</p>
+    <p>„Ja.“</p>
+    <p>„Und zugeschüttet.“</p>
+    <p>„Ja.“</p>
+    <p>Er nickte, als hätte er nichts anderes erwartet. „Und hast du dich vorher gefragt, warum er vergiftet war?“</p>
+    <p>„Ich wusste es.“</p>
+    <p>„Und?“ Er beugte sich vor, und das Gebiss klapperte leise. „Hat es geholfen?“</p>
+    <p>Sie sah aus dem Fenster auf die Rue Hamra, auf die Autos und die Händler und eine Gruppe Studenten, die lachend vorbeiging, und dachte an eine Tafel Schokolade, die auf einem Schreibtisch in einer Botschaft lag und langsam in der Hitze weich wurde.</p>
+    <p>„Nein“, sagte sie.</p>
+    <p>Abu Nadim lehnte sich zurück. „Gut“, sagte er. „Dann hast du verstanden, wie es geht.“</p>
+    <p>Ein paar Tage später, am längsten Tag des Jahres, fuhr in Lyon ein Lieferwagen in eine Menschenmenge, und Europa beschloss, dass so etwas nie wieder geschehen dürfe. Mara las die Nachricht auf ihrer Dachterrasse in der Rue Gouraud, mit Blick auf die Silos, und dachte, ohne zu wissen warum, an Rami.</p>
+    <p>Den Trick mit den Steinen benutzte sie danach fünf Jahre lang nicht mehr. Bis zu einem Dienstagabend in einem Waschsalon im Wedding, zwischen Maschine neun und einem kaputten Getränkeautomaten.</p>
+  </article>
+
+  <nav class="after" aria-label="Weiterlesen">
+    <a href="../#autor"><small>Zurück</small>Alle Geschichten</a>
+    <a class="next" href="der-strahlkoenig.html"><small>Nächste Geschichte</small>Der Strahlkönig</a>
+  </nav>
+</main>
+
+<footer>
+  <span>© Torsten Albrecht</span>
+  <span><a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></span>
+</footer>
+
+</body>
+</html>
