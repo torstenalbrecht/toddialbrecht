@@ -1,0 +1,195 @@
+"""Build torstenalbrecht.com index.html (style: Konsole hell) from a project list."""
+import html, os, sys
+
+OUT = sys.argv[1] if len(sys.argv) > 1 else "site/index.html"
+
+# (slug, name, repo path, private?, website or None, description)
+SECTIONS = [
+  ("entwickler/ki", "Eigene Modelle und KI-Experimente", "#B85F00", [
+    ("minecraft-llm-agent", "minecraft-llm-agent", "torstenalbrecht/minecraft-llm-agent", True, None,
+     "Ein Sprachmodell, Claude oder lokal über Ollama, spielt Minecraft per Tool-Calling. Man schaut im Browser zu oder gibt ihm im Chat Aufträge."),
+    ("mini-llm", "mini·llm", "torstenalbrecht/mini-llm", False, None,
+     "Ein eigenes kleines Sprachmodell in GPT-Bauweise: 858.880 Parameter, 3,4 MB. Mit Chat, einem Inspector zum Zusehen beim Rechnen und Training im Browser."),
+    ("mini-llm-doom", "mini·llm doom", "torstenalbrecht/mini-llm-doom", False, None,
+     "Eine Variante der mini·llm, die Doom und Doom II spielt und dabei lernt. Die Tokens sind Bildausschnitte statt Buchstaben: 638.092 Parameter, 2,55 MB."),
+    ("mini-llm-kiosk", "mini·llm kiosk", "torstenalbrecht/mini-llm-kiosk", False, None,
+     "Die öffentliche Ausstellungsversion der mini·llm: Satzanfang eingeben, das Modell schreibt weiter, und daneben sieht man live, wie es jedes Zeichen auswählt."),
+  ]),
+  ("entwickler/apps", "Im Einsatz und in Arbeit", "#90286B", [
+    ("kopfwetter", "Kopfwetter", "kopfwetter/kopfwetter", False, "https://kopfwetter.app",
+     "Selbst gehostetes Stimmungstagebuch mit Ende-zu-Ende-Verschlüsselung, Zwei-Faktor-Login und mehreren Konten. Für Web, iOS und Android, Open Source unter AGPL-3.0."),
+    ("ultracycling-app", "ultracycling.app", "torstenalbrecht/ultracycling-app", True, "https://ultracycling.app",
+     "Trainings-Coach, Rennplaner und Indoor-Trainer in einer App: aus der GPX-Strecke werden Etappenplan, Versorgungslücken und eine Simulation mit historischem Wetter."),
+    ("kudocards", "Kudo-Karten", "torstenalbrecht/kudocards", False, "https://kudocardsfrom.me",
+     "Web-App zum Versenden von Anerkennungskarten per E-Mail, mit eigenem Mailserver und Captcha gegen Spam."),
+  ]),
+  ("entwickler/games", "Spiele im Browser", "#5A1A43", [
+    ("rondle", "Rondle", "torstenalbrecht/rondle", True, "https://rondle.app",
+     "Das tägliche Radsport-Rätsel: jeden Tag fünf Fragen aus Straße, Bahn und Cyclocross, weltweit dieselben, auf Deutsch und Englisch."),
+    ("roter-september-game", "Flucht von Roter September", "torstenalbrecht/roter-september-game", True, "https://roter-september.de",
+     "Kooperatives Krisenspiel: Zwerge halten eine havarierte Raumstation 60 Minuten am Leben, bis die Rettung andockt. Solo, mit KI-Zwergen oder online."),
+  ]),
+  ("aktivismus", "Offene Daten, mit Quelle zu jeder Zahl", "#90286B", [
+    ("crisis-in-data", "Crisis in Data", "aktivismus/crisis-in-data", False, "https://crisisindata.org",
+     "Kriege und humanitäre Krisen in Zahlen: Gaza, Sudan, DR Kongo, Myanmar, Jemen, Ukraine und die Klimakrise, als Diagramme aus offenen Daten. Deutsch und Englisch."),
+    ("afd-monitor", "AfD-Monitor", "aktivismus/afd-monitor", False, "https://afd-monitor.de",
+     "Dokumentiert die öffentliche Kommunikation der AfD in sozialen Medien, Parlamenten und Kommunen, mit Narrativ-Erkennung und Abgleich mit unabhängigen Faktenchecks."),
+  ]),
+  ("sonstiges", "Werkzeuge für den Betrieb", "#6B6468", [
+    ("seccheck", "seccheck", "torstenalbrecht/seccheck", False, None,
+     "Zentrale Sicherheits-Scans für GitLab-Repositories mit Semgrep, Gitleaks und Trivy, pro Repository im Merge Request und als Gesamtreport."),
+    ("scripts", "scripts", "torstenalbrecht/scripts", False, None,
+     "Kleine Helfer in Python und zsh für den Alltag."),
+  ]),
+]
+
+def e(s): return html.escape(s, quote=True)
+
+def card(slug, name, repo, private, web, desc, color):
+    links = []
+    if web:
+        host = web.split("//", 1)[1]
+        links.append(f'<a class="lk" href="{e(web)}" target="_blank" rel="noopener"><span class="k">web</span><span class="v">{e(host)}</span></a>')
+    if private:
+        links.append('<span class="lk priv"><span class="k">repo</span>privat</span>')
+    else:
+        links.append(f'<a class="lk" href="https://gitlab.com/{e(repo)}" target="_blank" rel="noopener"><span class="k">repo</span><span class="v">{e(repo)}</span></a>')
+    return f'''      <article class="card">
+        <div class="head">
+          <img class="ico" src="icons/{slug}.svg" alt="" width="44" height="44" loading="lazy">
+          <div><h3>{e(name)}</h3><div class="path" style="color: {color}">{e(repo.split("/")[-1])}/</div></div>
+        </div>
+        <p>{e(desc)}</p>
+        <div class="links">{"".join(links)}</div>
+      </article>'''
+
+sections_html = []
+for path, comment, color, items in SECTIONS:
+    anchor = path.replace("/", "-")
+    cards = "\n".join(card(*it, color) for it in items)
+    sections_html.append(f'''    <div class="block" id="{anchor}">
+      <p class="cmd">$ ls ./{path} <span class="c"># {e(comment)}</span></p>
+      <div class="grid">
+{cards}
+      </div>
+    </div>''')
+
+dev = "\n".join(sections_html[:3])
+akt = sections_html[3]
+sonst = sections_html[4]
+
+PAGE = f'''<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Torsten Albrecht</title>
+<meta name="description" content="Torsten Albrecht: Entwickler, Aktivist, Agile Coach und Autor. KI-Experimente, Apps, Spiele, offene Daten und Kurzgeschichten.">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+  :root{{--ink:#201A1E;--soft:#6B6468;--mid:#4A4447;--line:#E2DEE0;--dash:#D6D0D3;--mag:#90286B;--org:#F58301;--orgtxt:#B85F00;--paper:#FFFFFF;--tint:#F7F0F4;
+    --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;--sans:'IBM Plex Sans',-apple-system,'Segoe UI',sans-serif;}}
+  *{{box-sizing:border-box}}
+  html{{scroll-behavior:smooth}}
+  body{{margin:0;background:var(--paper);color:var(--ink);font-family:var(--mono);-webkit-font-smoothing:antialiased}}
+  a{{color:var(--ink);text-decoration:none}}
+  a:hover{{color:var(--mag)}}
+  a:focus-visible{{outline:2px solid var(--mag);outline-offset:3px;border-radius:2px}}
+  header{{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between;padding:20px clamp(16px,5vw,56px);border-bottom:1px solid var(--line);font-size:14px}}
+  header nav{{display:flex;flex-wrap:wrap;gap:6px 20px;color:var(--soft)}}
+  header nav a{{color:var(--soft)}}
+  main{{max-width:1120px;margin:0 auto;padding:0 clamp(16px,5vw,56px) 56px}}
+  .hero{{padding:clamp(56px,10vw,96px) 0 clamp(48px,8vw,72px)}}
+  .prompt{{margin:0 0 22px;font-size:15px;color:var(--soft)}}
+  h1{{margin:0 0 24px;font-weight:500;font-size:clamp(34px,5.4vw,64px);line-height:1.1}}
+  .cursor{{color:var(--org)}}
+  .lede{{margin:0;max-width:680px;font-family:var(--sans);font-size:clamp(17px,1.6vw,19px);line-height:1.6;color:var(--mid)}}
+  section{{padding:36px 0;border-top:1px solid var(--line)}}
+  .cmd{{margin:0 0 16px;font-size:14px;color:var(--soft)}}
+  .cmd .c{{color:#8A8287}}
+  .block+.block{{margin-top:34px}}
+  .grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}}
+  .card{{border:1px solid var(--line);border-radius:8px;padding:20px;display:flex;flex-direction:column;gap:12px}}
+  .head{{display:flex;gap:14px;align-items:center}}
+  .ico{{width:44px;height:44px;border-radius:10px;flex:none;object-fit:contain}}
+  h3{{margin:0;font-size:18px;font-weight:500}}
+  .path{{font-size:12px;margin-top:2px}}
+  .card p{{margin:0;font-family:var(--sans);font-size:15px;line-height:1.55;color:var(--mid)}}
+  .links{{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px}}
+  .lk{{display:inline-flex;gap:8px;align-items:baseline;font-size:12.5px;border:1px solid var(--line);border-radius:4px;padding:6px 10px;color:var(--ink);max-width:100%}}
+  .lk .v{{min-width:0;overflow-wrap:anywhere}}
+  a.lk:hover{{border-color:var(--mag);color:var(--mag)}}
+  .lk .k{{color:var(--soft);flex:none}}
+  .lk.priv{{color:var(--soft);border-style:dashed}}
+  .two{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:36px}}
+  .note{{margin:0;font-family:var(--sans);font-size:16px;line-height:1.6;color:var(--mid)}}
+  .todo{{color:var(--orgtxt)}}
+  .file{{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px dashed var(--dash)}}
+  .file span:last-child{{color:var(--soft)}}
+  .go{{display:inline-block;margin-top:14px;font-weight:500;color:var(--mag)}}
+  footer{{border-top:1px solid var(--line);padding:24px clamp(16px,5vw,56px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px;font-size:13px;color:var(--soft)}}
+  footer a{{color:var(--soft)}}
+  footer a.stance{{color:var(--ink);font-weight:500;font-size:15px;text-decoration:underline;text-decoration-color:var(--org);text-decoration-thickness:2px;text-underline-offset:4px}}
+  @media (prefers-reduced-motion:no-preference){{.cursor{{animation:blink 1.1s steps(1) infinite}}@keyframes blink{{50%{{opacity:0}}}}}}
+</style>
+</head>
+<body>
+
+<header>
+  <a href="./"><span style="color: var(--orgtxt)">~</span>/torstenalbrecht.com</a>
+  <nav aria-label="Bereiche">
+    <a href="#entwickler">./entwickler</a><a href="#aktivismus">./aktivismus</a><a href="#agile-coach">./agile-coach</a><a href="#autor">./autor</a><a href="https://blog.torstenalbrecht.com" target="_blank" rel="noopener">./blog</a>
+  </nav>
+</header>
+
+<main>
+  <div class="hero">
+    <p class="prompt"><span style="color: var(--mag)">torsten@hannover</span>:<span style="color: var(--orgtxt)">~</span>$ whoami</p>
+    <h1>Torsten Albrecht<span class="cursor" aria-hidden="true">_</span></h1>
+    <p class="lede">Entwickler, Aktivist, Agile Coach und Autor. Ich baue KI-Experimente, Apps und Spiele, mache Krisen in Daten sichtbar und schreibe Kurzgeschichten.</p>
+  </div>
+
+  <section id="entwickler">
+{dev}
+  </section>
+
+  <section id="aktivismus">
+{akt}
+  </section>
+
+  <section>
+{sonst}
+  </section>
+
+  <section class="two">
+    <div id="agile-coach">
+      <p class="cmd">$ cat ./agile-coach/README</p>
+      <p class="note">Teams und Führungskräfte auf dem Weg zu selbstorganisiertem Arbeiten begleiten: Scrum, Kanban, Management 3.0.<br><span class="todo" style="font-family: var(--mono)">// Themen folgen</span></p>
+    </div>
+    <div id="autor">
+      <p class="cmd">$ ls ./autor <span class="c"># Kurzgeschichten</span></p>
+      <a class="file" href="geschichten/drei-wochen.html" target="_blank" rel="noopener"><span>drei-wochen.txt</span><span>Spionage · 19 min</span></a>
+      <a class="file" href="geschichten/der-strahlkoenig.html" target="_blank" rel="noopener"><span>der-strahlkoenig.txt</span><span>Horror · 8 min</span></a>
+    </div>
+  </section>
+
+  <section id="blog">
+    <p class="cmd">$ cd ./blog <span class="c"># blog.torstenalbrecht.com</span></p>
+    <p class="note">Texte zu Politik, humanitären Krisen und allem, was sonst nicht in ein Repository passt.</p>
+    <a class="go" href="https://blog.torstenalbrecht.com" target="_blank" rel="noopener">cd blog.torstenalbrecht.com →</a>
+  </section>
+</main>
+
+<footer>
+  <a href="mailto:kontakt@torstenalbrecht.com">kontakt@torstenalbrecht.com</a>
+  <a class="stance" href="https://youtu.be/dDB-LVYLoXU?t=1285" target="_blank" rel="noopener">Ganz klar gegen Nazis.</a>
+  <span><a href="impressum.html" target="_blank" rel="noopener">impressum</a> · <a href="datenschutz.html" target="_blank" rel="noopener">datenschutz</a></span>
+</footer>
+
+</body>
+</html>
+'''
+os.makedirs(os.path.dirname(OUT) or ".", exist_ok=True)
+open(OUT, "w", encoding="utf-8").write(PAGE)
+print("written", OUT, len(PAGE))
