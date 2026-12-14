@@ -42,6 +42,16 @@
   a.lk:hover{border-color:var(--mag);color:var(--mag)}
   .lk .k{color:var(--soft);flex:none}
   .lk.priv{color:var(--soft);border-style:dashed}
+  .primary{border-top:2px solid var(--ink)}
+  .feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+  .feat{border:1px solid var(--line);border-top:4px solid var(--org);border-radius:8px;padding:22px;display:flex;flex-direction:column;gap:14px;background:#FFFCF8}
+  .feat:nth-child(2){border-top-color:var(--mag)}
+  .feat:nth-child(3){border-top-color:#5A1A43}
+  .feat .cat{font-size:12.5px}
+  .feat h3{font-size:22px}
+  .feat .sub{font-size:12.5px;color:var(--soft);margin-top:2px}
+  .feat p{margin:0;font-family:var(--sans);font-size:15.5px;line-height:1.6;color:var(--mid)}
+  .ico.big{width:64px;height:64px;border-radius:14px}
   .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:36px}
   .note{margin:0;font-family:var(--sans);font-size:16px;line-height:1.6;color:var(--mid)}
   .todo{color:var(--orgtxt)}
@@ -59,7 +69,7 @@
 <header>
   <a href="./"><span style="color: var(--orgtxt)">~</span>/torstenalbrecht.com</a>
   <nav aria-label="Bereiche">
-    <a href="#entwickler">./entwickler</a><a href="#aktivismus">./aktivismus</a><a href="#agile-coach">./agile-coach</a><a href="#autor">./autor</a><a href="https://blog.torstenalbrecht.com" target="_blank" rel="noopener">./blog</a>
+    <a href="#hauptprojekte">./hauptprojekte</a><a href="#entwickler">./entwickler</a><a href="#aktivismus">./aktivismus</a><a href="#agile-coach">./agile-coach</a><a href="#autor">./autor</a><a href="https://blog.torstenalbrecht.com" target="_blank" rel="noopener">./blog</a>
   </nav>
 </header>
 
@@ -69,6 +79,39 @@
     <h1>Torsten Albrecht<span class="cursor" aria-hidden="true">_</span></h1>
     <p class="lede">Entwickler, Aktivist, Agile Coach und Autor. Ich baue KI-Experimente, Apps und Spiele, mache Krisen in Daten sichtbar und schreibe Kurzgeschichten.</p>
   </div>
+
+  <section id="hauptprojekte" class="primary">
+    <p class="cmd">$ ls -l ./hauptprojekte <span class="c"># woran ich gerade vor allem arbeite</span></p>
+    <div class="feats">
+      <article class="feat">
+        <div class="cat" style="color: #90286B">./entwickler/apps</div>
+        <div class="head">
+          <img class="ico big" src="icons/kopfwetter.svg" alt="" width="64" height="64">
+          <div><h3>Kopfwetter</h3><div class="sub">Stimmungstagebuch</div></div>
+        </div>
+        <p>Stimmung, Angst und Antrieb in Sekunden festhalten und den Verlauf über Wochen sehen. Alles wird im Browser verschlüsselt, bevor es den Server erreicht, dazu Zwei-Faktor-Login und mehrere Konten. Für Web, iOS und Android, Open Source unter AGPL-3.0.</p>
+        <div class="links"><a class="lk" href="https://kopfwetter.app" target="_blank" rel="noopener"><span class="k">web</span><span class="v">kopfwetter.app</span></a><a class="lk" href="https://gitlab.com/kopfwetter/kopfwetter" target="_blank" rel="noopener"><span class="k">repo</span><span class="v">kopfwetter/kopfwetter</span></a></div>
+      </article>
+      <article class="feat">
+        <div class="cat" style="color: #5A1A43">./entwickler/games</div>
+        <div class="head">
+          <img class="ico big" src="icons/horde-and-order.png" alt="" width="64" height="64">
+          <div><h3>Horde &amp; Order</h3><div class="sub">Horde und Ordnung</div></div>
+        </div>
+        <p>Echtzeitstrategie im Stil von Age of Empires II, mit schwarzem Humor: Als Aschefürst führt man Goblins, Orks, Wölfe und Trolle gegen Menschen, Zwerge und Elben. Gefecht oder Endlosmodus, vier Zeitalter, für Windows und macOS.</p>
+        <div class="links"><a class="lk" href="https://hordeandorder.torstenalbrecht.com" target="_blank" rel="noopener"><span class="k">web</span><span class="v">hordeandorder.torstenalbrecht.com</span></a><span class="lk priv"><span class="k">repo</span>privat</span></div>
+      </article>
+      <article class="feat">
+        <div class="cat" style="color: #90286B">./aktivismus</div>
+        <div class="head">
+          <img class="ico big" src="icons/afd-monitor.svg" alt="" width="64" height="64">
+          <div><h3>AfD-Monitor</h3><div class="sub">afd-monitor.de</div></div>
+        </div>
+        <p>Dokumentiert die öffentliche Kommunikation der AfD, ihrer Gliederungen und Mandatsträger in sozialen Medien, Parlamenten und Kommunen, mit Narrativ-Erkennung und Abgleich mit unabhängigen Faktenchecks.</p>
+        <div class="links"><a class="lk" href="https://afd-monitor.de" target="_blank" rel="noopener"><span class="k">web</span><span class="v">afd-monitor.de</span></a><a class="lk" href="https://gitlab.com/aktivismus/afd-monitor" target="_blank" rel="noopener"><span class="k">repo</span><span class="v">aktivismus/afd-monitor</span></a></div>
+      </article>
+    </div>
+  </section>
 
   <section id="entwickler">
     <div class="block" id="entwickler-ki">
@@ -80,7 +123,7 @@
           <div><h3>minecraft-llm-agent</h3><div class="path" style="color: #B85F00">minecraft-llm-agent/</div></div>
         </div>
         <p>Ein Sprachmodell, Claude oder lokal über Ollama, spielt Minecraft per Tool-Calling. Man schaut im Browser zu oder gibt ihm im Chat Aufträge.</p>
-        <div class="links"><a class="lk" href="https://mc-llm.torstenalbrecht.com/" target="_blank" rel="noopener"><span class="k">web</span><span class="v">minecraft-llm-agent</span></a><a class="lk" href="https://gitlab.com/torstenalbrecht/minecraft-llm-agent" target="_blank" rel="noopener"><span class="k">repo</span><span class="v">torstenalbrecht/minecraft-llm-agent</span></a></div>
+        <div class="links"><a class="lk" href="https://gitlab.com/torstenalbrecht/minecraft-llm-agent" target="_blank" rel="noopener"><span class="k">repo</span><span class="v">torstenalbrecht/minecraft-llm-agent</span></a></div>
       </article>
       <article class="card">
         <div class="head">
@@ -96,7 +139,7 @@
           <div><h3>mini·llm doom</h3><div class="path" style="color: #B85F00">mini-llm-doom/</div></div>
         </div>
         <p>Eine Variante der mini·llm, die Doom und Doom II spielt und dabei lernt. Die Tokens sind Bildausschnitte statt Buchstaben: 638.092 Parameter, 2,55 MB.</p>
-        <div class="links"><a class="lk" href="https://mini-llm-doom.torstenalbrecht.com/" target="_blank" rel="noopener"><span class="k">web</span><span class="v">mini-llm-doom</span></a><a class="lk" href="https://gitlab.com/torstenalbrecht/mini-llm-doom" target="_blank" rel="noopener"><span class="k">repo</span><span class="v">torstenalbrecht/mini-llm-doom</span></a></div>
+        <div class="links"><a class="lk" href="https://gitlab.com/torstenalbrecht/mini-llm-doom" target="_blank" rel="noopener"><span class="k">repo</span><span class="v">torstenalbrecht/mini-llm-doom</span></a></div>
       </article>
       <article class="card">
         <div class="head">
@@ -104,21 +147,13 @@
           <div><h3>mini·llm kiosk</h3><div class="path" style="color: #B85F00">mini-llm-kiosk/</div></div>
         </div>
         <p>Die öffentliche Ausstellungsversion der mini·llm: Satzanfang eingeben, das Modell schreibt weiter, und daneben sieht man live, wie es jedes Zeichen auswählt.</p>
-        <div class="links"><a class="lk" href="https://mini-llm.torstenalbrecht.com/" target="_blank" rel="noopener"><span class="k">web</span><span class="v">mini-llm</span></a><a class="lk" href="https://gitlab.com/torstenalbrecht/mini-llm-kiosk" target="_blank" rel="noopener"><span class="k">repo</span><span class="v">torstenalbrecht/mini-llm-kiosk</span></a></div>
+        <div class="links"><a class="lk" href="https://gitlab.com/torstenalbrecht/mini-llm-kiosk" target="_blank" rel="noopener"><span class="k">repo</span><span class="v">torstenalbrecht/mini-llm-kiosk</span></a></div>
       </article>
       </div>
     </div>
     <div class="block" id="entwickler-apps">
       <p class="cmd">$ ls ./entwickler/apps <span class="c"># Im Einsatz und in Arbeit</span></p>
       <div class="grid">
-      <article class="card">
-        <div class="head">
-          <img class="ico" src="icons/kopfwetter.svg" alt="" width="44" height="44" loading="lazy">
-          <div><h3>Kopfwetter</h3><div class="path" style="color: #90286B">kopfwetter/</div></div>
-        </div>
-        <p>Selbst gehostetes Stimmungstagebuch mit Ende-zu-Ende-Verschlüsselung, Zwei-Faktor-Login und mehreren Konten. Für Web, iOS und Android, Open Source unter AGPL-3.0.</p>
-        <div class="links"><a class="lk" href="https://kopfwetter.app" target="_blank" rel="noopener"><span class="k">web</span><span class="v">kopfwetter.app</span></a><a class="lk" href="https://gitlab.com/kopfwetter/kopfwetter" target="_blank" rel="noopener"><span class="k">repo</span><span class="v">kopfwetter/kopfwetter</span></a></div>
-      </article>
       <article class="card">
         <div class="head">
           <img class="ico" src="icons/ultracycling-app.svg" alt="" width="44" height="44" loading="lazy">
@@ -171,14 +206,6 @@
         </div>
         <p>Kriege und humanitäre Krisen in Zahlen: Gaza, Sudan, DR Kongo, Myanmar, Jemen, Ukraine und die Klimakrise, als Diagramme aus offenen Daten. Deutsch und Englisch.</p>
         <div class="links"><a class="lk" href="https://crisisindata.org" target="_blank" rel="noopener"><span class="k">web</span><span class="v">crisisindata.org</span></a><a class="lk" href="https://gitlab.com/aktivismus/crisis-in-data" target="_blank" rel="noopener"><span class="k">repo</span><span class="v">aktivismus/crisis-in-data</span></a></div>
-      </article>
-      <article class="card">
-        <div class="head">
-          <img class="ico" src="icons/afd-monitor.svg" alt="" width="44" height="44" loading="lazy">
-          <div><h3>AfD-Monitor</h3><div class="path" style="color: #90286B">afd-monitor/</div></div>
-        </div>
-        <p>Dokumentiert die öffentliche Kommunikation der AfD in sozialen Medien, Parlamenten und Kommunen, mit Narrativ-Erkennung und Abgleich mit unabhängigen Faktenchecks.</p>
-        <div class="links"><a class="lk" href="https://afd-monitor.de" target="_blank" rel="noopener"><span class="k">web</span><span class="v">afd-monitor.de</span></a><a class="lk" href="https://gitlab.com/aktivismus/afd-monitor" target="_blank" rel="noopener"><span class="k">repo</span><span class="v">aktivismus/afd-monitor</span></a></div>
       </article>
       </div>
     </div>

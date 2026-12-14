@@ -6,7 +6,7 @@ OUT = sys.argv[1] if len(sys.argv) > 1 else "site/index.html"
 # (slug, name, repo path, private?, website or None, description)
 SECTIONS = [
   ("entwickler/ki", "Eigene Modelle und KI-Experimente", "#B85F00", [
-    ("minecraft-llm-agent", "minecraft-llm-agent", "torstenalbrecht/minecraft-llm-agent", True, None,
+    ("minecraft-llm-agent", "minecraft-llm-agent", "torstenalbrecht/minecraft-llm-agent", False, None,
      "Ein Sprachmodell, Claude oder lokal über Ollama, spielt Minecraft per Tool-Calling. Man schaut im Browser zu oder gibt ihm im Chat Aufträge."),
     ("mini-llm", "mini·llm", "torstenalbrecht/mini-llm", False, None,
      "Ein eigenes kleines Sprachmodell in GPT-Bauweise: 858.880 Parameter, 3,4 MB. Mit Chat, einem Inspector zum Zusehen beim Rechnen und Training im Browser."),
@@ -16,8 +16,6 @@ SECTIONS = [
      "Die öffentliche Ausstellungsversion der mini·llm: Satzanfang eingeben, das Modell schreibt weiter, und daneben sieht man live, wie es jedes Zeichen auswählt."),
   ]),
   ("entwickler/apps", "Im Einsatz und in Arbeit", "#90286B", [
-    ("kopfwetter", "Kopfwetter", "kopfwetter/kopfwetter", False, "https://kopfwetter.app",
-     "Selbst gehostetes Stimmungstagebuch mit Ende-zu-Ende-Verschlüsselung, Zwei-Faktor-Login und mehreren Konten. Für Web, iOS und Android, Open Source unter AGPL-3.0."),
     ("ultracycling-app", "ultracycling.app", "torstenalbrecht/ultracycling-app", True, "https://ultracycling.app",
      "Trainings-Coach, Rennplaner und Indoor-Trainer in einer App: aus der GPX-Strecke werden Etappenplan, Versorgungslücken und eine Simulation mit historischem Wetter."),
     ("kudocards", "Kudo-Karten", "torstenalbrecht/kudocards", False, "https://kudocardsfrom.me",
@@ -32,8 +30,6 @@ SECTIONS = [
   ("aktivismus", "Offene Daten, mit Quelle zu jeder Zahl", "#90286B", [
     ("crisis-in-data", "Crisis in Data", "aktivismus/crisis-in-data", False, "https://crisisindata.org",
      "Kriege und humanitäre Krisen in Zahlen: Gaza, Sudan, DR Kongo, Myanmar, Jemen, Ukraine und die Klimakrise, als Diagramme aus offenen Daten. Deutsch und Englisch."),
-    ("afd-monitor", "AfD-Monitor", "aktivismus/afd-monitor", False, "https://afd-monitor.de",
-     "Dokumentiert die öffentliche Kommunikation der AfD in sozialen Medien, Parlamenten und Kommunen, mit Narrativ-Erkennung und Abgleich mit unabhängigen Faktenchecks."),
   ]),
   ("sonstiges", "Werkzeuge für den Betrieb", "#6B6468", [
     ("seccheck", "seccheck", "torstenalbrecht/seccheck", False, None,
@@ -44,6 +40,40 @@ SECTIONS = [
 ]
 
 def e(s): return html.escape(s, quote=True)
+
+# Icons, die als PNG statt SVG vorliegen
+ICON_EXT = {"horde-and-order": "png"}
+
+# Hauptprojekte: (slug, name, untertitel, kategorie, farbe, repo, privat?, web, beschreibung)
+PRIMARY = [
+  ("kopfwetter", "Kopfwetter", "Stimmungstagebuch", "entwickler/apps", "#90286B", "kopfwetter/kopfwetter", False, "https://kopfwetter.app",
+   "Stimmung, Angst und Antrieb in Sekunden festhalten und den Verlauf über Wochen sehen. Alles wird im Browser verschlüsselt, bevor es den Server erreicht, dazu Zwei-Faktor-Login und mehrere Konten. Für Web, iOS und Android, Open Source unter AGPL-3.0."),
+  ("horde-and-order", "Horde & Order", "Horde und Ordnung", "entwickler/games", "#5A1A43", "torstenalbrecht/horde-and-order", True, "https://hordeandorder.torstenalbrecht.com",
+   "Echtzeitstrategie im Stil von Age of Empires II, mit schwarzem Humor: Als Aschefürst führt man Goblins, Orks, Wölfe und Trolle gegen Menschen, Zwerge und Elben. Gefecht oder Endlosmodus, vier Zeitalter, für Windows und macOS."),
+  ("afd-monitor", "AfD-Monitor", "afd-monitor.de", "aktivismus", "#90286B", "aktivismus/afd-monitor", False, "https://afd-monitor.de",
+   "Dokumentiert die öffentliche Kommunikation der AfD, ihrer Gliederungen und Mandatsträger in sozialen Medien, Parlamenten und Kommunen, mit Narrativ-Erkennung und Abgleich mit unabhängigen Faktenchecks."),
+]
+
+def links_html(repo, private, web):
+    out = []
+    if web:
+        out.append(f'<a class="lk" href="{e(web)}" target="_blank" rel="noopener"><span class="k">web</span><span class="v">{e(web.split("//",1)[1])}</span></a>')
+    if private:
+        out.append('<span class="lk priv"><span class="k">repo</span>privat</span>')
+    else:
+        out.append(f'<a class="lk" href="https://gitlab.com/{e(repo)}" target="_blank" rel="noopener"><span class="k">repo</span><span class="v">{e(repo)}</span></a>')
+    return "".join(out)
+
+def feature(slug, name, sub, cat, color, repo, private, web, desc):
+    return f'''      <article class="feat">
+        <div class="cat" style="color: {color}">./{e(cat)}</div>
+        <div class="head">
+          <img class="ico big" src="icons/{slug}.{ICON_EXT.get(slug, 'svg')}" alt="" width="64" height="64">
+          <div><h3>{e(name)}</h3><div class="sub">{e(sub)}</div></div>
+        </div>
+        <p>{e(desc)}</p>
+        <div class="links">{links_html(repo, private, web)}</div>
+      </article>'''
 
 def card(slug, name, repo, private, web, desc, color):
     links = []
@@ -74,6 +104,7 @@ for path, comment, color, items in SECTIONS:
       </div>
     </div>''')
 
+feat_html = "\n".join(feature(*f) for f in PRIMARY)
 dev = "\n".join(sections_html[:3])
 akt = sections_html[3]
 sonst = sections_html[4]
@@ -122,6 +153,16 @@ PAGE = f'''<!DOCTYPE html>
   a.lk:hover{{border-color:var(--mag);color:var(--mag)}}
   .lk .k{{color:var(--soft);flex:none}}
   .lk.priv{{color:var(--soft);border-style:dashed}}
+  .primary{{border-top:2px solid var(--ink)}}
+  .feats{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}}
+  .feat{{border:1px solid var(--line);border-top:4px solid var(--org);border-radius:8px;padding:22px;display:flex;flex-direction:column;gap:14px;background:#FFFCF8}}
+  .feat:nth-child(2){{border-top-color:var(--mag)}}
+  .feat:nth-child(3){{border-top-color:#5A1A43}}
+  .feat .cat{{font-size:12.5px}}
+  .feat h3{{font-size:22px}}
+  .feat .sub{{font-size:12.5px;color:var(--soft);margin-top:2px}}
+  .feat p{{margin:0;font-family:var(--sans);font-size:15.5px;line-height:1.6;color:var(--mid)}}
+  .ico.big{{width:64px;height:64px;border-radius:14px}}
   .two{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:36px}}
   .note{{margin:0;font-family:var(--sans);font-size:16px;line-height:1.6;color:var(--mid)}}
   .todo{{color:var(--orgtxt)}}
@@ -139,7 +180,7 @@ PAGE = f'''<!DOCTYPE html>
 <header>
   <a href="./"><span style="color: var(--orgtxt)">~</span>/torstenalbrecht.com</a>
   <nav aria-label="Bereiche">
-    <a href="#entwickler">./entwickler</a><a href="#aktivismus">./aktivismus</a><a href="#agile-coach">./agile-coach</a><a href="#autor">./autor</a><a href="https://blog.torstenalbrecht.com" target="_blank" rel="noopener">./blog</a>
+    <a href="#hauptprojekte">./hauptprojekte</a><a href="#entwickler">./entwickler</a><a href="#aktivismus">./aktivismus</a><a href="#agile-coach">./agile-coach</a><a href="#autor">./autor</a><a href="https://blog.torstenalbrecht.com" target="_blank" rel="noopener">./blog</a>
   </nav>
 </header>
 
@@ -149,6 +190,13 @@ PAGE = f'''<!DOCTYPE html>
     <h1>Torsten Albrecht<span class="cursor" aria-hidden="true">_</span></h1>
     <p class="lede">Entwickler, Aktivist, Agile Coach und Autor. Ich baue KI-Experimente, Apps und Spiele, mache Krisen in Daten sichtbar und schreibe Kurzgeschichten.</p>
   </div>
+
+  <section id="hauptprojekte" class="primary">
+    <p class="cmd">$ ls -l ./hauptprojekte <span class="c"># woran ich gerade vor allem arbeite</span></p>
+    <div class="feats">
+{feat_html}
+    </div>
+  </section>
 
   <section id="entwickler">
 {dev}
