@@ -1,39 +1,41 @@
-# Hallo, ich bin Torsten 👋
+**English** · [Deutsch](README.de.md)
 
-**IT-Leiter, Product Owner und Entwickler aus Hannover.**
-Ich baue selbst gehostete Web-Anwendungen – am liebsten solche, die Daten sichtbar machen, Menschen schützen
-oder einfach Spaß machen.
+# Hi, I'm Torsten 👋
+
+**IT leader, product owner and developer from Hannover, Germany.**
+I build self-hosted web applications, preferably ones that make data visible, protect people
+or are simply fun.
 
 🌐 [torstenalbrecht.com](https://torstenalbrecht.com) &nbsp;·&nbsp; 📍 Hannover &nbsp;·&nbsp; 🗣️ Deutsch / English
 
 ---
 
-## 🔭 Projekte
+## 🔭 Projects
 
-### Daten & Zivilgesellschaft
+### Data & civil society
 
-| Projekt | Worum es geht |
+| Project | What it's about |
 |---|---|
-| [**AfD-Monitor**](https://gitlab.com/aktivismus/afd-monitor) | Dokumentiert die öffentliche Kommunikation der AfD aus Social Media, Parlamenten und Werbeanzeigen – mit Narrativ-Erkennung und Faktencheck-Abgleich. → [afd-monitor.de](https://afd-monitor.de) |
-| [**Crisis in Data**](https://gitlab.com/aktivismus/crisis-in-data) | Kriege und humanitäre Krisen in Zahlen (Gaza, Sudan, DR Kongo, Myanmar, Jemen, Ukraine) – Diagramme aus offenen Daten, zweisprachig. → [crisisindata.org](https://crisisindata.org) |
+| [**AfD Monitor**](https://gitlab.com/powertothepeople/afd-monitor) | Documents the public communication of the German far-right party AfD from social media, parliaments and ads, with narrative detection and fact-check matching. → [afd-monitor.de](https://afd-monitor.de) |
+| [**Crisis in Data**](https://gitlab.com/powertothepeople/crisis-in-data) | Wars and humanitarian crises in numbers (Gaza, Sudan, DR Congo, Myanmar, Yemen, Ukraine): charts from open data, bilingual. → [crisisindata.org](https://crisisindata.org) |
 
 ### Apps
 
-| Projekt | Worum es geht |
+| Project | What it's about |
 |---|---|
-| [**Kopfwetter**](https://gitlab.com/torstenalbrecht/kopfwetter-app) | Selbst gehostetes Stimmungstagebuch mit 2FA und Ende-zu-Ende-Verschlüsselung (AES-256-GCM, Argon2id). |
-| [**Kudo-Karten**](https://gitlab.com/torstenalbrecht/kudocards) | Dankeskarten per E-Mail verschicken – mit eigenem Postfix-Container und Captcha. |
+| [**Kopfwetter**](https://gitlab.com/kopfwetter/kopfwetter) | Self-hosted mood diary with 2FA and end-to-end encryption (AES-256-GCM, Argon2id). |
+| [**Kudo cards**](https://gitlab.com/torstenalbrecht/apps/kudocards) | Send thank-you cards by email, with its own Postfix container and captcha. |
 
-### Experimente
+### Experiments
 
-| Projekt | Worum es geht |
+| Project | What it's about |
 |---|---|
-| [**mini·llm doom**](https://gitlab.com/torstenalbrecht/mini-llm-doom) | Ein winziger Transformer (638 k Parameter, 2,5 MB), der lernt, Doom zu spielen – Bildkacheln statt Buchstaben als Tokens. |
-| [**scripts**](https://gitlab.com/torstenalbrecht/scripts) | Kleine Helfer in Python und zsh für den Alltag. |
+| [**mini·llm doom**](https://gitlab.com/torstenalbrecht/ai-lab/mini-llm-doom) | A tiny transformer (638k parameters, 2.5 MB) that learns to play Doom, with image tiles instead of letters as tokens. |
+| [**scripts**](https://gitlab.com/toddialbrecht/scripts) | Small everyday helpers in Python and zsh. |
 
 ---
 
-## 🛠️ Womit ich arbeite
+## 🛠️ What I work with
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
@@ -47,17 +49,17 @@ oder einfach Spaß machen.
 ![Cloudflare](https://img.shields.io/badge/Cloudflare_Tunnel-F38020?style=flat-square&logo=cloudflare&logoColor=white)
 ![GitLab CI](https://img.shields.io/badge/GitLab_CI-FC6D26?style=flat-square&logo=gitlab&logoColor=white)
 
-**Mein Grundsatz:** selbst hosten, sicher konfigurieren (read-only Container, strikte CSP, Secrets-Scanning in der
-Pipeline), offen lizenzieren (AGPL-3.0) und die Methodik transparent dokumentieren.
+**My principle:** self-host, configure securely (read-only containers, strict CSP, secret scanning in the
+pipeline), license openly (AGPL-3.0) and document the methodology transparently.
 
 ---
 
-## 💼 Hintergrund
+## 💼 Background
 
-Product Owner in der Versicherungs-IT, davor Agile Master und IT-Projektleiter sowie mehrere Jahre
-Leiter IT-Betrieb mit Teams von bis zu 40 Leuten. Ich verbinde Führung und Produktdenken mit echter
-Hands-on-Entwicklung.
+Product owner in insurance IT, before that agile master and IT project manager, and for several years
+head of IT operations with teams of up to 40 people. I combine leadership and product thinking with real
+hands-on development.
 
 ---
 
-<sub>Lust auf Austausch? Schreib mir über [torstenalbrecht.com](https://torstenalbrecht.com).</sub>
+<sub>Fancy a chat? Get in touch via [torstenalbrecht.com](https://torstenalbrecht.com).</sub>
