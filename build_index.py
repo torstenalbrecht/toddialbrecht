@@ -5,36 +5,46 @@ OUT = sys.argv[1] if len(sys.argv) > 1 else "site/index.html"
 
 # (slug, name, repo path, private?, website or None, description)
 SECTIONS = [
-  ("entwickler/ki", "Eigene Modelle und KI-Experimente", "#B85F00", [
-    ("minecraft-llm-agent", "minecraft-llm-agent", "torstenalbrecht/minecraft-llm-agent", False, None,
+  ("entwickler/ai-lab", "Eigene Modelle und KI-Experimente", "#B85F00", [
+    ("minecraft-llm-agent", "minecraft-llm-agent", "torstenalbrecht/ai-lab/minecraft-llm-agent", False, None,
      "Ein Sprachmodell, Claude oder lokal über Ollama, spielt Minecraft per Tool-Calling. Man schaut im Browser zu oder gibt ihm im Chat Aufträge."),
-    ("mini-llm", "mini·llm", "torstenalbrecht/mini-llm", False, None,
+    ("quakebot", "quakebot", "torstenalbrecht/ai-lab/quakebot", False, None,
+     "Ein Bot, der Quake 1 wie ein normaler Spieler spielt, Kampagne oder Deathmatch gegen Bots und Menschen. Ein Sprachmodell plant die Strategie, eine schnelle Reflexschicht zielt und weicht aus."),
+    ("mini-llm", "mini·llm", "torstenalbrecht/ai-lab/mini-llm", False, None,
      "Ein eigenes kleines Sprachmodell in GPT-Bauweise: 858.880 Parameter, 3,4 MB. Mit Chat, einem Inspector zum Zusehen beim Rechnen und Training im Browser."),
-    ("mini-llm-doom", "mini·llm doom", "torstenalbrecht/mini-llm-doom", False, None,
+    ("mini-llm-doom", "mini·llm doom", "torstenalbrecht/ai-lab/mini-llm-doom", False, None,
      "Eine Variante der mini·llm, die Doom und Doom II spielt und dabei lernt. Die Tokens sind Bildausschnitte statt Buchstaben: 638.092 Parameter, 2,55 MB."),
-    ("mini-llm-kiosk", "mini·llm kiosk", "torstenalbrecht/mini-llm-kiosk", False, None,
+    ("mini-llm-kiosk", "mini·llm kiosk", "torstenalbrecht/ai-lab/mini-llm-kiosk", False, None,
      "Die öffentliche Ausstellungsversion der mini·llm: Satzanfang eingeben, das Modell schreibt weiter, und daneben sieht man live, wie es jedes Zeichen auswählt."),
   ]),
   ("entwickler/apps", "Im Einsatz und in Arbeit", "#90286B", [
-    ("ultracycling-app", "ultracycling.app", "torstenalbrecht/ultracycling-app", True, "https://ultracycling.app",
+    ("ultracycling-app", "ultracycling.app", "torstenalbrecht/apps/ultracycling-app", True, "https://ultracycling.app",
      "Trainings-Coach, Rennplaner und Indoor-Trainer in einer App: aus der GPX-Strecke werden Etappenplan, Versorgungslücken und eine Simulation mit historischem Wetter."),
-    ("kudocards", "Kudo-Karten", "torstenalbrecht/kudocards", False, "https://kudocardsfrom.me",
+    ("kudocards", "Kudo-Karten", "torstenalbrecht/apps/kudocards", False, "https://kudocardsfrom.me",
      "Web-App zum Versenden von Anerkennungskarten per E-Mail, mit eigenem Mailserver und Captcha gegen Spam."),
+    ("rondle", "Rondle", "torstenalbrecht/apps/rondle", True, "https://rondle.app",
+     "Das tägliche Radsport-Rätsel: jeden Tag fünf Fragen aus Straße, Bahn und Cyclocross, weltweit dieselben, auf Deutsch und Englisch."),
+    ("aliasd", "aliasd", "torstenalbrecht/apps/aliasd", False, None,
+     "Selbst gehosteter E-Mail-Alias-Dienst als Ersatz für SimpleLogin und Stalwart: Weiterleiten und Antworten über Aliase, PGP pro Postfach, Passkeys, Bitwarden-Anbindung und auf Wunsch ein kompletter Mailserver."),
   ]),
   ("entwickler/games", "Spiele im Browser", "#5A1A43", [
-    ("rondle", "Rondle", "torstenalbrecht/rondle", True, "https://rondle.app",
-     "Das tägliche Radsport-Rätsel: jeden Tag fünf Fragen aus Straße, Bahn und Cyclocross, weltweit dieselben, auf Deutsch und Englisch."),
-    ("roter-september-game", "Flucht von Roter September", "torstenalbrecht/roter-september-game", True, "https://roter-september.de",
+    ("roter-september-game", "Flucht von Roter September", "torstenalbrecht/games/roter-september-game", True, "https://roter-september.de",
      "Kooperatives Krisenspiel: Zwerge halten eine havarierte Raumstation 60 Minuten am Leben, bis die Rettung andockt. Solo, mit KI-Zwergen oder online."),
   ]),
-  ("aktivismus", "Offene Daten, mit Quelle zu jeder Zahl", "#90286B", [
-    ("crisis-in-data", "Crisis in Data", "aktivismus/crisis-in-data", False, "https://crisisindata.org",
+  ("aktivismus", "Monitoring, Beweissicherung, Privatsphäre und offene Daten", "#90286B", [
+    ("crisis-in-data", "Crisis in Data", "powertothepeople/crisis-in-data", False, "https://crisisindata.org",
      "Kriege und humanitäre Krisen in Zahlen: Gaza, Sudan, DR Kongo, Myanmar, Jemen, Ukraine und die Klimakrise, als Diagramme aus offenen Daten. Deutsch und Englisch."),
+    ("custody", "Custody", "powertothepeople/custody", False, None,
+     "Selbst gehostete Beweissicherung für öffentliche X-Posts: Antworten mehrerer unabhängiger Quellen sichern und abgleichen, Medien laden und alles als SHA-256-gehashtes Beweispaket ablegen."),
+    ("witch-monitor", "witch-monitor", "powertothepeople/witch-monitor", False, None,
+     "Sammelt Berichte über Menschen in Afrika, die der Hexerei beschuldigt und deshalb angegriffen, vertrieben oder getötet werden, fasst sie zu Vorfällen zusammen und verschickt eine tägliche Übersicht."),
+    ("cryptosync", "CryptoSync", "powertothepeople/cryptosync-app", False, "https://cryptosync.torstenalbrecht.com",
+     "Ende-zu-Ende-verschlüsselter Lesezeichen-Sync für Chrome, Edge, Brave, Firefox und Android, mit eigenem Server. Gepflegter Fork von xBrowserSync, ohne Konto und ohne Telemetrie."),
   ]),
   ("sonstiges", "Werkzeuge für den Betrieb", "#6B6468", [
-    ("seccheck", "seccheck", "torstenalbrecht/seccheck", False, None,
+    ("seccheck", "seccheck", "toddialbrecht/seccheck", True, None,
      "Zentrale Sicherheits-Scans für GitLab-Repositories mit Semgrep, Gitleaks und Trivy, pro Repository im Merge Request und als Gesamtreport."),
-    ("scripts", "scripts", "torstenalbrecht/scripts", False, None,
+    ("scripts", "scripts", "toddialbrecht/scripts", False, None,
      "Kleine Helfer in Python und zsh für den Alltag."),
   ]),
 ]
@@ -48,9 +58,9 @@ ICON_EXT = {"horde-and-order": "png"}
 PRIMARY = [
   ("kopfwetter", "Kopfwetter", "Stimmungstagebuch", "entwickler/apps", "#90286B", "kopfwetter/kopfwetter", False, "https://kopfwetter.app",
    "Stimmung, Angst und Antrieb in Sekunden festhalten und den Verlauf über Wochen sehen. Alles wird im Browser verschlüsselt, bevor es den Server erreicht, dazu Zwei-Faktor-Login und mehrere Konten. Für Web, iOS und Android, Open Source unter AGPL-3.0."),
-  ("horde-and-order", "Horde & Order", "Horde und Ordnung", "entwickler/games", "#5A1A43", "torstenalbrecht/horde-and-order", True, "https://hordeandorder.torstenalbrecht.com",
+  ("horde-and-order", "Horde & Order", "Horde und Ordnung", "entwickler/games", "#5A1A43", "torstenalbrecht/games/horde-and-order", True, "https://hordeandorder.torstenalbrecht.com",
    "Echtzeitstrategie im Stil von Age of Empires II, mit schwarzem Humor: Als Aschefürst führt man Goblins, Orks, Wölfe und Trolle gegen Menschen, Zwerge und Elben. Gefecht oder Endlosmodus, vier Zeitalter, für Windows und macOS."),
-  ("afd-monitor", "AfD-Monitor", "afd-monitor.de", "aktivismus", "#90286B", "aktivismus/afd-monitor", False, "https://afd-monitor.de",
+  ("afd-monitor", "AfD-Monitor", "afd-monitor.de", "aktivismus", "#90286B", "powertothepeople/afd-monitor", False, "https://afd-monitor.de",
    "Dokumentiert die öffentliche Kommunikation der AfD, ihrer Gliederungen und Mandatsträger in sozialen Medien, Parlamenten und Kommunen, mit Narrativ-Erkennung und Abgleich mit unabhängigen Faktenchecks."),
 ]
 
@@ -64,7 +74,11 @@ def links_html(repo, private, web):
         out.append(f'<a class="lk" href="https://gitlab.com/{e(repo)}" target="_blank" rel="noopener"><span class="k">repo</span><span class="v">{e(repo)}</span></a>')
     return "".join(out)
 
+# Zusätzliche Links bei Hauptprojekten: slug -> [(label, repo)]
+EXTRA = {"kopfwetter": [("krypto", "kopfwetter/crypto")]}
+
 def feature(slug, name, sub, cat, color, repo, private, web, desc):
+    extra = "".join(f'<a class="lk" href="https://gitlab.com/{e(r)}" target="_blank" rel="noopener"><span class="k">{e(k)}</span><span class="v">{e(r)}</span></a>' for k, r in EXTRA.get(slug, []))
     return f'''      <article class="feat">
         <div class="cat" style="color: {color}">./{e(cat)}</div>
         <div class="head">
@@ -72,7 +86,7 @@ def feature(slug, name, sub, cat, color, repo, private, web, desc):
           <div><h3>{e(name)}</h3><div class="sub">{e(sub)}</div></div>
         </div>
         <p>{e(desc)}</p>
-        <div class="links">{links_html(repo, private, web)}</div>
+        <div class="links">{links_html(repo, private, web)}{extra}</div>
       </article>'''
 
 def card(slug, name, repo, private, web, desc, color):
@@ -173,6 +187,8 @@ PAGE = f'''<!DOCTYPE html>
   footer a{{color:var(--soft)}}
   footer a.stance{{color:var(--ink);font-weight:500;font-size:15px;text-decoration:underline;text-decoration-color:var(--org);text-decoration-thickness:2px;text-underline-offset:4px}}
   @media (prefers-reduced-motion:no-preference){{.cursor{{animation:blink 1.1s steps(1) infinite}}@keyframes blink{{50%{{opacity:0}}}}}}
+.file.tool img{{vertical-align:-3px;margin-right:8px;border-radius:4px}}
+.note.small{{font-size:14px;margin-top:8px}}
 </style>
 </head>
 <body>
@@ -213,7 +229,10 @@ PAGE = f'''<!DOCTYPE html>
   <section class="two">
     <div id="agile-coach">
       <p class="cmd">$ cat ./agile-coach/README</p>
-      <p class="note">Teams und Führungskräfte auf dem Weg zu selbstorganisiertem Arbeiten begleiten: Scrum, Kanban, Management 3.0.<br><span class="todo" style="font-family: var(--mono)">// Themen folgen</span></p>
+      <p class="note">Teams und Führungskräfte auf dem Weg zu selbstorganisiertem Arbeiten begleiten: Scrum, Kanban, Management 3.0.</p>
+      <a class="file tool" href="https://gitlab.com/torstenalbrecht/agile/workshop-generator" target="_blank" rel="noopener"><span><img src="icons/workshop-generator.svg" alt="" width="18" height="18">workshop-generator/</span><span>Werkzeug</span></a>
+      <p class="note small">Agenda für Retro, Kickoff, Story Mapping, PI Planning und mehr: Format, Dauer und Gruppe wählen, fertig ist der Ablauf mit Methoden, Skizzen und Materialliste. Läuft komplett im Browser.</p>
+      <p class="note"><span class="todo" style="font-family: var(--mono)">// weitere Themen folgen</span></p>
     </div>
     <div id="autor">
       <p class="cmd">$ ls ./autor <span class="c"># Kurzgeschichten</span></p>

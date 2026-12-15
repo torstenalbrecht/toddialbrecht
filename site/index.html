@@ -62,6 +62,8 @@
   footer a{color:var(--soft)}
   footer a.stance{color:var(--ink);font-weight:500;font-size:15px;text-decoration:underline;text-decoration-color:var(--org);text-decoration-thickness:2px;text-underline-offset:4px}
   @media (prefers-reduced-motion:no-preference){.cursor{animation:blink 1.1s steps(1) infinite}@keyframes blink{50%{opacity:0}}}
+.file.tool img{vertical-align:-3px;margin-right:8px;border-radius:4px}
+.note.small{font-size:14px;margin-top:8px}
 </style>
 </head>
 <body>
@@ -81,7 +83,7 @@
   </div>
 
   <section id="hauptprojekte" class="primary">
-    <p class="cmd">$ ls -l ./hauptprojekte <span class="c"># woran ich gerade arbeite</span></p>
+    <p class="cmd">$ ls -l ./hauptprojekte <span class="c"># woran ich gerade vor allem arbeite</span></p>
     <div class="feats">
       <article class="feat">
         <div class="cat" style="color: #90286B">./entwickler/apps</div>
@@ -90,7 +92,7 @@
           <div><h3>Kopfwetter</h3><div class="sub">Stimmungstagebuch</div></div>
         </div>
         <p>Stimmung, Angst und Antrieb in Sekunden festhalten und den Verlauf über Wochen sehen. Alles wird im Browser verschlüsselt, bevor es den Server erreicht, dazu Zwei-Faktor-Login und mehrere Konten. Für Web, iOS und Android, Open Source unter AGPL-3.0.</p>
-        <div class="links"><a class="lk" href="https://kopfwetter.app" target="_blank" rel="noopener"><span class="k">web</span><span class="v">kopfwetter.app</span></a><a class="lk" href="https://gitlab.com/kopfwetter/kopfwetter" target="_blank" rel="noopener"><span class="k">repo</span><span class="v">kopfwetter/kopfwetter</span></a></div>
+        <div class="links"><a class="lk" href="https://kopfwetter.app" target="_blank" rel="noopener"><span class="k">web</span><span class="v">kopfwetter.app</span></a><a class="lk" href="https://gitlab.com/kopfwetter/kopfwetter" target="_blank" rel="noopener"><span class="k">repo</span><span class="v">kopfwetter/kopfwetter</span></a><a class="lk" href="https://gitlab.com/kopfwetter/crypto" target="_blank" rel="noopener"><span class="k">krypto</span><span class="v">kopfwetter/crypto</span></a></div>
       </article>
       <article class="feat">
         <div class="cat" style="color: #5A1A43">./entwickler/games</div>
@@ -108,14 +110,14 @@
           <div><h3>AfD-Monitor</h3><div class="sub">afd-monitor.de</div></div>
         </div>
         <p>Dokumentiert die öffentliche Kommunikation der AfD, ihrer Gliederungen und Mandatsträger in sozialen Medien, Parlamenten und Kommunen, mit Narrativ-Erkennung und Abgleich mit unabhängigen Faktenchecks.</p>
-        <div class="links"><a class="lk" href="https://afd-monitor.de" target="_blank" rel="noopener"><span class="k">web</span><span class="v">afd-monitor.de</span></a><a class="lk" href="https://gitlab.com/aktivismus/afd-monitor" target="_blank" rel="noopener"><span class="k">repo</span><span class="v">aktivismus/afd-monitor</span></a></div>
+        <div class="links"><a class="lk" href="https://afd-monitor.de" target="_blank" rel="noopener"><span class="k">web</span><span class="v">afd-monitor.de</span></a><a class="lk" href="https://gitlab.com/powertothepeople/afd-monitor" target="_blank" rel="noopener"><span class="k">repo</span><span class="v">powertothepeople/afd-monitor</span></a></div>
       </article>
     </div>
   </section>
 
   <section id="entwickler">
-    <div class="block" id="entwickler-ki">
-      <p class="cmd">$ ls ./entwickler/ki <span class="c"># Eigene Modelle und KI-Experimente</span></p>
+    <div class="block" id="entwickler-ai-lab">
+      <p class="cmd">$ ls ./entwickler/ai-lab <span class="c"># Eigene Modelle und KI-Experimente</span></p>
       <div class="grid">
       <article class="card">
         <div class="head">
@@ -123,7 +125,15 @@
           <div><h3>minecraft-llm-agent</h3><div class="path" style="color: #B85F00">minecraft-llm-agent/</div></div>
         </div>
         <p>Ein Sprachmodell, Claude oder lokal über Ollama, spielt Minecraft per Tool-Calling. Man schaut im Browser zu oder gibt ihm im Chat Aufträge.</p>
-        <div class="links"><a class="lk" href="https://gitlab.com/torstenalbrecht/minecraft-llm-agent" target="_blank" rel="noopener"><span class="k">repo</span><span class="v">torstenalbrecht/minecraft-llm-agent</span></a></div>
+        <div class="links"><a class="lk" href="https://gitlab.com/torstenalbrecht/ai-lab/minecraft-llm-agent" target="_blank" rel="noopener"><span class="k">repo</span><span class="v">torstenalbrecht/ai-lab/minecraft-llm-agent</span></a></div>
+      </article>
+      <article class="card">
+        <div class="head">
+          <img class="ico" src="icons/quakebot.svg" alt="" width="44" height="44" loading="lazy">
+          <div><h3>quakebot</h3><div class="path" style="color: #B85F00">quakebot/</div></div>
+        </div>
+        <p>Ein Bot, der Quake 1 wie ein normaler Spieler spielt, Kampagne oder Deathmatch gegen Bots und Menschen. Ein Sprachmodell plant die Strategie, eine schnelle Reflexschicht zielt und weicht aus.</p>
+        <div class="links"><a class="lk" href="https://gitlab.com/torstenalbrecht/ai-lab/quakebot" target="_blank" rel="noopener"><span class="k">repo</span><span class="v">torstenalbrecht/ai-lab/quakebot</span></a></div>
       </article>
       <article class="card">
         <div class="head">
@@ -131,7 +141,7 @@
           <div><h3>mini·llm</h3><div class="path" style="color: #B85F00">mini-llm/</div></div>
         </div>
         <p>Ein eigenes kleines Sprachmodell in GPT-Bauweise: 858.880 Parameter, 3,4 MB. Mit Chat, einem Inspector zum Zusehen beim Rechnen und Training im Browser.</p>
-        <div class="links"><a class="lk" href="https://gitlab.com/torstenalbrecht/mini-llm" target="_blank" rel="noopener"><span class="k">repo</span><span class="v">torstenalbrecht/mini-llm</span></a></div>
+        <div class="links"><a class="lk" href="https://gitlab.com/torstenalbrecht/ai-lab/mini-llm" target="_blank" rel="noopener"><span class="k">repo</span><span class="v">torstenalbrecht/ai-lab/mini-llm</span></a></div>
       </article>
       <article class="card">
         <div class="head">
@@ -139,7 +149,7 @@
           <div><h3>mini·llm doom</h3><div class="path" style="color: #B85F00">mini-llm-doom/</div></div>
         </div>
         <p>Eine Variante der mini·llm, die Doom und Doom II spielt und dabei lernt. Die Tokens sind Bildausschnitte statt Buchstaben: 638.092 Parameter, 2,55 MB.</p>
-        <div class="links"><a class="lk" href="https://gitlab.com/torstenalbrecht/mini-llm-doom" target="_blank" rel="noopener"><span class="k">repo</span><span class="v">torstenalbrecht/mini-llm-doom</span></a></div>
+        <div class="links"><a class="lk" href="https://gitlab.com/torstenalbrecht/ai-lab/mini-llm-doom" target="_blank" rel="noopener"><span class="k">repo</span><span class="v">torstenalbrecht/ai-lab/mini-llm-doom</span></a></div>
       </article>
       <article class="card">
         <div class="head">
@@ -147,7 +157,7 @@
           <div><h3>mini·llm kiosk</h3><div class="path" style="color: #B85F00">mini-llm-kiosk/</div></div>
         </div>
         <p>Die öffentliche Ausstellungsversion der mini·llm: Satzanfang eingeben, das Modell schreibt weiter, und daneben sieht man live, wie es jedes Zeichen auswählt.</p>
-        <div class="links"><a class="lk" href="https://gitlab.com/torstenalbrecht/mini-llm-kiosk" target="_blank" rel="noopener"><span class="k">repo</span><span class="v">torstenalbrecht/mini-llm-kiosk</span></a></div>
+        <div class="links"><a class="lk" href="https://gitlab.com/torstenalbrecht/ai-lab/mini-llm-kiosk" target="_blank" rel="noopener"><span class="k">repo</span><span class="v">torstenalbrecht/ai-lab/mini-llm-kiosk</span></a></div>
       </article>
       </div>
     </div>
@@ -168,21 +178,29 @@
           <div><h3>Kudo-Karten</h3><div class="path" style="color: #90286B">kudocards/</div></div>
         </div>
         <p>Web-App zum Versenden von Anerkennungskarten per E-Mail, mit eigenem Mailserver und Captcha gegen Spam.</p>
-        <div class="links"><a class="lk" href="https://kudocardsfrom.me" target="_blank" rel="noopener"><span class="k">web</span><span class="v">kudocardsfrom.me</span></a><a class="lk" href="https://gitlab.com/torstenalbrecht/kudocards" target="_blank" rel="noopener"><span class="k">repo</span><span class="v">torstenalbrecht/kudocards</span></a></div>
+        <div class="links"><a class="lk" href="https://kudocardsfrom.me" target="_blank" rel="noopener"><span class="k">web</span><span class="v">kudocardsfrom.me</span></a><a class="lk" href="https://gitlab.com/torstenalbrecht/apps/kudocards" target="_blank" rel="noopener"><span class="k">repo</span><span class="v">torstenalbrecht/apps/kudocards</span></a></div>
+      </article>
+      <article class="card">
+        <div class="head">
+          <img class="ico" src="icons/rondle.svg" alt="" width="44" height="44" loading="lazy">
+          <div><h3>Rondle</h3><div class="path" style="color: #90286B">rondle/</div></div>
+        </div>
+        <p>Das tägliche Radsport-Rätsel: jeden Tag fünf Fragen aus Straße, Bahn und Cyclocross, weltweit dieselben, auf Deutsch und Englisch.</p>
+        <div class="links"><a class="lk" href="https://rondle.app" target="_blank" rel="noopener"><span class="k">web</span><span class="v">rondle.app</span></a><span class="lk priv"><span class="k">repo</span>privat</span></div>
+      </article>
+      <article class="card">
+        <div class="head">
+          <img class="ico" src="icons/aliasd.svg" alt="" width="44" height="44" loading="lazy">
+          <div><h3>aliasd</h3><div class="path" style="color: #90286B">aliasd/</div></div>
+        </div>
+        <p>Selbst gehosteter E-Mail-Alias-Dienst als Ersatz für SimpleLogin und Stalwart: Weiterleiten und Antworten über Aliase, PGP pro Postfach, Passkeys, Bitwarden-Anbindung und auf Wunsch ein kompletter Mailserver.</p>
+        <div class="links"><a class="lk" href="https://gitlab.com/torstenalbrecht/apps/aliasd" target="_blank" rel="noopener"><span class="k">repo</span><span class="v">torstenalbrecht/apps/aliasd</span></a></div>
       </article>
       </div>
     </div>
     <div class="block" id="entwickler-games">
       <p class="cmd">$ ls ./entwickler/games <span class="c"># Spiele im Browser</span></p>
       <div class="grid">
-      <article class="card">
-        <div class="head">
-          <img class="ico" src="icons/rondle.svg" alt="" width="44" height="44" loading="lazy">
-          <div><h3>Rondle</h3><div class="path" style="color: #5A1A43">rondle/</div></div>
-        </div>
-        <p>Das tägliche Radsport-Rätsel: jeden Tag fünf Fragen aus Straße, Bahn und Cyclocross, weltweit dieselben, auf Deutsch und Englisch.</p>
-        <div class="links"><a class="lk" href="https://rondle.app" target="_blank" rel="noopener"><span class="k">web</span><span class="v">rondle.app</span></a><span class="lk priv"><span class="k">repo</span>privat</span></div>
-      </article>
       <article class="card">
         <div class="head">
           <img class="ico" src="icons/roter-september-game.svg" alt="" width="44" height="44" loading="lazy">
@@ -197,7 +215,7 @@
 
   <section id="aktivismus">
     <div class="block" id="aktivismus">
-      <p class="cmd">$ ls ./aktivismus <span class="c"># Offene Daten, mit Quelle zu jeder Zahl</span></p>
+      <p class="cmd">$ ls ./aktivismus <span class="c"># Monitoring, Beweissicherung, Privatsphäre und offene Daten</span></p>
       <div class="grid">
       <article class="card">
         <div class="head">
@@ -205,7 +223,31 @@
           <div><h3>Crisis in Data</h3><div class="path" style="color: #90286B">crisis-in-data/</div></div>
         </div>
         <p>Kriege und humanitäre Krisen in Zahlen: Gaza, Sudan, DR Kongo, Myanmar, Jemen, Ukraine und die Klimakrise, als Diagramme aus offenen Daten. Deutsch und Englisch.</p>
-        <div class="links"><a class="lk" href="https://crisisindata.org" target="_blank" rel="noopener"><span class="k">web</span><span class="v">crisisindata.org</span></a><a class="lk" href="https://gitlab.com/aktivismus/crisis-in-data" target="_blank" rel="noopener"><span class="k">repo</span><span class="v">aktivismus/crisis-in-data</span></a></div>
+        <div class="links"><a class="lk" href="https://crisisindata.org" target="_blank" rel="noopener"><span class="k">web</span><span class="v">crisisindata.org</span></a><a class="lk" href="https://gitlab.com/powertothepeople/crisis-in-data" target="_blank" rel="noopener"><span class="k">repo</span><span class="v">powertothepeople/crisis-in-data</span></a></div>
+      </article>
+      <article class="card">
+        <div class="head">
+          <img class="ico" src="icons/custody.svg" alt="" width="44" height="44" loading="lazy">
+          <div><h3>Custody</h3><div class="path" style="color: #90286B">custody/</div></div>
+        </div>
+        <p>Selbst gehostete Beweissicherung für öffentliche X-Posts: Antworten mehrerer unabhängiger Quellen sichern und abgleichen, Medien laden und alles als SHA-256-gehashtes Beweispaket ablegen.</p>
+        <div class="links"><a class="lk" href="https://gitlab.com/powertothepeople/custody" target="_blank" rel="noopener"><span class="k">repo</span><span class="v">powertothepeople/custody</span></a></div>
+      </article>
+      <article class="card">
+        <div class="head">
+          <img class="ico" src="icons/witch-monitor.svg" alt="" width="44" height="44" loading="lazy">
+          <div><h3>witch-monitor</h3><div class="path" style="color: #90286B">witch-monitor/</div></div>
+        </div>
+        <p>Sammelt Berichte über Menschen in Afrika, die der Hexerei beschuldigt und deshalb angegriffen, vertrieben oder getötet werden, fasst sie zu Vorfällen zusammen und verschickt eine tägliche Übersicht.</p>
+        <div class="links"><a class="lk" href="https://gitlab.com/powertothepeople/witch-monitor" target="_blank" rel="noopener"><span class="k">repo</span><span class="v">powertothepeople/witch-monitor</span></a></div>
+      </article>
+      <article class="card">
+        <div class="head">
+          <img class="ico" src="icons/cryptosync.svg" alt="" width="44" height="44" loading="lazy">
+          <div><h3>CryptoSync</h3><div class="path" style="color: #90286B">cryptosync-app/</div></div>
+        </div>
+        <p>Ende-zu-Ende-verschlüsselter Lesezeichen-Sync für Chrome, Edge, Brave, Firefox und Android, mit eigenem Server. Gepflegter Fork von xBrowserSync, ohne Konto und ohne Telemetrie.</p>
+        <div class="links"><a class="lk" href="https://cryptosync.torstenalbrecht.com" target="_blank" rel="noopener"><span class="k">web</span><span class="v">cryptosync.torstenalbrecht.com</span></a><a class="lk" href="https://gitlab.com/powertothepeople/cryptosync-app" target="_blank" rel="noopener"><span class="k">repo</span><span class="v">powertothepeople/cryptosync-app</span></a></div>
       </article>
       </div>
     </div>
@@ -221,7 +263,7 @@
           <div><h3>seccheck</h3><div class="path" style="color: #6B6468">seccheck/</div></div>
         </div>
         <p>Zentrale Sicherheits-Scans für GitLab-Repositories mit Semgrep, Gitleaks und Trivy, pro Repository im Merge Request und als Gesamtreport.</p>
-        <div class="links"><a class="lk" href="https://gitlab.com/torstenalbrecht/seccheck" target="_blank" rel="noopener"><span class="k">repo</span><span class="v">torstenalbrecht/seccheck</span></a></div>
+        <div class="links"><span class="lk priv"><span class="k">repo</span>privat</span></div>
       </article>
       <article class="card">
         <div class="head">
@@ -229,7 +271,7 @@
           <div><h3>scripts</h3><div class="path" style="color: #6B6468">scripts/</div></div>
         </div>
         <p>Kleine Helfer in Python und zsh für den Alltag.</p>
-        <div class="links"><a class="lk" href="https://gitlab.com/torstenalbrecht/scripts" target="_blank" rel="noopener"><span class="k">repo</span><span class="v">torstenalbrecht/scripts</span></a></div>
+        <div class="links"><a class="lk" href="https://gitlab.com/toddialbrecht/scripts" target="_blank" rel="noopener"><span class="k">repo</span><span class="v">toddialbrecht/scripts</span></a></div>
       </article>
       </div>
     </div>
@@ -238,7 +280,10 @@
   <section class="two">
     <div id="agile-coach">
       <p class="cmd">$ cat ./agile-coach/README</p>
-      <p class="note">Teams und Führungskräfte auf dem Weg zu selbstorganisiertem Arbeiten begleiten: Scrum, Kanban, Management 3.0.<br><span class="todo" style="font-family: var(--mono)">// Themen folgen</span></p>
+      <p class="note">Teams und Führungskräfte auf dem Weg zu selbstorganisiertem Arbeiten begleiten: Scrum, Kanban, Management 3.0.</p>
+      <a class="file tool" href="https://gitlab.com/torstenalbrecht/agile/workshop-generator" target="_blank" rel="noopener"><span><img src="icons/workshop-generator.svg" alt="" width="18" height="18">workshop-generator/</span><span>Werkzeug</span></a>
+      <p class="note small">Agenda für Retro, Kickoff, Story Mapping, PI Planning und mehr: Format, Dauer und Gruppe wählen, fertig ist der Ablauf mit Methoden, Skizzen und Materialliste. Läuft komplett im Browser.</p>
+      <p class="note"><span class="todo" style="font-family: var(--mono)">// weitere Themen folgen</span></p>
     </div>
     <div id="autor">
       <p class="cmd">$ ls ./autor <span class="c"># Kurzgeschichten</span></p>
