@@ -43,10 +43,12 @@
   .lk .k{color:var(--soft);flex:none}
   .lk.priv{color:var(--soft);border-style:dashed}
   .primary{border-top:2px solid var(--ink)}
-  .feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+  .feats{display:grid;grid-template-columns:1fr;gap:16px}
+  @media (min-width:760px){.feats{grid-template-columns:repeat(2,1fr)}}
   .feat{border:1px solid var(--line);border-top:4px solid var(--org);border-radius:8px;padding:22px;display:flex;flex-direction:column;gap:14px;background:#FFFCF8}
   .feat:nth-child(2){border-top-color:var(--mag)}
   .feat:nth-child(3){border-top-color:#5A1A43}
+  .feat:nth-child(4){border-top-color:#B85F00}
   .feat .cat{font-size:12.5px}
   .feat h3{font-size:22px}
   .feat .sub{font-size:12.5px;color:var(--soft);margin-top:2px}
@@ -111,6 +113,15 @@
         </div>
         <p>Dokumentiert die öffentliche Kommunikation der AfD, ihrer Gliederungen und Mandatsträger in sozialen Medien, Parlamenten und Kommunen, mit Narrativ-Erkennung und Abgleich mit unabhängigen Faktenchecks.</p>
         <div class="links"><a class="lk" href="https://afd-monitor.de" target="_blank" rel="noopener"><span class="k">web</span><span class="v">afd-monitor.de</span></a><a class="lk" href="https://gitlab.com/powertothepeople/afd-monitor" target="_blank" rel="noopener"><span class="k">repo</span><span class="v">powertothepeople/afd-monitor</span></a></div>
+      </article>
+      <article class="feat">
+        <div class="cat" style="color: #B85F00">./aktivismus</div>
+        <div class="head">
+          <img class="ico big" src="icons/cryptosync.svg" alt="" width="64" height="64">
+          <div><h3>CryptoSync</h3><div class="sub">Lesezeichen-Sync</div></div>
+        </div>
+        <p>Ende-zu-Ende-verschlüsselter Lesezeichen-Sync für Chrome, Edge, Brave, Firefox und Android. Die Daten werden auf dem Gerät verschlüsselt, der Server sieht nur Chiffretext. Ohne Konto, ohne Telemetrie, mit eigenem Server. Gepflegter Fork von xBrowserSync.</p>
+        <div class="links"><a class="lk" href="https://cryptosync.org" target="_blank" rel="noopener"><span class="k">web</span><span class="v">cryptosync.org</span></a><a class="lk" href="https://gitlab.com/powertothepeople/cryptosync-app" target="_blank" rel="noopener"><span class="k">repo</span><span class="v">powertothepeople/cryptosync-app</span></a><a class="lk" href="https://gitlab.com/powertothepeople/cryptosync-api" target="_blank" rel="noopener"><span class="k">api</span><span class="v">powertothepeople/cryptosync-api</span></a></div>
       </article>
     </div>
   </section>
@@ -215,7 +226,7 @@
 
   <section id="aktivismus">
     <div class="block" id="aktivismus">
-      <p class="cmd">$ ls ./aktivismus <span class="c"># Monitoring, Beweissicherung, Privatsphäre und offene Daten</span></p>
+      <p class="cmd">$ ls ./aktivismus <span class="c"># Monitoring, Beweissicherung und offene Daten</span></p>
       <div class="grid">
       <article class="card">
         <div class="head">
@@ -240,14 +251,6 @@
         </div>
         <p>Sammelt Berichte über Menschen in Afrika, die der Hexerei beschuldigt und deshalb angegriffen, vertrieben oder getötet werden, fasst sie zu Vorfällen zusammen und verschickt eine tägliche Übersicht.</p>
         <div class="links"><a class="lk" href="https://gitlab.com/powertothepeople/witch-monitor" target="_blank" rel="noopener"><span class="k">repo</span><span class="v">powertothepeople/witch-monitor</span></a></div>
-      </article>
-      <article class="card">
-        <div class="head">
-          <img class="ico" src="icons/cryptosync.svg" alt="" width="44" height="44" loading="lazy">
-          <div><h3>CryptoSync</h3><div class="path" style="color: #90286B">cryptosync-app/</div></div>
-        </div>
-        <p>Ende-zu-Ende-verschlüsselter Lesezeichen-Sync für Chrome, Edge, Brave, Firefox und Android, mit eigenem Server. Gepflegter Fork von xBrowserSync, ohne Konto und ohne Telemetrie.</p>
-        <div class="links"><a class="lk" href="https://cryptosync.torstenalbrecht.com" target="_blank" rel="noopener"><span class="k">web</span><span class="v">cryptosync.torstenalbrecht.com</span></a><a class="lk" href="https://gitlab.com/powertothepeople/cryptosync-app" target="_blank" rel="noopener"><span class="k">repo</span><span class="v">powertothepeople/cryptosync-app</span></a></div>
       </article>
       </div>
     </div>

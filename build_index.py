@@ -31,15 +31,13 @@ SECTIONS = [
     ("roter-september-game", "Flucht von Roter September", "torstenalbrecht/games/roter-september-game", True, "https://roter-september.de",
      "Kooperatives Krisenspiel: Zwerge halten eine havarierte Raumstation 60 Minuten am Leben, bis die Rettung andockt. Solo, mit KI-Zwergen oder online."),
   ]),
-  ("aktivismus", "Monitoring, Beweissicherung, Privatsphäre und offene Daten", "#90286B", [
+  ("aktivismus", "Monitoring, Beweissicherung und offene Daten", "#90286B", [
     ("crisis-in-data", "Crisis in Data", "powertothepeople/crisis-in-data", False, "https://crisisindata.org",
      "Kriege und humanitäre Krisen in Zahlen: Gaza, Sudan, DR Kongo, Myanmar, Jemen, Ukraine und die Klimakrise, als Diagramme aus offenen Daten. Deutsch und Englisch."),
     ("custody", "Custody", "powertothepeople/custody", False, None,
      "Selbst gehostete Beweissicherung für öffentliche X-Posts: Antworten mehrerer unabhängiger Quellen sichern und abgleichen, Medien laden und alles als SHA-256-gehashtes Beweispaket ablegen."),
     ("witch-monitor", "witch-monitor", "powertothepeople/witch-monitor", False, None,
      "Sammelt Berichte über Menschen in Afrika, die der Hexerei beschuldigt und deshalb angegriffen, vertrieben oder getötet werden, fasst sie zu Vorfällen zusammen und verschickt eine tägliche Übersicht."),
-    ("cryptosync", "CryptoSync", "powertothepeople/cryptosync-app", False, "https://cryptosync.torstenalbrecht.com",
-     "Ende-zu-Ende-verschlüsselter Lesezeichen-Sync für Chrome, Edge, Brave, Firefox und Android, mit eigenem Server. Gepflegter Fork von xBrowserSync, ohne Konto und ohne Telemetrie."),
   ]),
   ("sonstiges", "Werkzeuge für den Betrieb", "#6B6468", [
     ("seccheck", "seccheck", "toddialbrecht/seccheck", True, None,
@@ -62,6 +60,8 @@ PRIMARY = [
    "Echtzeitstrategie im Stil von Age of Empires II, mit schwarzem Humor: Als Aschefürst führt man Goblins, Orks, Wölfe und Trolle gegen Menschen, Zwerge und Elben. Gefecht oder Endlosmodus, vier Zeitalter, für Windows und macOS."),
   ("afd-monitor", "AfD-Monitor", "afd-monitor.de", "aktivismus", "#90286B", "powertothepeople/afd-monitor", False, "https://afd-monitor.de",
    "Dokumentiert die öffentliche Kommunikation der AfD, ihrer Gliederungen und Mandatsträger in sozialen Medien, Parlamenten und Kommunen, mit Narrativ-Erkennung und Abgleich mit unabhängigen Faktenchecks."),
+  ("cryptosync", "CryptoSync", "Lesezeichen-Sync", "aktivismus", "#B85F00", "powertothepeople/cryptosync-app", False, "https://cryptosync.org",
+   "Ende-zu-Ende-verschlüsselter Lesezeichen-Sync für Chrome, Edge, Brave, Firefox und Android. Die Daten werden auf dem Gerät verschlüsselt, der Server sieht nur Chiffretext. Ohne Konto, ohne Telemetrie, mit eigenem Server. Gepflegter Fork von xBrowserSync."),
 ]
 
 def links_html(repo, private, web):
@@ -75,7 +75,7 @@ def links_html(repo, private, web):
     return "".join(out)
 
 # Zusätzliche Links bei Hauptprojekten: slug -> [(label, repo)]
-EXTRA = {"kopfwetter": [("krypto", "kopfwetter/crypto")]}
+EXTRA = {"kopfwetter": [("krypto", "kopfwetter/crypto")], "cryptosync": [("api", "powertothepeople/cryptosync-api")]}
 
 def feature(slug, name, sub, cat, color, repo, private, web, desc):
     extra = "".join(f'<a class="lk" href="https://gitlab.com/{e(r)}" target="_blank" rel="noopener"><span class="k">{e(k)}</span><span class="v">{e(r)}</span></a>' for k, r in EXTRA.get(slug, []))
@@ -168,10 +168,12 @@ PAGE = f'''<!DOCTYPE html>
   .lk .k{{color:var(--soft);flex:none}}
   .lk.priv{{color:var(--soft);border-style:dashed}}
   .primary{{border-top:2px solid var(--ink)}}
-  .feats{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}}
+  .feats{{display:grid;grid-template-columns:1fr;gap:16px}}
+  @media (min-width:760px){{.feats{{grid-template-columns:repeat(2,1fr)}}}}
   .feat{{border:1px solid var(--line);border-top:4px solid var(--org);border-radius:8px;padding:22px;display:flex;flex-direction:column;gap:14px;background:#FFFCF8}}
   .feat:nth-child(2){{border-top-color:var(--mag)}}
   .feat:nth-child(3){{border-top-color:#5A1A43}}
+  .feat:nth-child(4){{border-top-color:#B85F00}}
   .feat .cat{{font-size:12.5px}}
   .feat h3{{font-size:22px}}
   .feat .sub{{font-size:12.5px;color:var(--soft);margin-top:2px}}
