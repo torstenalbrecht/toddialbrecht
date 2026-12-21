@@ -24,7 +24,7 @@ SECTIONS = [
      "Web-App zum Versenden von Anerkennungskarten per E-Mail, mit eigenem Mailserver und Captcha gegen Spam."),
     ("rondle", "Rondle", "torstenalbrecht/apps/rondle", True, "https://rondle.app",
      "Das tägliche Radsport-Rätsel: jeden Tag fünf Fragen aus Straße, Bahn und Cyclocross, weltweit dieselben, auf Deutsch und Englisch."),
-    ("aliasd", "aliasd", "torstenalbrecht/apps/aliasd", False, None,
+    ("aliasd", "aliasd", "privacy-and-activism/aliasd", False, None,
      "Selbst gehosteter E-Mail-Alias-Dienst als Ersatz für SimpleLogin und Stalwart: Weiterleiten und Antworten über Aliase, PGP pro Postfach, Passkeys, Bitwarden-Anbindung und auf Wunsch ein kompletter Mailserver."),
   ]),
   ("entwickler/games", "Spiele im Browser", "#5A1A43", [
@@ -32,11 +32,11 @@ SECTIONS = [
      "Kooperatives Krisenspiel: Zwerge halten eine havarierte Raumstation 60 Minuten am Leben, bis die Rettung andockt. Solo, mit KI-Zwergen oder online."),
   ]),
   ("aktivismus", "Monitoring, Beweissicherung und offene Daten", "#90286B", [
-    ("crisis-in-data", "Crisis in Data", "powertothepeople/crisis-in-data", False, "https://crisisindata.org",
+    ("crisis-in-data", "Crisis in Data", "privacy-and-activism/crisis-in-data", False, "https://crisisindata.org",
      "Kriege und humanitäre Krisen in Zahlen: Gaza, Sudan, DR Kongo, Myanmar, Jemen, Ukraine und die Klimakrise, als Diagramme aus offenen Daten. Deutsch und Englisch."),
-    ("custody", "Custody", "powertothepeople/custody", False, None,
+    ("custody", "Custody", "privacy-and-activism/custody", False, None,
      "Selbst gehostete Beweissicherung für öffentliche X-Posts: Antworten mehrerer unabhängiger Quellen sichern und abgleichen, Medien laden und alles als SHA-256-gehashtes Beweispaket ablegen."),
-    ("witch-monitor", "witch-monitor", "powertothepeople/witch-monitor", False, None,
+    ("witch-monitor", "witch-monitor", "privacy-and-activism/witch-monitor", False, None,
      "Sammelt Berichte über Menschen in Afrika, die der Hexerei beschuldigt und deshalb angegriffen, vertrieben oder getötet werden, fasst sie zu Vorfällen zusammen und verschickt eine tägliche Übersicht."),
   ]),
   ("sonstiges", "Werkzeuge für den Betrieb", "#6B6468", [
@@ -58,9 +58,9 @@ PRIMARY = [
    "Stimmung, Angst und Antrieb in Sekunden festhalten und den Verlauf über Wochen sehen. Alles wird im Browser verschlüsselt, bevor es den Server erreicht, dazu Zwei-Faktor-Login und mehrere Konten. Für Web, iOS und Android, Open Source unter AGPL-3.0."),
   ("horde-and-order", "Horde & Order", "Horde und Ordnung", "entwickler/games", "#5A1A43", "torstenalbrecht/games/horde-and-order", True, "https://hordeandorder.torstenalbrecht.com",
    "Echtzeitstrategie im Stil von Age of Empires II, mit schwarzem Humor: Als Aschefürst führt man Goblins, Orks, Wölfe und Trolle gegen Menschen, Zwerge und Elben. Gefecht oder Endlosmodus, vier Zeitalter, für Windows und macOS."),
-  ("afd-monitor", "AfD-Monitor", "afd-monitor.de", "aktivismus", "#90286B", "powertothepeople/afd-monitor", False, "https://afd-monitor.de",
+  ("afd-monitor", "AfD-Monitor", "afd-monitor.de", "aktivismus", "#90286B", "privacy-and-activism/afd-monitor", False, "https://afd-monitor.de",
    "Dokumentiert die öffentliche Kommunikation der AfD, ihrer Gliederungen und Mandatsträger in sozialen Medien, Parlamenten und Kommunen, mit Narrativ-Erkennung und Abgleich mit unabhängigen Faktenchecks."),
-  ("cryptosync", "CryptoSync", "Lesezeichen-Sync", "aktivismus", "#B85F00", "powertothepeople/cryptosync-app", False, "https://cryptosync.org",
+  ("cryptosync", "CryptoSync", "Lesezeichen-Sync", "aktivismus", "#B85F00", "privacy-and-activism/cryptosync-app", False, "https://cryptosync.org",
    "Ende-zu-Ende-verschlüsselter Lesezeichen-Sync für Chrome, Edge, Brave, Firefox und Android. Die Daten werden auf dem Gerät verschlüsselt, der Server sieht nur Chiffretext. Ohne Konto, ohne Telemetrie, mit eigenem Server. Gepflegter Fork von xBrowserSync."),
 ]
 
@@ -75,7 +75,7 @@ def links_html(repo, private, web):
     return "".join(out)
 
 # Zusätzliche Links bei Hauptprojekten: slug -> [(label, repo)]
-EXTRA = {"kopfwetter": [("krypto", "kopfwetter/crypto")], "cryptosync": [("api", "powertothepeople/cryptosync-api")]}
+EXTRA = {"kopfwetter": [("krypto", "kopfwetter/crypto")], "cryptosync": [("api", "privacy-and-activism/cryptosync-api")]}
 
 def feature(slug, name, sub, cat, color, repo, private, web, desc):
     extra = "".join(f'<a class="lk" href="https://gitlab.com/{e(r)}" target="_blank" rel="noopener"><span class="k">{e(k)}</span><span class="v">{e(r)}</span></a>' for k, r in EXTRA.get(slug, []))

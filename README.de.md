@@ -16,8 +16,8 @@ oder einfach Spaß machen.
 
 | Projekt | Worum es geht |
 |---|---|
-| [**AfD-Monitor**](https://gitlab.com/powertothepeople/afd-monitor) | Dokumentiert die öffentliche Kommunikation der AfD aus Social Media, Parlamenten und Werbeanzeigen – mit Narrativ-Erkennung und Faktencheck-Abgleich. → [afd-monitor.de](https://afd-monitor.de) |
-| [**Crisis in Data**](https://gitlab.com/powertothepeople/crisis-in-data) | Kriege und humanitäre Krisen in Zahlen (Gaza, Sudan, DR Kongo, Myanmar, Jemen, Ukraine) – Diagramme aus offenen Daten, zweisprachig. → [crisisindata.org](https://crisisindata.org) |
+| [**AfD-Monitor**](https://gitlab.com/privacy-and-activism/afd-monitor) | Dokumentiert die öffentliche Kommunikation der AfD aus Social Media, Parlamenten und Werbeanzeigen – mit Narrativ-Erkennung und Faktencheck-Abgleich. → [afd-monitor.de](https://afd-monitor.de) |
+| [**Crisis in Data**](https://gitlab.com/privacy-and-activism/crisis-in-data) | Kriege und humanitäre Krisen in Zahlen (Gaza, Sudan, DR Kongo, Myanmar, Jemen, Ukraine) – Diagramme aus offenen Daten, zweisprachig. → [crisisindata.org](https://crisisindata.org) |
 
 ### Apps
 
