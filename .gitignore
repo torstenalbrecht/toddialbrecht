@@ -1,4 +1,4 @@
-# Generierte Website – wird durch build.py erzeugt, nicht einchecken
+# Generated website – created by build.py, don't check in
 #dist/
 #images/
 #posts/
@@ -12,7 +12,7 @@ __pycache__/
 venv/
 env/
 
-# Betriebssystem
+# Operating system
 .DS_Store
 Thumbs.db
 desktop.ini
