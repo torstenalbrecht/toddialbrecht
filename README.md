@@ -1,5 +1,3 @@
-**English** · [Deutsch](README.de.md)
-
 # Hi, I'm Torsten 👋
 
 **IT leader, product owner and developer from Hannover, Germany.**
@@ -17,7 +15,7 @@ or are simply fun.
 | Project | What it's about |
 |---|---|
 | [**AfD Monitor**](https://gitlab.com/privacy-and-activism/afd-monitor) | Documents the public communication of the German far-right party AfD from social media, parliaments and ads, with narrative detection and fact-check matching. → [afd-monitor.de](https://afd-monitor.de) |
-| [**Crisis in Data**](https://gitlab.com/privacy-and-activism/crisis-in-data) | Wars and humanitarian crises in numbers (Gaza, Sudan, DR Congo, Myanmar, Yemen, Ukraine): charts from open data, bilingual. → [crisisindata.org](https://crisisindata.org) |
+| [**Crisis in Data**](https://gitlab.com/privacy-and-activism/crisis-in-data) | Wars and humanitarian crises in numbers (Gaza, Sudan, DR Congo, Myanmar, Yemen, Ukraine): charts from open data. → [crisisindata.org](https://crisisindata.org) |
 
 ### Apps
 
@@ -31,7 +29,7 @@ or are simply fun.
 | Project | What it's about |
 |---|---|
 | [**mini·llm doom**](https://gitlab.com/torstenalbrecht/ai-lab/mini-llm-doom) | A tiny transformer (638k parameters, 2.5 MB) that learns to play Doom, with image tiles instead of letters as tokens. |
-| [**scripts**](https://gitlab.com/toddialbrecht/scripts) | Small everyday helpers in Python and zsh. |
+| [**scripts**](https://gitlab.com/toddialbrecht/scripts) | Small everyday helpers in Bash and Python. |
 
 ---
 
