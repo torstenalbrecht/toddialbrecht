@@ -33,7 +33,7 @@ SECTIONS = [
   ]),
   ("activism", "monitoring, evidence capture and open data", "#90286B", [
     ("crisis-in-data", "Crisis in Data", "privacy-and-activism/crisis-in-data", False, "https://crisisindata.org",
-     "Wars and humanitarian crises in numbers: Gaza, Sudan, DR Congo, Myanmar, Yemen, Ukraine and the climate crisis, charted from open data. In German and English."),
+     "Wars and humanitarian crises in numbers: Gaza, Sudan, DR Congo, Myanmar, Yemen, Ukraine and the climate crisis, charted from open data. In English."),
     ("custody", "Custody", "privacy-and-activism/custody", False, None,
      "Self-hosted evidence capture for public X posts: saves and cross-checks the responses of several independent sources, downloads media and stores everything as a SHA-256-hashed evidence package."),
     ("witch-monitor", "witch-monitor", "privacy-and-activism/witch-monitor", False, None,
