@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>mini·llm doom</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A small transformer that plays Doom and Doom II and learns from nothing but points, with PPO.">
+<link rel="canonical" href="https://torstenalbrecht.com/mini-llm-doom/"><meta property="og:url" content="https://torstenalbrecht.com/mini-llm-doom/">
+<meta property="og:title" content="mini·llm doom"><meta property="og:description" content="A small transformer that plays Doom and Doom II and learns from nothing but points, with PPO.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237a1a14'/%3E%3Cg fill='%23ffb43a'%3E%3Crect x='14' y='14' width='16' height='16' rx='4'/%3E%3Crect x='34' y='34' width='16' height='16' rx='4'/%3E%3C/g%3E%3Crect x='34' y='14' width='16' height='16' rx='4' fill='%23fff'/%3E%3Crect x='14' y='34' width='16' height='16' rx='4' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<style>
+@font-face{font-family:"Saira Condensed";src:url(fonts/saira-condensed.woff2) format("woff2");font-weight:700 800;font-display:swap}
+:root{--display:"Saira Condensed",Figtree,system-ui,sans-serif;--codeink:#f2f4fa;--field:#7a1a14;--on:#fff;--accent:#ffb43a;--onaccent:#2b1000;--mark:light-dark(#a3241b,#ff9a6a);--bg:light-dark(#fff,#1d0e0b);--ink:light-dark(#2a120d,#fbeee8);--soft:light-dark(#f7e4dd,#2e1712);--line:light-dark(#e0c0b5,#5a342b);--code:light-dark(#2a120d,#100604)}
+</style>
+</head>
+<body>
+<nav><b>mini·llm doom</b><a href="#model">Model</a><a href="#learning">Learning</a><a href="#run">Run it</a><a href="https://gitlab.com/torstenalbrecht/ai-lab/mini-llm-doom">GitLab</a></nav>
+<style>
+canvas{display:block;width:100%;image-rendering:pixelated;border-radius:6px}
+.eyes{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:12px}.eyes>div:last-child{display:grid;gap:8px;align-content:start}
+.keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:12px}.keys button{padding:4px;font-size:14.5px;min-height:46px}
+#probs{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0 24px}
+#clip{width:100%;height:220px}#clip text{font:14px Figtree,sans-serif;fill:currentColor}
+</style>
+<header class="band field hero"><div class="in">
+<div><h1>A transformer that learns Doom from nothing</h1>
+<p class="lede">mini·llm doom plays Doom and Doom II. It starts without knowing what a wall is, and it learns only from what happens to it.</p>
+<p class="lede">Walk around and see how little the model gets to see: 64 × 48 pixels and what has moved.</p>
+<div class="row"><a class="btn go" href="#learning">How it learns</a><a class="btn" href="https://gitlab.com/torstenalbrecht/ai-lab/mini-llm-doom">Source on GitLab</a></div></div>
+<div class="panel"><div class="eyes"><div><canvas id="big" width="320" height="240" role="img" aria-label="View down a brick corridor"></canvas></div>
+<div><div><b class="small">What the model sees</b><canvas id="view" width="64" height="48"></canvas></div><div><b class="small">Motion image</b><canvas id="motion" width="64" height="48"></canvas></div></div></div>
+<div class="keys" id="keys"></div>
+<div class="row" style="margin-top:10px"><button class="go" id="auto">Let an untrained model play</button><button id="reset">New episode</button></div>
+<p class="small" id="score" style="margin:12px 0 0"></p>
+<p class="note">A small stand-in corridor, not Doom itself. Image size, tiles, motion channel, actions and these rewards follow the project’s code.</p></div>
+</div></header>
+
+<section class="band" id="model"><div class="in">
+<div class="head"><h2>The model</h2><p>The transformer of <a href="https://gitlab.com/torstenalbrecht/ai-lab/mini-llm">mini·llm</a>, but its tokens are pieces of the game image instead of letters.</p></div>
+<dl class="facts"><div><dt>parameters</dt><dd>638,092</dd></div><div><dt>size</dt><dd>2.55 MB</dd></div><div><dt>layers with 4 heads each</dt><dd>3</dd></div><div><dt>tokens per decision</dt><dd>50</dd></div><div><dt>possible actions</dt><dd>11</dd></div></dl>
+<ol class="flow" style="margin-top:44px">
+<li><h3>Shrink the picture</h3><p>The game renders 320 × 240 pixels. The model receives 64 × 48 in colour, plus a fourth channel with the change in brightness since the last picture. That is its only sense of motion.</p><code>48 × 64 × 4 values</code></li>
+<li><h3>Cut it into tiles</h3><p>Eight columns and six rows of 8 × 8 pixels. Each tile is turned into a vector, just like a word in a language model.</p><code>48 image tokens</code></li>
+<li><h3>Add the body</h3><p>One more token carries health, armour, ammunition, an “empty” flag and the last action.</p><code>1 state token, 15 values</code></li>
+<li><h3>Let a decider listen</h3><p>A special token has no content of its own. Through attention it collects what matters from all others. There is no causal mask: every token may look at every other.</p><code>1 CLS token</code></li>
+<li><h3>Answer two questions</h3><p>The policy head says how likely each of the 11 actions should be. The value head estimates how well things will go from here. Learning needs both.</p><code>11 probabilities + 1 value</code></li>
+<li><h3>Act</h3><p>An action is drawn from the probabilities and held for four game ticks. That makes 8.75 decisions per second at normal speed, and around 100 per second on two CPU cores when it runs flat out.</p><code>4 of 35 ticks</code></li></ol>
+<p>The model has no memory beyond the last picture. If a key lies behind it, it does not know.</p></div></section>
+
+<section class="band soft" id="learning"><div class="in">
+<div class="head"><h2>How it learns</h2><p>Reinforcement learning with PPO. Nobody shows it a good game. It tries something, gets points, and actions that went better than expected become more likely.</p></div>
+<div class="two"><div class="panel"><h3>The points</h3><table id="rew"></table><p class="note">An episode ends with death, the exit, or after two minutes of game time.</p></div>
+<div class="panel"><h3>Small steps only</h3><p class="small">After learning, an action may be more or less likely than when it was tried. PPO stops rewarding changes beyond 20 %, so that one lucky moment cannot overturn everything. Move the slider.</p>
+<svg id="clip" role="img" aria-label="PPO objective by probability ratio"></svg>
+<input type="range" id="ratio" min="0.4" max="1.6" step="0.01" value="1.1" aria-label="Probability ratio, new to old">
+<div class="row small"><label><input type="radio" name="adv" value="1" checked> went better than expected</label><label><input type="radio" name="adv" value="-1"> went worse</label></div>
+<p id="cliptext" style="margin:10px 0 0;min-height:3.2em"></p></div></div>
+<ol class="flow" style="margin-top:44px">
+<li><h3>Play 256 steps</h3><p>Pictures, actions, points and the model’s own expectations are written down.</p><code>rollout 256</code></li>
+<li><h3>Ask: better than expected?</h3><p>Generalised advantage estimation compares what happened with what the value head predicted. Later points count a little less than immediate ones.</p><code>γ 0.99, λ 0.95</code></li>
+<li><h3>Learn from it four times</h3><p>The 256 steps are shuffled and used in groups of 64. That gives 16 corrections per round, all limited as shown above.</p><code>Adam 2.5e-4, clip 0.2</code></li>
+<li><h3>Stay curious</h3><p>A small bonus for undecided probabilities keeps the model from settling on one action too early.</p><code>entropy 0.01</code></li>
+<li><h3>Forget and go on</h3><p>The recording is thrown away, because it came from an older version of the player. Then the next 256 steps begin.</p><code>on-policy</code></li></ol>
+<h3 style="margin-top:44px">What the first hours look like</h3>
+<table><tr><th style="width:26%">First minutes</th><td>Twitches, spins, runs into walls. All 11 actions are about equally likely.</td></tr><tr><th>15 to 60 minutes</th><td>Prefers walking forward, explores more, shoots towards enemies more often.</td></tr><tr><th>After hours</th><td>Explores and fights more steadily on the map it was trained on.</td></tr></table>
+<p class="note">Expected progress on a CPU. Finishing a whole level, with doors, switches and keys, remains the exception.</p></div></section>
+
+<section class="band"><div class="in two"><div><h2>Watch it think</h2><p>The dashboard shows the live game with an overlay of where the model is looking, the probability of every action, and one small attention map for each of its 12 heads.</p>
+<p>You can save a state, load it again, switch learning off to show a trained player, or return to exactly the same untrained beginning.</p><p>Training works best on one map with difficulty 1 or 2, so that it does not die all the time.</p></div>
+<div id="run"><h2>Run it</h2><pre>git clone https://gitlab.com/torstenalbrecht/ai-lab/mini-llm-doom.git
+cd mini-llm-doom
+docker compose up -d --build
+# http://localhost:8000</pre><p>Freedoom 1 and 2 are included. If you own the originals, put <code>doom.wad</code> or <code>doom2.wad</code> into <code>wads/</code>.</p><p class="small">The dashboard has no login. Put one in front before making it public.</p></div></div></section>
+
+<footer><div class="in"><p>A project from the AI lab of <a href="../">Torsten Albrecht</a>. More from the lab:</p><a href="../mini-llm/">mini·llm</a><a href="../mini-llm-surgery/">mini·llm surgery</a><a href="../mini-llm-kiosk/">mini·llm kiosk</a><a href="../quakebot/">quakebot</a><a href="../minecraft-llm-agent/">minecraft-llm-agent</a><a href="https://gitlab.com/torstenalbrecht/ai-lab/30-days-ki">30 days of AI</a><p style="margin-top:14px"><a href="../impressum.html">Legal notice (Impressum)</a> &nbsp; <a href="../datenschutz.html">Privacy (Datenschutz)</a></p></div></footer>
+<script src="app.js"></script>
+</body>
+</html>

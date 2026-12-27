@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>quakebot</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A language model plans, reflexes shoot: a bot that plays Quake 1 over the network, and a pipeline to train its planner.">
+<link rel="canonical" href="https://torstenalbrecht.com/quakebot/"><meta property="og:url" content="https://torstenalbrecht.com/quakebot/">
+<meta property="og:title" content="quakebot"><meta property="og:description" content="A language model plans, reflexes shoot: a bot that plays Quake 1 over the network, and a pipeline to train its planner.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2354401f'/%3E%3Cg fill='%23ffb43a'%3E%3Crect x='14' y='14' width='16' height='16' rx='4'/%3E%3Crect x='34' y='34' width='16' height='16' rx='4'/%3E%3C/g%3E%3Crect x='34' y='14' width='16' height='16' rx='4' fill='%23fff'/%3E%3Crect x='14' y='34' width='16' height='16' rx='4' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<style>
+@font-face{font-family:"Chakra Petch";src:url(fonts/chakra-petch.woff2) format("woff2");font-weight:700 800;font-display:swap}
+:root{--display:"Chakra Petch",Figtree,system-ui,sans-serif;--codeink:#f2f4fa;--field:#54401f;--on:#fff;--accent:#ffb43a;--onaccent:#2a1b05;--mark:light-dark(#8a5a10,#ffc566);--bg:light-dark(#fff,#1c160c);--ink:light-dark(#2a2010,#f8f0e0);--soft:light-dark(#f3e8d2,#2d2413);--line:light-dark(#dcc9a3,#57492e);--code:light-dark(#2a2010,#0f0b05)}
+</style>
+</head>
+<body>
+<nav><b>quakebot</b><a href="#model">Model</a><a href="#learning">Learning</a><a href="#run">Run it</a><a href="https://gitlab.com/torstenalbrecht/ai-lab/quakebot">GitLab</a></nav>
+<style>
+#arena{display:block;width:100%;border-radius:8px}.ctl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:14px}
+#goals button{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:6px;width:100%;text-align:left;border:0;border-radius:6px;padding:7px 10px;font-weight:400;font-size:15px;min-height:40px;margin-bottom:3px;background:var(--soft)}
+#goals button[aria-pressed=true]{background:var(--accent);color:var(--onaccent)}#say{font-size:13.5px;white-space:pre-wrap;min-height:150px;padding:14px;margin:6px 0 0}
+.layers{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}.layers .panel{padding:28px;background:var(--soft)}.layers b.big{font:700 40px/1 var(--display);display:block;margin-bottom:12px}
+@media(max-width:620px){.ctl,.layers{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band field hero"><div class="in">
+<div><h1>An LLM plans, reflexes shoot</h1>
+<p class="lede">quakebot joins a Quake 1 server like any other player. Every few seconds a language model decides what to do next. Twenty times per second, ordinary code aims, runs and dodges.</p>
+<p class="lede">Take over the planner. Pick a goal, and the bot finds its way.</p>
+<div class="row"><a class="btn go" href="#learning">Train your own planner</a><a class="btn" href="https://gitlab.com/torstenalbrecht/ai-lab/quakebot">Source on GitLab</a></div></div>
+<div class="panel"><canvas id="arena" role="img" aria-label="Arena seen from above with the bot, items and an opponent"></canvas>
+<div class="ctl"><div><b class="small">You are the LLM. Choose a goal.</b><div id="goals" style="margin-top:6px"></div></div>
+<div><b class="small">What the bot receives</b><pre id="say"></pre><p class="small" id="who" style="margin:8px 0 0"></p></div></div>
+<p class="note">A simplified simulation. Path search, goal ranking, item respawn after 25 seconds and the 9-second limit follow the project’s code. The reply uses the project’s German keys: <code>ziel</code> is the goal, <code>grund</code> the reason.</p></div>
+</div></header>
+
+<section class="band" id="model"><div class="in">
+<div class="head"><h2>The model and its bodyguard</h2><p>A language model needs 0.3 to 3 seconds for an answer. In Quake that is a lifetime. So it only does what it is good at.</p></div>
+<div class="layers"><div class="panel soft"><b class="big">every 3 seconds</b><h3>Strategist, a language model</h3><p>Reads a short report, picks one goal from a list and sets how aggressively to play. Runs in the background, nothing ever waits for it.</p><p class="small" style="margin:0">Default: Qwen2.5 7B, local through Ollama. Claude or any OpenAI-compatible server also work.</p></div>
+<div class="panel soft"><b class="big">20 times per second</b><h3>Reflexes, plain code</h3><p>Aims ahead of moving targets, chooses the weapon by distance, circles, dodges, follows the path and respawns.</p><p class="small" style="margin:0">Rule-based. It could later be replaced by a small network trained with reinforcement learning.</p></div></div>
+<ol class="flow" style="margin-top:44px">
+<li><h3>Seeing without a screen</h3><p>quakebot speaks the NetQuake protocol itself, in pure Python. It receives positions, health and scores as numbers, and reads walls, lifts and doors from the map file.</p><code>net.py, protocol.py, bsp.py</code></li>
+<li><h3>Turning the world into text</h3><p>Health, ammunition, scores, locked doors with their hints, and a list of up to 14 possible goals with distances. That report is all the model knows.</p><code>world.py</code></li>
+<li><h3>Choosing, not inventing</h3><p>The model answers with the ID of a goal from the list. Coordinates never pass through it, and an unknown ID is ignored.</p><code>{"ziel", "aggression", "grund", "chat"}</code></li>
+<li><h3>Getting there</h3><p>A* searches a 16-unit grid directly on the map’s collision data, including stairs, long jumps, swimming, lifts and teleporters.</p><code>nav.py</code></li>
+<li><h3>Never standing still</h3><p>If the model is slow, unreachable or its last decision is older than three intervals, a simple ranking by value and distance takes over.</p><code>value ÷ (1 + distance ÷ 300)</code></li></ol></div></section>
+
+<section class="band soft" id="learning"><div class="in">
+<div class="head"><h2>How a Quake planner learns</h2><p>Out of the box, the language model does not learn while playing. The repository contains the pipeline to train a small specialist from recorded games.</p></div>
+<ol class="flow">
+<li><h3>Record games</h3><p>Each decision is saved with its report, the options and what happened in the following 10 seconds. A fifth of the goals can be chosen at random, so that the data also contains roads not taken.</p><code>--record, --explore-rate 0.2</code></li>
+<li><h3>Keep what worked</h3><p>Every outcome gets one score. By default, only the best 40 % of decisions per game mode become training examples.</p><code>build_dataset.py --top 0.4</code></li>
+<li><h3>Ask a teacher, if you like</h3><p>A large model can label situations again, and the small one learns its judgement. This is called distillation.</p><code>--teacher, --teacher-max</code></li>
+<li><h3>Fine-tune a small model</h3><p>Qwen2.5 with 1.5 billion parameters stays frozen, only small additional matrices are trained. That is LoRA, and about 8 GB of graphics memory are enough.</p><code>rank 16, 2 epochs, 2e-4</code></li>
+<li><h3>Sharpen its preferences</h3><p>Optional: pairs from similar situations, one that ended well and one that ended badly. DPO teaches the model to prefer the first.</p><code>finetune.py --dpo</code></li>
+<li><h3>Play, record, repeat</h3><p>The new model goes back into the game through Ollama and produces the data for the next round.</p><code>training/Modelfile</code></li></ol>
+<div class="two" style="margin-top:40px"><div class="panel"><h3>What counts as a good decision</h3><p class="small">Try an outcome of 10 seconds.</p>
+<label class="small">Frags <output id="fo">1</output><input type="range" id="f" aria-label="Frags" min="0" max="3" value="1"></label><label class="small">Deaths <output id="do">0</output><input type="range" id="d" min="0" max="2" value="0"></label><label class="small">Health <output id="ho">−20</output><input type="range" id="h" min="-100" max="100" step="5" value="-20"></label><label class="small">New items <output id="io">1</output><input type="range" id="i" min="0" max="3" value="1"></label>
+<p style="font:700 34px/1.2 var(--display);margin:8px 0 0">Score <span id="sc"></span></p><p class="note">Armour and ammunition count too. In the campaign, monsters, secrets and a finished level add points.</p></div>
+<div><h3>An honest status</h3><p>The pipeline records data and builds datasets, both have been tested. The actual training needs a graphics card and has not been run yet. Whether the specialist beats a general model is an open question, and the repository describes how to measure it.</p>
+<p>For a first model, aim for 50,000 to 200,000 decisions on several maps. Four bots produce roughly 10,000 per hour.</p></div></div></div></section>
+
+<section class="band"><div class="in two"><div><h2>What has been tested</h2><table><tr><th style="width:32%">Deathmatch</th><td>15 frags and 12 deaths in two minutes against three simpler bots, which reached 4 to 10 frags.</td></tr><tr><th>Lifts, teleporters</th><td>6 of 6 goals reached that need one of them.</td></tr><tr><th>Campaign</th><td>Explores and fights, but got stuck at the puzzles at the start of a LibreQuake level.</td></tr></table><p class="note">Tested with Quakespasm and free LibreQuake data. The language model was replaced by a simulated one in these tests.</p></div>
+<div id="run"><h2>Run it</h2><p>Python is all the bot needs. Add a Quake engine and game data, either your own copy or the free LibreQuake.</p><pre>git clone https://gitlab.com/torstenalbrecht/ai-lab/quakebot.git
+cd quakebot && pip install .
+OUT=$HOME/quake bash scripts/build_librequake.sh
+quakebot dm-bots --map lqdm1 --bots 3 \
+  --engine ~/quake/quakespasm \
+  --basedir ~/quake/qroot</pre></div></div></section>
+
+<footer><div class="in"><p>A project from the AI lab of <a href="../">Torsten Albrecht</a>. More from the lab:</p><a href="../mini-llm/">mini·llm</a><a href="../mini-llm-surgery/">mini·llm surgery</a><a href="../mini-llm-kiosk/">mini·llm kiosk</a><a href="../mini-llm-doom/">mini·llm doom</a><a href="../minecraft-llm-agent/">minecraft-llm-agent</a><a href="https://gitlab.com/torstenalbrecht/ai-lab/30-days-ki">30 days of AI</a><p style="margin-top:14px"><a href="../impressum.html">Legal notice (Impressum)</a> &nbsp; <a href="../datenschutz.html">Privacy (Datenschutz)</a></p></div></footer>
+<script src="app.js"></script>
+</body>
+</html>

@@ -6,16 +6,18 @@ OUT = sys.argv[1] if len(sys.argv) > 1 else "site/index.html"
 # (slug, name, repo path, private?, website or None, description)
 SECTIONS = [
   ("developer/ai-lab", "my own models and AI experiments", "#B85F00", [
-    ("minecraft-llm-agent", "minecraft-llm-agent", "torstenalbrecht/ai-lab/minecraft-llm-agent", False, None,
+    ("minecraft-llm-agent", "minecraft-llm-agent", "torstenalbrecht/ai-lab/minecraft-llm-agent", False, "https://torstenalbrecht.com/minecraft-llm-agent/",
      "A language model, Claude or a local one via Ollama, plays Minecraft through tool calling. Watch it in the browser or give it tasks in the chat."),
-    ("quakebot", "quakebot", "torstenalbrecht/ai-lab/quakebot", False, None,
+    ("quakebot", "quakebot", "torstenalbrecht/ai-lab/quakebot", False, "https://torstenalbrecht.com/quakebot/",
      "A bot that plays Quake 1 like a regular player, campaign or deathmatch against bots and humans. A language model plans the strategy, a fast reflex layer aims and dodges."),
-    ("mini-llm", "mini·llm", "torstenalbrecht/ai-lab/mini-llm", False, None,
+    ("mini-llm", "mini·llm", "torstenalbrecht/ai-lab/mini-llm", False, "https://torstenalbrecht.com/mini-llm/",
      "A small GPT-style language model of my own: 858,880 parameters, 3.4 MB. With chat, an inspector that shows it computing, and training in the browser."),
-    ("mini-llm-doom", "mini·llm doom", "torstenalbrecht/ai-lab/mini-llm-doom", False, None,
+    ("mini-llm-doom", "mini·llm doom", "torstenalbrecht/ai-lab/mini-llm-doom", False, "https://torstenalbrecht.com/mini-llm-doom/",
      "A variant of mini·llm that plays Doom and Doom II and learns as it goes. Its tokens are image tiles instead of letters: 638,092 parameters, 2.55 MB."),
-    ("mini-llm-kiosk", "mini·llm kiosk", "torstenalbrecht/ai-lab/mini-llm-kiosk", False, None,
+    ("mini-llm-kiosk", "mini·llm kiosk", "torstenalbrecht/ai-lab/mini-llm-kiosk", False, "https://torstenalbrecht.com/mini-llm-kiosk/",
      "The public exhibition version of mini·llm: type the start of a sentence, the model continues it, and you see live how it picks every character."),
+    ("mini-llm-surgery", "mini·llm surgery", "torstenalbrecht/ai-lab/mini-llm-surgery", False, "https://torstenalbrecht.com/mini-llm-surgery/",
+     "Remove or amplify attention heads and neurons of mini·llm, see live what breaks, and retrain the model to watch other parts take over."),
   ]),
   ("developer/apps", "live and in progress", "#90286B", [
     ("ultracycling-app", "ultracycling.app", "torstenalbrecht/apps/ultracycling-app", True, "https://ultracycling.app",

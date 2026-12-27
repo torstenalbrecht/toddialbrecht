@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>mini·llm</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A complete GPT with 858,880 parameters that you can watch, train and understand. It runs live on this page.">
+<link rel="canonical" href="https://torstenalbrecht.com/mini-llm/"><meta property="og:url" content="https://torstenalbrecht.com/mini-llm/">
+<meta property="og:title" content="mini·llm"><meta property="og:description" content="A complete GPT with 858,880 parameters that you can watch, train and understand. It runs live on this page.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232340c8'/%3E%3Cg fill='%23ffd23f'%3E%3Crect x='14' y='14' width='16' height='16' rx='4'/%3E%3Crect x='34' y='34' width='16' height='16' rx='4'/%3E%3C/g%3E%3Crect x='34' y='14' width='16' height='16' rx='4' fill='%23fff'/%3E%3Crect x='14' y='34' width='16' height='16' rx='4' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<style>
+@font-face{font-family:"Newsreader";src:url(fonts/newsreader.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--display:"Newsreader",Figtree,system-ui,sans-serif;--codeink:#f2f4fa;--field:#2340c8;--on:#fff;--accent:#ffd23f;--onaccent:#14195a;--mark:light-dark(#2340c8,#8fa4ff);--bg:light-dark(#fff,#10132b);--ink:light-dark(#151a3d,#eceeff);--soft:light-dark(#e6ebff,#1a1f44);--line:light-dark(#c3cbee,#3a4175);--code:light-dark(#151a3d,#080a1a)}
+</style>
+</head>
+<body>
+<nav><b>mini·llm</b><a href="#model">Model</a><a href="#learning">Learning</a><a href="#run">Run it</a><a href="https://gitlab.com/torstenalbrecht/ai-lab/mini-llm">GitLab</a></nav>
+<style>
+#demo .out{font:16px/1.7 ui-monospace,Menlo,Consolas,monospace;min-height:210px;white-space:pre-wrap;overflow-wrap:anywhere;margin:14px 0}
+#demo .out span{cursor:pointer;border-radius:3px}#demo .out .p{opacity:.6;cursor:default}#demo .out .sel{outline:2px solid var(--mark)}
+#demo textarea{height:64px;resize:vertical}.look{display:flex;flex-wrap:wrap;gap:2px;font:14px ui-monospace,Menlo,monospace}.look span{padding:3px 4px;border-radius:3px;min-width:18px;text-align:center}
+#why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;border-top:1px solid var(--line);padding-top:14px}
+#loss{display:flex;align-items:flex-end;gap:8px;height:190px;margin:10px 0 4px}#loss button{flex:1;padding:0;border:0;border-radius:4px 4px 0 0;background:var(--mark);opacity:.4;min-height:4px}#loss button.on{opacity:1}
+.ticks{display:flex;gap:8px;font-size:14px}.ticks span{flex:1;text-align:center}
+@media(max-width:560px){#why{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band field hero"><div class="in">
+<div><h1>A language model small enough to understand</h1>
+<p class="lede">mini·llm is a complete GPT with 858,880 parameters. It has read Shakespeare and nothing else, it fits into 3.4 MB, and you can watch every decision it makes.</p>
+<p class="lede">This one is running in your browser right now. Give it a beginning.</p>
+<div class="row"><a class="btn go" href="#model">How it works</a><a class="btn" href="https://gitlab.com/torstenalbrecht/ai-lab/mini-llm">Source on GitLab</a></div></div>
+<div class="panel" id="demo">
+<label for="prompt" class="small">Your beginning</label><textarea id="prompt" maxlength="90">ROMEO:
+But soft, </textarea>
+<div class="row" style="margin-top:10px"><button class="go" id="write" disabled>Loading model…</button><label class="small row">Temperature <input type="range" id="temp" min="0.2" max="1.4" step="0.1" value="0.8" style="width:110px"><output id="tempv">0.8</output></label></div>
+<div class="out" id="out" aria-live="off"></div>
+<div id="why" hidden><div><b class="small" id="whyh"></b><div id="bars"></div></div>
+<div><div class="row small"><b>It looked at</b><select id="head" aria-label="Layer and head" style="width:auto;padding:4px 8px;min-height:36px"></select></div><div class="look" id="look" style="margin-top:8px"></div></div></div>
+<p class="note">Darker characters were a surer choice. Select any of them to see the alternatives. <span class="origin"></span></p>
+</div></div></header>
+
+<section class="band" id="model"><div class="in">
+<div class="head"><h2>The model</h2><p>The same design as the big ones, a decoder-only transformer, reduced until every part can be inspected.</p></div>
+<dl class="facts">
+<div><dt>parameters</dt><dd>858,880</dd></div><div><dt>checkpoint, 32-bit</dt><dd>3.4 MB</dd></div><div><dt>transformer blocks</dt><dd>4</dd></div><div><dt>attention heads per block</dt><dd>4</dd></div><div><dt>width of each vector</dt><dd>128</dd></div><div><dt>context in bytes</dt><dd>256</dd></div></dl>
+<h3 style="margin-top:48px">From text to the next character</h3>
+<ol class="flow">
+<li><h3>Bytes instead of words</h3><p>The vocabulary is simply the 256 possible bytes. Any UTF-8 text works without building a tokenizer, and a model can continue learning on a new language. The price: it has to discover spelling letter by letter, and an umlaut costs two tokens.</p><code>256 × 128 = 32,768 parameters</code></li>
+<li><h3>Meaning plus position</h3><p>Each byte becomes a vector of 128 numbers. A second learned vector for its position is added, because attention alone would not know the order.</p><code>256 × 128 = 32,768 parameters</code></li>
+<li><h3>Attention</h3><p>Four heads per block each decide which earlier characters matter for the current one and collect information from there. A causal mask prevents any look into the future.</p><code>66,048 per block</code></li>
+<li><h3>MLP</h3><p>512 neurons per block process what the heads have collected. Normalisation sits in front of each step, and the result is added to the vector instead of replacing it.</p><code>131,712 per block</code></li>
+<li><h3>Back to bytes</h3><p>After four blocks, the vector is compared with all 256 byte embeddings. The best matches become the most probable next characters. Input and output share the same table, which saves 32,768 parameters.</p><code>shared weights</code></li>
+<li><h3>Choosing</h3><p>Temperature flattens or sharpens the probabilities, top-k and top-p remove unlikely candidates, then one byte is drawn. It is appended to the text and the whole process starts again.</p><code>temperature 0.8, top-k 40, top-p 0.95</code></li></ol>
+</div></section>
+
+<section class="band soft" id="learning"><div class="in">
+<div class="head"><h2>How it learns</h2><p>The training task is always the same: read up to 256 bytes and predict the next one at every position. Nobody labels anything, the text is its own answer key.</p></div>
+<div class="two"><div class="panel"><h3>Watch it learn</h3><p class="small">Loss on text it has never seen, at ten moments of one training run. Lower is better. Pure guessing would be 5.55.</p>
+<div id="loss"></div><div class="ticks" id="ticks"></div><p class="small" style="text-align:center;max-width:none">training steps</p></div>
+<div class="panel"><h3 id="recstep"></h3><pre id="rectext" style="white-space:pre-wrap;min-height:250px"></pre></div></div>
+<p class="note">Recorded in a separate run with the same architecture and text, batch size 16. The base model in the repository was trained for 2,000 steps as well, its exact numbers may differ.</p>
+<ol class="flow" style="margin-top:44px">
+<li><h3>Split the text</h3><p>Tiny Shakespeare, 1.1 MB in the public domain. The first 90 % are for learning. The last 10 % are held back to check whether the model has understood something or merely memorised it.</p><code>90 / 10</code></li>
+<li><h3>Draw random excerpts</h3><p>By default each step uses 32 random passages of 256 bytes. That is 8,192 predictions at once.</p><code>batch 32 × 256</code></li>
+<li><h3>Measure the surprise</h3><p>Cross-entropy: how improbable did the model consider the byte that actually came next?</p><code>loss = −log p(next byte)</code></li>
+<li><h3>Correct every weight a little</h3><p>Backpropagation computes for each of the 858,880 parameters in which direction it reduces the surprise. AdamW takes a small step there. Very large corrections are clipped.</p><code>AdamW, weight decay 0.1, clip 1.0</code></li>
+<li><h3>Start gently, end finely</h3><p>The learning rate rises over 100 steps, then falls along a cosine curve to a tenth. Ten percent dropout keeps the model from relying on single neurons.</p><code>3e-3, warm-up 100, cosine</code></li></ol>
+<div class="two" style="margin-top:44px"><div><h3>Teach it something of your own</h3><p>Upload a text in the training page or use the command line. You can start from zero or continue from an existing model: a German corpus turns Shakespeare into a model that writes German.</p>
+<p>A trained model can also grow. New layers begin as exact pass-throughs, so the bigger model first predicts the same as before and then uses the extra room.</p></div>
+<pre>python scripts/download_corpus.py
+python backend/train_cli.py --corpus deutsch.txt \
+  --base base --save-as deutsch \
+  --steps 1500 --lr 1e-3</pre></div>
+</div></section>
+
+<section class="band"><div class="in two"><div><h2>What to expect</h2>
+<p>A model of this size learns spelling, word forms and the rhythm of its texts. It has no knowledge of the world and does not answer questions. It continues.</p>
+<table><thead><tr><th>Loss</th><th>What the text looks like</th></tr></thead><tr><td>about 2.5</td><td>letter soup</td></tr><tr><td>about 2.0</td><td>word-like forms</td></tr><tr><td>about 1.5</td><td>mostly real words, recognisable style</td></tr></table></div>
+<div id="run"><h2>Run it</h2><p>Chat, live inspector and training each have their own page. A CPU is enough: on two cores the base model learns from about 10,000 bytes per second.</p>
+<pre>git clone https://gitlab.com/torstenalbrecht/ai-lab/mini-llm.git
+cd mini-llm
+docker compose up -d --build
+# http://localhost:8000</pre><p class="small">There is no login. Put one in front before making it public, otherwise visitors can start training and upload files.</p></div></div></section>
+
+<footer><div class="in"><p>A project from the AI lab of <a href="../">Torsten Albrecht</a>. More from the lab:</p><a href="../mini-llm-surgery/">mini·llm surgery</a><a href="../mini-llm-kiosk/">mini·llm kiosk</a><a href="../mini-llm-doom/">mini·llm doom</a><a href="../quakebot/">quakebot</a><a href="../minecraft-llm-agent/">minecraft-llm-agent</a><a href="https://gitlab.com/torstenalbrecht/ai-lab/30-days-ki">30 days of AI</a><p style="margin-top:14px"><a href="../impressum.html">Legal notice (Impressum)</a> &nbsp; <a href="../datenschutz.html">Privacy (Datenschutz)</a></p></div></footer>
+<script src="minigpt.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

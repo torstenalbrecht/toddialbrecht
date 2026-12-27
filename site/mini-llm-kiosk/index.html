@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>mini·llm kiosk</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A small language model on a public screen: visitors begin a sentence and see how it chooses every character.">
+<link rel="canonical" href="https://torstenalbrecht.com/mini-llm-kiosk/"><meta property="og:url" content="https://torstenalbrecht.com/mini-llm-kiosk/">
+<meta property="og:title" content="mini·llm kiosk"><meta property="og:description" content="A small language model on a public screen: visitors begin a sentence and see how it chooses every character.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff7b52'/%3E%3Cg fill='%231e1430'%3E%3Crect x='14' y='14' width='16' height='16' rx='4'/%3E%3Crect x='34' y='34' width='16' height='16' rx='4'/%3E%3C/g%3E%3Crect x='34' y='14' width='16' height='16' rx='4' fill='%231e1430'/%3E%3Crect x='14' y='34' width='16' height='16' rx='4' fill='%231e1430'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<style>
+@font-face{font-family:"Outfit";src:url(fonts/outfit.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--display:"Outfit",Figtree,system-ui,sans-serif;--codeink:#f2f4fa;--field:#ff7b52;--on:#1e1430;--accent:#1e1430;--onaccent:#fff;--mark:light-dark(#d64a1f,#ff9b7a);--bg:light-dark(#fff,#1a1426);--ink:light-dark(#1e1430,#f7f1ff);--soft:light-dark(#ffe9e1,#282036);--line:light-dark(#e6c8bc,#4a3f5e);--code:light-dark(#1e1430,#0e0a16)}
+</style>
+</head>
+<body>
+<nav><b>mini·llm kiosk</b><a href="#model">Model</a><a href="#learning">Learning</a><a href="#run">Run it</a><a href="https://gitlab.com/torstenalbrecht/ai-lab/mini-llm-kiosk">GitLab</a></nav>
+<style>
+.stand{display:grid;justify-items:center}.screen{width:100%;max-width:620px;background:#14111f;color:#f7f3ff;border:14px solid #2b2638;border-radius:22px;padding:clamp(16px,3vw,28px)}
+.neck{width:90px;height:70px;background:linear-gradient(90deg,#1c1826,#3a3450 45%,#1c1826)}.foot{width:240px;height:16px;border-radius:12px 12px 0 0;background:#2b2638}
+.screen .t{font:clamp(18px,2.4vw,24px)/1.45 ui-monospace,Menlo,monospace;min-height:8.8em;white-space:pre-wrap;overflow-wrap:anywhere}.screen .t em{font-style:normal;color:#ff9b7a}
+.screen .bar i{background:#ff7b52}.screen .bar.on b{color:#ff9b7a}.screen button{color:#f7f3ff}.screen .go{color:var(--onaccent);background:#ff7b52;border-color:#ff7b52}#cand{min-height:172px;margin:12px 0}
+</style>
+<header class="band field hero"><div class="in">
+<div><h1>A language model anyone may touch</h1>
+<p class="lede">mini·llm kiosk puts a small language model on a screen in a museum, a school or a library. Visitors begin a sentence, the model continues, and they see how it chooses every character.</p>
+<p class="lede">Leave it alone and it shows itself off. Touch it and it is yours.</p>
+<div class="row"><a class="btn go" href="#model">What is inside</a><a class="btn" href="https://gitlab.com/torstenalbrecht/ai-lab/mini-llm-kiosk">Source on GitLab</a></div></div>
+<div class="stand"><div class="screen"><p class="small" id="mode" style="margin:0 0 8px">Loading the model…</p><div class="t" id="t"></div><div id="cand"></div>
+<div class="row" id="tries"></div></div><div class="neck"></div><div class="foot"></div>
+<p class="note">A small replica of the kiosk, computed in your browser. <span class="origin"></span></p></div>
+</div></header>
+
+<section class="band" id="model"><div class="in">
+<div class="head"><h2>The model inside</h2><p>The kiosk uses the unchanged base model of <a href="https://gitlab.com/torstenalbrecht/ai-lab/mini-llm">mini·llm</a>. It is computed on your own server, no cloud AI is involved.</p></div>
+<dl class="facts"><div><dt>parameters</dt><dd>858,880</dd></div><div><dt>checkpoint</dt><dd>3.4 MB</dd></div><div><dt>training steps</dt><dd>2,000</dd></div><div><dt>possible next characters</dt><dd>256</dd></div></dl>
+<ol class="flow" style="margin-top:44px">
+<li><h3>Read</h3><p>The visitor’s text is split into bytes. Every byte becomes a vector of 128 numbers, together with its position.</p><code>up to 400 characters</code></li>
+<li><h3>Think</h3><p>Four transformer blocks with four attention heads each look back at the text so far and work out what fits next.</p><code>4 blocks × 4 heads</code></li>
+<li><h3>Choose</h3><p>The result is a probability for each of the 256 possible bytes. One is drawn, and the screen shows the candidates. This is the moment visitors understand: it is a choice, not a lookup.</p><code>temperature 0.8</code></li>
+<li><h3>Repeat</h3><p>The new character is added and everything starts over. In the demo loop this happens in slow motion.</p><code>160 ms per character</code></li></ol></div></section>
+
+<section class="band soft" id="learning"><div class="in">
+<div class="head"><h2>What it learned, and why it stopped</h2><p>All learning happened before the kiosk opened. Visitors cannot change the model, on purpose.</p></div>
+<div class="two"><div><h3>Before the opening</h3><p>The base model read Shakespeare’s plays for 2,000 training steps. In each step it predicted the next byte at many places in the text, compared its guess with the original and adjusted all its weights a little.</p>
+<p>Nobody taught it words or grammar. That a name in capitals is followed by a colon and a line of verse is something it picked up on its own. It knows no facts and cannot answer questions.</p></div>
+<div><h3>During the visit</h3><p>The weights are only read. There is no training, no upload and no model switching. What people type is not stored and does not flow back into the model.</p>
+<p>That keeps the exhibit predictable. A model that learned from every visitor would soon write what the last joker taught it.</p></div></div>
+<div class="panel" style="margin-top:28px"><h3>Give it a different education</h3><p>Train your own model in mini·llm, for example on German literature or on texts about your exhibition, and place it in the kiosk. Adjust the explanation and the suggested beginnings to match.</p>
+<pre style="margin:0">volumes:
+  - ./my-model.pt:/app/models/base.pt:ro</pre></div></div></section>
+
+<section class="band"><div class="in"><div class="head"><h2>Built for strangers</h2><p>A public screen needs different rules than a tool on your own computer.</p></div>
+<table><thead><tr><th style="width:26%">Concern</th><th>What the kiosk does</th></tr></thead>
+<tr><td>Scope</td><td>Only the page, its files and the text stream exist. Every other address returns 404.</td></tr>
+<tr><td>Input and output</td><td>At most 400 characters in, 400 bytes out, 30 seconds per answer. Control characters are removed.</td></tr>
+<tr><td>Rush</td><td>12 answers per address and minute, a queue with visible position, then a friendly “busy”.</td></tr>
+<tr><td>Privacy</td><td>No cookies, no external content, no stored input, no access log with IP addresses.</td></tr>
+<tr><td>Container</td><td>Unprivileged user, read-only file system, no Linux capabilities, limited memory and CPU.</td></tr>
+<tr><td>Impatience</td><td>After 90 seconds without a touch, everything resets and the demo loop returns.</td></tr></table>
+<p class="note">The model can produce odd or inappropriate words. An optional block list checks the input only.</p></div></section>
+
+<section class="band soft" id="run"><div class="in two"><div><h2>Set it up</h2><p>The build downloads the base model and verifies its checksum. A Raspberry Pi 4 or 5 is enough as a display. Scripts for Linux and Windows start the browser in full screen and bring it back after a crash.</p><p>For a public address, set your origin, legal notice and privacy policy in <code>compose.yaml</code> first.</p></div>
+<pre>git clone https://gitlab.com/torstenalbrecht/ai-lab/mini-llm-kiosk.git
+cd mini-llm-kiosk
+docker compose up -d --build
+
+# website     http://localhost:8000/
+# on site     http://localhost:8000/?kiosk=1
+# own rhythm  /?kiosk=1&amp;idle=60&amp;demo=15</pre></div></section>
+
+<footer><div class="in"><p>A project from the AI lab of <a href="../">Torsten Albrecht</a>. More from the lab:</p><a href="../mini-llm/">mini·llm</a><a href="../mini-llm-surgery/">mini·llm surgery</a><a href="../mini-llm-doom/">mini·llm doom</a><a href="../quakebot/">quakebot</a><a href="../minecraft-llm-agent/">minecraft-llm-agent</a><a href="https://gitlab.com/torstenalbrecht/ai-lab/30-days-ki">30 days of AI</a><p style="margin-top:14px"><a href="../impressum.html">Legal notice (Impressum)</a> &nbsp; <a href="../datenschutz.html">Privacy (Datenschutz)</a></p></div></footer>
+<script src="minigpt.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

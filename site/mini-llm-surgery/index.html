@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>mini·llm surgery</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Remove attention heads from a small language model, see what breaks, and watch it heal. Live in the browser.">
+<link rel="canonical" href="https://torstenalbrecht.com/mini-llm-surgery/"><meta property="og:url" content="https://torstenalbrecht.com/mini-llm-surgery/">
+<meta property="og:title" content="mini·llm surgery"><meta property="og:description" content="Remove attention heads from a small language model, see what breaks, and watch it heal. Live in the browser.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b626b'/%3E%3Cg fill='%23ff8a73'%3E%3Crect x='14' y='14' width='16' height='16' rx='4'/%3E%3Crect x='34' y='34' width='16' height='16' rx='4'/%3E%3C/g%3E%3Crect x='34' y='14' width='16' height='16' rx='4' fill='%23fff'/%3E%3Crect x='14' y='34' width='16' height='16' rx='4' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<style>
+@font-face{font-family:"Red Hat Display";src:url(fonts/red-hat-display.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--display:"Red Hat Display",Figtree,system-ui,sans-serif;--codeink:#f2f4fa;--field:#0b626b;--on:#fff;--accent:#ff8a73;--onaccent:#2b0d07;--mark:light-dark(#0b626b,#5fc6cf);--bg:light-dark(#fff,#08262a);--ink:light-dark(#0c2b2f,#e6f6f7);--soft:light-dark(#dff1f2,#0f363b);--line:light-dark(#b5d6d9,#2c5a60);--code:light-dark(#0c2b2f,#04171a)}
+</style>
+</head>
+<body>
+<nav><b>mini·llm surgery</b><a href="#model">Model</a><a href="#learning">Learning</a><a href="#run">Run it</a><a href="https://gitlab.com/torstenalbrecht/ai-lab/mini-llm-surgery">GitLab</a></nav>
+<style>
+.lay{display:grid;grid-template-columns:82px repeat(4,minmax(0,1fr));gap:8px;margin-bottom:8px;align-items:center;font-size:15px}
+.lay button{border:0;background:color-mix(in srgb,var(--accent) var(--h),var(--soft));color:var(--ink);min-height:50px;padding:4px;font-size:15px}
+.lay button.all{background:none;text-align:left;border:0;min-height:44px;text-decoration:underline;text-underline-offset:3px;font-weight:400}.lay button[aria-pressed=true]{background:repeating-linear-gradient(135deg,var(--bg) 0 6px,var(--line) 6px 8px);text-decoration:line-through;outline:2px dashed var(--ink);outline-offset:-2px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:14px}.pair pre{white-space:pre-wrap;min-height:200px;padding:14px;margin:4px 0 0;font-size:14px}.pair em{font-style:normal;background:var(--accent);color:var(--onaccent)}
+.take{display:grid;grid-template-columns:150px minmax(0,1fr) 60px;gap:6px 12px;align-items:center;font-size:16px}.take i{display:block;height:20px;border-radius:0 4px 4px 0;background:var(--line)}.take i.b{background:var(--mark)}.take span:nth-child(3n){text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:560px){.lay{grid-template-columns:62px repeat(4,minmax(0,1fr));gap:5px}.pair{grid-template-columns:minmax(0,1fr)}.take{grid-template-columns:96px minmax(0,1fr) 48px}}
+</style>
+<header class="band field hero"><div class="in">
+<div><h1>Remove one part of a language model and see what breaks</h1>
+<p class="lede">mini·llm surgery opens up a small transformer. Cut attention heads and neurons, amplify them, compare the result, and then let the model heal.</p>
+<p class="lede">The model on this page is real and runs in your browser. Click a head, or a whole layer.</p>
+<div class="row"><a class="btn go" href="#learning">How it heals</a><a class="btn" href="https://gitlab.com/torstenalbrecht/ai-lab/mini-llm-surgery">Source on GitLab</a></div></div>
+<div class="panel"><div id="heads"></div>
+<p class="small" id="dmg" style="min-height:3em;margin-top:10px">Loading the model…</p>
+<div class="row"><button id="seed" disabled>New random numbers</button><button id="heal" disabled>Restore all</button></div>
+<div class="pair"><div><b class="small">Healthy</b><pre id="a"></pre></div><div><b class="small">Operated</b><pre id="b"></pre></div></div>
+<p class="note">The stronger the colour, the more the loss rises without this head alone. Both models draw the same random numbers, so every difference comes from your cut. <span class="origin"></span></p></div>
+</div></header>
+
+<section class="band" id="model"><div class="in">
+<div class="head"><h2>The patient</h2><p>A checkpoint from <a href="https://gitlab.com/torstenalbrecht/ai-lab/mini-llm">mini·llm</a>: a GPT that reads bytes and was trained on Shakespeare. It is small enough to test every single part.</p></div>
+<dl class="facts"><div><dt>parameters</dt><dd>858,880</dd></div><div><dt>layers</dt><dd>4</dd></div><div><dt>attention heads</dt><dd>16</dd></div><div><dt>MLP neurons</dt><dd>2,048</dd></div></dl>
+<ol class="flow" style="margin-top:44px">
+<li><h3>Where the scalpel goes in</h3><p>Hooks sit in two places per layer: at the output of each head, before the heads are mixed, and at the neurons after their activation function. The model code itself stays untouched.</p><code>backend/surgery.py</code></li>
+<li><h3>One formula for everything</h3><p>Strength 1 is normal, 0 removes the part, 3 amplifies it, −1 inverts it. The reference decides what “removed” means.</p><code>ref + strength × (x − ref)</code></li>
+<li><h3>Silent or frozen</h3><p>With the reference at zero, the part falls silent. With its average as reference, it no longer reacts to the text, but later layers still receive the level they are used to. That is usually the fairer measurement.</p><code>zero / mean</code></li>
+<li><h3>Taking the pulse</h3><p>The loss is measured on text that was held back during training, separately for letters, capitals, spaces, line breaks and punctuation. So you see whether a cut hurts spelling or structure.</p><code>24 passages of 256 bytes</code></li>
+<li><h3>Finding what matters</h3><p>Heads and whole MLPs are removed one by one. For the 2,048 neurons, one backward pass gives a rough estimate, and selecting a neuron measures it exactly.</p><code>first-order attribution</code></li>
+<li><h3>Taking it home</h3><p>Because the formula is linear, an operation can be written into the weights exactly. The export is an ordinary checkpoint that you can chat with in mini·llm.</p><code>.pt export</code></li></ol></div></section>
+
+<section class="band field"><div class="in two"><h2>No head is essential. Four together are.</h2><div><p class="lede" style="margin-top:0">Remove any single head of the base model and the loss barely moves, from 1.51 to 1.54 at most. Remove all four heads of layer 0 and it jumps to 2.69. The heads stand in for each other, until nobody is left.</p></div></div></section>
+
+<section class="band soft" id="learning"><div class="in">
+<div class="head"><h2>How the model heals</h2><p>Healing is further training with a handicap. Removed parts stay at zero, all others keep learning on the original text. The question is who takes over the work.</p></div>
+<div class="two"><div class="panel"><h3>Loss after removing all heads of layer 0</h3><div class="take" id="loss"></div>
+<p class="note">Before the operation: 1.51. After 200 steps about 74 % of the damage is healed. The healthy twin with the same extra training stands at 1.49.</p></div>
+<div class="panel"><h3>Importance gained while healing</h3><div class="take" id="gain"></div>
+<p class="note">With layer 0 gone, head 3 of layer 1 and the MLPs of the next two layers step in. A second run with other random numbers gave the same picture.</p></div></div>
+<p class="note">Measured on the base model of mini·llm. Another checkpoint can distribute its work differently: in a second model with the same architecture and text, a single head mattered more than any of these, and its three neighbours healed the loss almost completely.</p>
+<ol class="flow" style="margin-top:44px">
+<li><h3>Hold the wound open</h3><p>After every training step the output columns of removed parts are set back to zero. They cannot grow back, and they receive no gradient either.</p><code>backend/heal.py</code></li>
+<li><h3>Train a healthy twin</h3><p>Any model improves a little with more training. The twin gets exactly the same batches, and only what goes beyond it counts as healing.</p><code>same batches, same steps</code></li>
+<li><h3>Compare with before, not with after</h3><p>Right after an operation the whole network is disturbed and most parts look less important than they are. A rise from there may only be the return to normal. So takeover is measured against the state before the cut.</p><code>now − before − twin</code></li>
+<li><h3>Operate again</h3><p>The healed model appears in the list and can be cut and healed again. How much can you remove before it no longer recovers?</p><code>AdamW, 5e-4, batch 16</code></li></ol></div></section>
+
+<section class="band"><div class="in two"><div><h2>Reading the results</h2><ul class="plain">
+<li>Removing a part shows that the model needs it. It does not show what the part is for.</li>
+<li>Parts can stand in for each other. Two cuts that are harmless alone may hurt together.</li>
+<li>The neuron colours are a rough guide. In tests their ranking matched exact measurements with a correlation of 0.9 for the base model and only 0.6 for another one.</li></ul></div>
+<div id="run"><h2>Run it</h2><p>You need the checkpoint and the text from mini·llm next to this repository.</p>
+<pre>git clone https://gitlab.com/torstenalbrecht/ai-lab/mini-llm.git
+git clone https://gitlab.com/torstenalbrecht/ai-lab/mini-llm-surgery.git
+cd mini-llm-surgery
+docker compose up -d --build
+# http://localhost:8001</pre></div></div></section>
+
+<footer><div class="in"><p>A project from the AI lab of <a href="../">Torsten Albrecht</a>. More from the lab:</p><a href="../mini-llm/">mini·llm</a><a href="../mini-llm-kiosk/">mini·llm kiosk</a><a href="../mini-llm-doom/">mini·llm doom</a><a href="../quakebot/">quakebot</a><a href="../minecraft-llm-agent/">minecraft-llm-agent</a><a href="https://gitlab.com/torstenalbrecht/ai-lab/30-days-ki">30 days of AI</a><p style="margin-top:14px"><a href="../impressum.html">Legal notice (Impressum)</a> &nbsp; <a href="../datenschutz.html">Privacy (Datenschutz)</a></p></div></footer>
+<script src="minigpt.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

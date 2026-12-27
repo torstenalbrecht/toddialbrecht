@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>minecraft-llm-agent</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A language model plays Minecraft through tools and its own code, on the way from the first log to the dragon.">
+<link rel="canonical" href="https://torstenalbrecht.com/minecraft-llm-agent/"><meta property="og:url" content="https://torstenalbrecht.com/minecraft-llm-agent/">
+<meta property="og:title" content="minecraft-llm-agent"><meta property="og:description" content="A language model plays Minecraft through tools and its own code, on the way from the first log to the dragon.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%238fd0ff'/%3E%3Cg fill='%23c23b22'%3E%3Crect x='14' y='14' width='16' height='16' rx='4'/%3E%3Crect x='34' y='34' width='16' height='16' rx='4'/%3E%3C/g%3E%3Crect x='34' y='14' width='16' height='16' rx='4' fill='%2312263a'/%3E%3Crect x='14' y='34' width='16' height='16' rx='4' fill='%2312263a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<style>
+@font-face{font-family:"Pixelify Sans";src:url(fonts/pixelify-sans.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--display:"Pixelify Sans",Figtree,system-ui,sans-serif;--codeink:#f2f4fa;--field:#8fd0ff;--on:#12263a;--accent:#c23b22;--onaccent:#fff;--mark:light-dark(#1f6fb0,#8fd0ff);--bg:light-dark(#fff,#0e1c2a);--ink:light-dark(#12263a,#e8f4ff);--soft:light-dark(#e4f3ff,#162b3f);--line:light-dark(#bcd9ee,#35536e);--code:light-dark(#12263a,#07111b)}
+</style>
+</head>
+<body>
+<nav><b>minecraft-llm-agent</b><a href="#model">Model</a><a href="#learning">Learning</a><a href="#run">Run it</a><a href="https://gitlab.com/torstenalbrecht/ai-lab/minecraft-llm-agent">GitLab</a></nav>
+<style>
+.hero{padding-bottom:0}.hero .in{align-items:start}
+#world .w{position:relative}#world{padding-top:28px;background:var(--field)}#world canvas{display:block;width:100%;image-rendering:pixelated}
+#world button{position:absolute;transform:translate(-50%,-50%);width:34px;height:34px;min-height:0;padding:0;border-radius:4px;border:3px solid #12263a;background:#fff;color:#12263a;font-size:15px;line-height:1}#world button[aria-pressed=true]{background:var(--accent);color:var(--onaccent)}
+#tip{border-left:0;margin:0}.tipbox{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center}.tipbox b{font:600 44px/1 var(--display)}
+.skill{display:grid;gap:6px}
+@media(max-width:700px){#world{overflow-x:auto}#world .w{width:900px}.tipbox{grid-template-columns:auto minmax(0,1fr)}.tipbox .row{grid-column:1/-1}}
+</style>
+<header class="band field hero"><div class="in">
+<div><h1>A language model plays Minecraft</h1></div>
+<div><p class="lede" style="margin-top:6px">No joystick, no pictures. An LLM reads a description of the world, decides, and a bot carries it out. The goal is a diamond pickaxe, the dream is the dragon.</p>
+<div class="row"><a class="btn go" href="#learning">How it gets better</a><a class="btn" href="https://gitlab.com/torstenalbrecht/ai-lab/minecraft-llm-agent">Source on GitLab</a></div></div>
+</div></header>
+<div id="world"><div class="w"><canvas id="land" width="360" height="118" role="img" aria-label="Cross-section of a block world from the surface down to the Nether and the End"></canvas><div id="pins"></div></div></div>
+<section class="band soft" style="padding-block:28px"><div class="in tipbox"><b id="num"></b><div><h3 id="name"></h3><p id="tip"></p></div><div class="row"><button id="prev">Back</button><button id="nxt" class="go">Next</button></div></div></section>
+
+<section class="band" id="model"><div class="in">
+<div class="head"><h2>The model</h2><p>A ready-made language model with tool calling. It was not trained for Minecraft here, it brings what it knows about the game from its general training.</p></div>
+<table><thead><tr><th style="width:24%">Choice</th><th>Good for</th></tr></thead><tr><td>Local, through Ollama</td><td>Free and private. <code>qwen2.5:14b</code> is the default and copes with the early stages.</td></tr><tr><td>Claude, through the API</td><td>Better planning for long chains. Nether and End need a strong model. Every step costs tokens, so set a limit.</td></tr><tr><td>Any OpenAI-compatible server</td><td>Whatever you already run, as long as tool calling is reliable.</td></tr></table>
+<h3 style="margin-top:44px">One step of thinking</h3>
+<ol class="flow">
+<li><h3>Look</h3><p>The game state becomes text: position, biome, time, health and hunger, inventory, blocks and creatures nearby, ores, lava and portals.</p><code>perception.js</code></li>
+<li><h3>Decide</h3><p>The model receives the task, its notes, its skills, the last tasks and the current state. It answers by calling a tool.</p><code>agent.js</code></li>
+<li><h3>Act</h3><p>Fixed tools cover walking, mining, crafting, smelting and fighting. For everything else, the model writes its own JavaScript, for example to dig stairs or build a portal.</p><code>tools.js, coderunner.js</code></li>
+<li><h3>Read the result</h3><p>Success, error or missing ingredient goes back to the model as text, together with the new state. Then the next step begins, up to 25 per task.</p><code>MAX_STEPS</code></li></ol>
+<p>Eating is the one reflex without the model: when no task is running and hunger falls below 14, the bot helps itself.</p></div></section>
+
+<section class="band soft" id="learning"><div class="in">
+<div class="head"><h2>How it gets better without training</h2><p>The weights of the language model never change. What grows is everything around it: its own code, its notes and its record of mistakes. All of it survives deaths and restarts.</p></div>
+<div class="two"><div class="panel"><h3>A skill grows up</h3><div class="row" id="life" style="margin-bottom:12px"></div><p id="lifetext" style="min-height:5em"></p><pre id="card" style="margin:0;min-height:230px"></pre><p class="note">Invented example. The fields are the ones the skill library really stores.</p></div>
+<div><h3>Skills</h3><p>Code that worked can be saved under a name and called again later. The model sees how often each skill was used and how often it failed, and can store an improved version under the same name.</p>
+<h3>Notes</h3><p>The base, the portal, a dangerous ravine: places and plans go into short permanent notes that appear in every new task.</p>
+<h3>Deaths</h3><p>Place and cause are written down. In the campaign, the next task warns the model, reminds it that its things will lie there for about five minutes, and asks whether fetching them is worth it.</p>
+<h3>Journal</h3><p>The last eight tasks and how they ended are part of every new one. After repeated failure at the same stage, the bot is asked to try another way.</p></div></div>
+<h3 style="margin-top:40px">What this is not</h3><p>There is no reward, no gradient and no fine-tuning. A stronger model starts out better, a longer run knows its world better. Start with an empty data folder, and the bot is a beginner again.</p></div></section>
+
+<section class="band"><div class="in two"><div><h2>What to expect</h2><p>The diamond pickaxe is ambitious but realistic. The way to the dragon is a long experiment with many hours, many deaths and, with a paid model, considerable costs.</p>
+<p>You can watch all of it: the dashboard shows a 3D view of the bot’s surroundings, its thoughts, every action, the code it writes, its milestones and its token use.</p>
+<h3>The bot runs its own code</h3><p>That is why it belongs in the container, which has a read-only file system, no Linux capabilities and fixed limits. If you start it directly on your computer, set <code>CODE_ENABLED=false</code>.</p></div>
+<div id="run"><h2>Run it</h2><pre>git clone https://gitlab.com/torstenalbrecht/ai-lab/minecraft-llm-agent.git
+cd minecraft-llm-agent
+cp .env.example .env
+docker compose up -d minecraft ollama
+docker compose exec ollama \
+  ollama pull qwen2.5:14b
+docker compose up -d agent
+# dashboard: http://localhost:3000</pre><p>Join with Minecraft Java 1.21.4 and give it orders in the chat, or let it follow the campaign:</p><pre>MODE=campaign
+CAMPAIGN_TARGET=diamond_pickaxe
+MAX_TOTAL_TOKENS=5000000</pre></div></div></section>
+
+<footer><div class="in"><p>A project from the AI lab of <a href="../">Torsten Albrecht</a>. More from the lab:</p><a href="../mini-llm/">mini·llm</a><a href="../mini-llm-surgery/">mini·llm surgery</a><a href="../mini-llm-kiosk/">mini·llm kiosk</a><a href="../mini-llm-doom/">mini·llm doom</a><a href="../quakebot/">quakebot</a><a href="https://gitlab.com/torstenalbrecht/ai-lab/30-days-ki">30 days of AI</a><p style="margin-top:14px"><a href="../impressum.html">Legal notice (Impressum)</a> &nbsp; <a href="../datenschutz.html">Privacy (Datenschutz)</a></p></div></footer>
+<script src="app.js"></script>
+</body>
+</html>
