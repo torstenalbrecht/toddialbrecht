@@ -26,7 +26,7 @@ async function demo() {
 }
 MiniGPT.load().then((m) => {
   model = m; origin(m);
-  $("tries").replaceChildren(...START.map((s) => { const b = document.createElement("button"); b.textContent = s.replace("\n", " ").trim() + " …"; b.className = "small"; b.onclick = async () => { clearTimeout(idle); $("mode").textContent = "Your turn. The demo returns after 20 seconds."; await write(s, 24, 110, calm); idle = setTimeout(demo, 20000); }; return b; }));
+  $("tries").replaceChildren(...START.map((s) => { const b = document.createElement("button"); b.textContent = s.replaceAll("\n", " ").trim() + " …"; b.className = "small"; b.onclick = async () => { clearTimeout(idle); $("mode").textContent = "Your turn. The demo returns after 20 seconds."; await write(s, 24, 110, calm); idle = setTimeout(demo, 20000); }; return b; }));
   demo();
 }).catch((e) => ($("mode").textContent = e.message));
 }

@@ -4,7 +4,7 @@ Prepare the mini-llm base model for the project pages of this website.
     python build_models.py ../../torstenalbrecht/ai-lab
 
 The argument is the folder that contains the mini-llm and mini-llm-surgery
-repositories. Needs PyTorch. Run it again when models/base.pt has changed.
+repositories. Needs PyTorch 2.6 or newer. Run it again when models/base.pt has changed.
 
 Weights become 8-bit integers with one scale per row: about 0.9 MB instead of
 3.4 MB, base64-encoded in model.json. The surgery page also gets the measured
@@ -21,6 +21,8 @@ SITE = Path(__file__).resolve().parent / "site"
 
 
 def convert(checkpoint: Path, extra: dict | None = None) -> dict:
+    # Our own checkpoint; with weights_only PyTorch runs no code from the file
+    # nosemgrep: pickles-in-pytorch
     ck = torch.load(checkpoint, map_location="cpu", weights_only=True)
     blob, tensors = bytearray(), []
     for name, t in ck["state_dict"].items():
