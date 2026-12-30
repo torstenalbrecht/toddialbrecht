@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The world against the virus</title>
+<meta name="description" content="A browser strategy game: contain a pandemic across 16 world regions with isolation, quarantine, border closures and fair vaccination campaigns.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The world against the virus">
+<meta property="og:description" content="Contain a pandemic across 16 world regions with isolation, quarantine and fair vaccination campaigns.">
+<meta name="theme-color" content="#0b4a57">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<noscript>This game needs JavaScript.</noscript>
+<header><div>
+<h1>The world against the virus</h1>
+<div id="time"><b id="day">Day 1</b>
+<button id="s0" aria-label="Pause">❚❚</button><button id="s1" aria-label="Normal speed">1×</button><button id="s2" aria-label="Double speed">2×</button><button id="s4" aria-label="Quadruple speed">4×</button></div>
+<div id="hud"></div>
+</div></header>
+<main>
+<div>
+<div id="stage">
+<div id="pan"><svg id="map" viewBox="0 0 1000 484" role="group" aria-label="World map with 16 regions. The region list offers the same choices."></svg></div>
+<div id="ov" role="dialog" aria-live="polite"><div id="box"></div></div>
+</div>
+<div id="lay" role="group" aria-label="Map colours"></div>
+<section class="card" id="act">
+<div class="top"><button id="prev" aria-label="Previous region">‹</button><h2 id="rname"></h2><button id="next" aria-label="Next region">›</button><button id="all">All regions</button></div>
+<dl id="facts"></dl>
+<div class="btn" id="btns"></div>
+<p id="msg" aria-live="polite"></p>
+</section>
+<ul id="log" aria-live="polite"></ul>
+</div>
+<aside>
+<section class="card"><h2>Vaccine</h2><div class="bar"><s id="rbar"></s></div><p id="rtext"></p><div class="seg" id="res"></div><div class="stack"><button id="fac">Build a factory<small>9 million more doses a day. Cost 60</small></button></div></section>
+<section class="card"><h2>Worldwide</h2><p id="budget"></p><div class="stack"><button id="mask">Mask recommendation<small>Cuts infections everywhere. 2 per day, lowers trust</small></button></div></section>
+<section class="card" id="curvebox"><h2>Known infections</h2><div id="curve" role="img" aria-label="Known active infections over time"></div><p id="ctext"></p></section>
+<section class="card" id="isl"><h2>Regions</h2><p>Bars show how many people are protected. The line marks the 60% goal.</p><div id="rows"></div></section>
+</aside>
+</main>
+<footer><a href="https://torstenalbrecht.com/">torstenalbrecht.com</a><a href="https://torstenalbrecht.com/impressum.html">Legal notice</a><a href="https://torstenalbrecht.com/datenschutz.html">Privacy</a></footer>
+<script src="js/map.js"></script>
+<script src="js/sim.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

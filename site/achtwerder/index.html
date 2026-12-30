@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Achtwerder against the virus</title>
+<meta name="description" content="A browser strategy game: protect eight islands from a contagious virus with isolation, quarantine and vaccination campaigns.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Achtwerder against the virus">
+<meta property="og:description" content="A browser strategy game: protect eight islands from a contagious virus with isolation, quarantine and vaccination campaigns.">
+<meta name="theme-color" content="#0b4a57">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/lilita-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<noscript>This game needs JavaScript.</noscript>
+<header><div><h1>Achtwerder against the virus</h1>
+<div id="time"><b id="day">Day 1</b>
+<button id="s0" aria-label="Pause">❚❚</button><button id="s1" aria-label="Normal speed">1×</button><button id="s2" aria-label="Double speed">2×</button><button id="s4" aria-label="Quadruple speed">4×</button></div>
+<div id="hud"></div></div></header>
+<main><section>
+<div id="stage"><canvas id="map" aria-label="Map of the eight islands. Every action is also available in the island list."></canvas>
+<div id="ov" role="dialog" aria-live="polite"><div id="box"></div></div></div>
+<div id="tools"></div><p id="hint"></p><ul id="log" aria-live="polite"></ul>
+</section>
+<aside>
+<section><h2>Vaccine</h2><div class="bar"><s id="rbar"></s></div><p id="rtext"></p><div class="seg" id="res"></div></section>
+<section id="city"><h2>Town-wide measures</h2><div id="pol"></div></section>
+<section><h2>Known cases per day</h2><div id="curve" role="img" aria-label="Known active cases over time"></div><p id="ctext"></p></section>
+<section id="isl"><h2>Islands</h2><div id="rows"></div></section>
+</aside></main>
+<footer><a href="https://torstenalbrecht.com/">torstenalbrecht.com</a><a href="https://torstenalbrecht.com/impressum.html">Legal notice</a><a href="https://torstenalbrecht.com/datenschutz.html">Privacy</a></footer>
+<script src="js/sim.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

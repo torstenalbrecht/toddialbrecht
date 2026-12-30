@@ -50,9 +50,9 @@ SECTIONS = [
      "Real-time strategy in the style of Age of Empires II, with dark humour: as the Ash Prince you lead goblins, orcs, wolves and trolls against humans, dwarves and elves. For Windows and macOS."),
     ("roter-september-game", "Escape from Red September", "torstenalbrecht/games/roter-september-game", True, "https://roter-september.de",
      "Cooperative crisis game: dwarves keep a damaged space station alive for 60 minutes until the rescue ship docks. Solo, with AI dwarves or online."),
-    ("worldagainstvirus", "The World Against the Virus", "torstenalbrecht/games/worldagainstvirus", True, None,
+    ("worldagainstvirus", "The World Against the Virus", "torstenalbrecht/games/worldagainstvirus", True, "worldagainstvirus/",
      "Browser strategy game: lead the global response to a pandemic. Isolate the sick, test, quarantine regions, close borders, fund vaccine research and share doses fairly between 16 world regions."),
-    ("achtwerder", "Achtwerder Against the Virus", "torstenalbrecht/games/achtwerder", False, None,
+    ("achtwerder", "Achtwerder Against the Virus", "torstenalbrecht/games/achtwerder", False, "achtwerder/",
      "Browser strategy game: run the crisis team of a town on eight islands and contain a virus with isolation, testing, quarantine and vaccination campaigns."),
   ]),
   ("misc", "apps and tools", "#6B6468", [
