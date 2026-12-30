@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Assay</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Check a picture or video step by step and keep a record. Try the shadow check in your browser.">
+<!-- nosemgrep: missing-integrity -- our own address, nothing is loaded from it -->
+<link rel="canonical" href="https://torstenalbrecht.com/assay/"><meta property="og:url" content="https://torstenalbrecht.com/assay/">
+<meta property="og:title" content="Assay"><meta property="og:description" content="Check a picture or video step by step and keep a record. Try the shadow check in your browser.">
+<!-- nosemgrep: missing-integrity -- built-in picture, nothing is loaded -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f3bd3f'/%3E%3Cg fill='%231d2430'%3E%3Crect x='14' y='14' width='16' height='16' rx='4'/%3E%3Crect x='34' y='34' width='16' height='16' rx='4'/%3E%3C/g%3E%3Cg fill='%231d2430'%3E%3Crect x='34' y='14' width='16' height='16' rx='4'/%3E%3Crect x='14' y='34' width='16' height='16' rx='4'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<style>
+@font-face{font-family:"Literata";src:url(fonts/literata.woff2) format("woff2");font-weight:200 900;font-display:swap}
+:root{--display:"Literata",Figtree,system-ui,sans-serif;--codeink:#f2f4fa;--field:#f3bd3f;--on:#1d2430;--accent:#1d2430;--onaccent:#fff;--mark:light-dark(#a5480c,#ffb46b);--bg:light-dark(#fff,#171a22);--ink:light-dark(#1d2430,#f3f1ea);--soft:light-dark(#fdf1d3,#272a33);--line:light-dark(#e6d5a8,#4a4c55);--code:light-dark(#1d2430,#0b0d12)}
+</style>
+</head>
+<body>
+<nav><b>Assay</b><a href="#how">How it works</a><a href="#run">Try it</a><a href="https://gitlab.com/privacy-and-activism/assay">GitLab</a></nav>
+<style>
+#scene{display:block;width:100%;height:auto;border-radius:10px}#day{position:relative;height:34px;background:#26304a;border-radius:6px;overflow:hidden;margin:12px 0 2px}#day i{position:absolute;top:0;bottom:0;background:#f6c945}#day i.fit{background:#c2410c}#day u{position:absolute;top:0;bottom:0;width:3px;background:#fff;outline:1px solid #1d2430}
+.hours{display:flex;justify-content:space-between;font-size:14px}.set{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}.set select,.set input{padding:8px;font-size:16px}
+.q{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:6px 28px;padding:16px 0;border-top:1px solid var(--line)}.q p{margin:0}
+@media(max-width:560px){.set,.q{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band field hero"><div class="in">
+<div><h1>Does the shadow fit the story?</h1>
+<p class="lede">Assay helps journalists and researchers check a picture or video step by step and keep a record of how they did it.</p>
+<p class="lede">Try one step here. A picture is said to have been taken at a certain time. Move the sun and see whether the measured shadow agrees.</p>
+<div class="row"><a class="btn go" href="https://crisisindata.org/assay/">Open Assay</a><a class="btn" href="#how">The five steps</a><a class="btn" href="https://gitlab.com/privacy-and-activism/assay">Source on GitLab</a></div></div>
+<div class="panel"><canvas id="scene" width="640" height="330" role="img" aria-label="A post on open ground with its shadow"></canvas>
+<div id="day" aria-hidden="true"></div><div class="hours"><span>0:00</span><span>6:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>
+<label class="small" for="time">Claimed time: <output id="timev"></output></label><input type="range" id="time" min="0" max="1435" step="5" value="570">
+<label class="small" for="len">Measured shadow of a 1 m post: <output id="lenv"></output></label><input type="range" id="len" min="0.1" max="5" step="0.05" value="0.6">
+<div class="set"><label class="small">Place<select id="place"></select></label><label class="small">Date<input type="date" id="date" value="2026-06-21" style="width:100%;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)"></label><label class="small">Accuracy<select id="tol"><option value="5">± 5 %</option><option value="10" selected>± 10 %</option><option value="20">± 20 %</option></select></label></div>
+<p id="ans" role="status" style="font-weight:600;margin:14px 0 0;min-height:4.8em"></p>
+<p class="note">Invented case. The sun’s position is calculated with Assay’s own code, in your browser. Orange marks the times that fit.</p></div>
+</div></header>
+
+<section class="band" id="how"><div class="in">
+<div class="head"><h2>Five steps, one record</h2><p>Assay shows what it finds and says what that does not prove. The judgement stays with you.</p></div>
+<ol class="flow">
+<li><h3>File</h3><p>Checksum, all embedded metadata, coordinates, capture time and the hidden preview picture. If that preview has a different shape, the picture may have been cropped later.</p><code>ExifTool, SHA-256</code></li>
+<li><h3>Frames</h3><p>Single pictures from a video, at regular intervals, at scene cuts or exactly where you stop the player.</p><code>FFmpeg</code></li>
+<li><h3>Search</h3><p>Opens four picture search engines and notes when you used each one and what you found. Old pictures with a new story are the most common trick.</p><code>Google Lens, Yandex, Bing, TinEye</code></li>
+<li><h3>Shadows</h3><p>Direction and length of a shadow for a place and time. Or the other way round: at which times would the measured shadow fit?</p><code>NOAA solar calculation</code></li>
+<li><h3>Record</h3><p>Your findings as a single web page that opens anywhere, and as a file to continue later.</p><code>HTML, JSON</code></li></ol></div></section>
+
+<section class="band soft"><div class="in"><div class="head"><h2>The five questions</h2><p>Every record answers them, with a status and your reasons. “Unclear” is a good answer when it is the true one.</p></div>
+<div class="q"><h3>Is this the original?</h3><p>Look for a larger, longer or earlier version. Ask the source for the file from the device.</p></div>
+<div class="q"><h3>Who recorded it?</h3><p>The uploader is often not the person who was there.</p></div>
+<div class="q"><h3>Where was it recorded?</h3><p>Match buildings, signs, hills and roads with maps and satellite images.</p></div>
+<div class="q"><h3>When was it recorded?</h3><p>Check weather, shadows, season and the earliest upload.</p></div>
+<div class="q"><h3>Does it show what is claimed?</h3><p>Look for other angles, independent reports and the moments before and after.</p></div></div></section>
+
+<section class="band"><div class="in two"><div><h2>What Assay refuses to do</h2><p>It never calls a picture genuine or fake. It has no AI detector, no face recognition and no search for people.</p><p>Such verdicts look certain and are often wrong. A wrong one can hurt the person in the picture or help the one who lies about it.</p></div>
+<div><h2>Your file stays yours</h2><ul class="plain"><li>The server reads the file in memory and deletes it before it answers. There is no database.</li><li>File name, notes and coordinates are not sent to the server by the browser.</li><li>No cookies, nothing loaded from other companies, no access log.</li><li>The part that opens unknown files has no connection to the internet.</li></ul></div></div></section>
+
+<section class="band soft"><div class="in two"><div><h2>Know the limits</h2></div><ul class="plain"><li>Metadata can be forged, and most platforms remove it.</li><li>Shadows need an upright object, level ground and a careful measurement. The same length usually occurs once in the morning and once in the afternoon, so note the direction as well.</li><li>Signed provenance data (C2PA) is shown, but the signature is not checked.</li></ul></div></section>
+
+<section class="band field" id="run"><div class="in two"><div><h2>Run your own</h2><p>For newsrooms that want everything in-house. Free software under AGPL-3.0.</p></div>
+<pre>git clone https://gitlab.com/privacy-and-activism/assay.git
+cd assay
+cp assay.env.example assay.env
+docker compose up -d --build
+# http://127.0.0.1:8078/assay/</pre></div></section>
+
+<footer><div class="in"><p>A project by <a href="../">Torsten Albrecht</a>. More projects:</p><a href="../aliasd/">aliasd</a><a href="../custody/">Custody</a><a href="../witch-monitor/">witch-monitor</a><a href="../groove/">Groove</a><a href="../twofold/">Twofold</a><a href="../isms/">Sample ISMS</a><a href="../mini-llm/">mini·llm</a><a href="../quakebot/">quakebot</a><a href="../minecraft-llm-agent/">minecraft-llm-agent</a><p style="margin-top:14px"><a href="../impressum.html">Legal notice (Impressum)</a> &nbsp; <a href="../datenschutz.html">Privacy (Datenschutz)</a></p></div></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

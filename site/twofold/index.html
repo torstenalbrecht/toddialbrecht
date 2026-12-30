@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Twofold</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Mastodon and Bluesky in one desktop window. Write once, post to either or both.">
+<!-- nosemgrep: missing-integrity -- our own address, nothing is loaded from it -->
+<link rel="canonical" href="https://torstenalbrecht.com/twofold/"><meta property="og:url" content="https://torstenalbrecht.com/twofold/">
+<meta property="og:title" content="Twofold"><meta property="og:description" content="Mastodon and Bluesky in one desktop window. Write once, post to either or both.">
+<!-- nosemgrep: missing-integrity -- built-in picture, nothing is loaded -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235633a6'/%3E%3Cg fill='%23c9f0ff'%3E%3Crect x='14' y='14' width='16' height='16' rx='4'/%3E%3Crect x='34' y='34' width='16' height='16' rx='4'/%3E%3C/g%3E%3Cg fill='%23fff'%3E%3Crect x='34' y='14' width='16' height='16' rx='4'/%3E%3Crect x='14' y='34' width='16' height='16' rx='4'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<style>
+@font-face{font-family:"Inter";src:url(fonts/inter.woff2) format("woff2");font-weight:200 900;font-display:swap}
+:root{--display:"Inter",Figtree,system-ui,sans-serif;--codeink:#f2f4fa;--field:#5633a6;--on:#fff;--accent:#c9f0ff;--onaccent:#0b2f4a;--mark:light-dark(#5633a6,#b7a0ff);--bg:light-dark(#fff,#141228);--ink:light-dark(#1c1640,#eeecff);--soft:light-dark(#ecebfc,#221f3d);--line:light-dark(#cdc9ee,#454070);--code:light-dark(#1c1640,#0b0918)}
+</style>
+</head>
+<body>
+<nav><b>Twofold</b><a href="#how">How it works</a><a href="#run">Try it</a><a href="https://gitlab.com/torstenalbrecht/apps/twofold">GitLab</a></nav>
+<style>
+.hero{background:linear-gradient(90deg,#6a3fc4 0 50%,#1673d1 50%)}.hero .panel{box-shadow:0 0 0 1px var(--line)}
+@media(max-width:860px){.hero{background:linear-gradient(180deg,#6a3fc4 0 46%,#1673d1 46%)}}
+#text,#short{height:96px;font:17px/1.5 Figtree,sans-serif;resize:vertical}.cnt{display:flex;flex-wrap:wrap;gap:8px 20px;margin:8px 0 12px;font-variant-numeric:tabular-nums}.over{color:var(--red);font-weight:700}:root{--red:light-dark(#b3202c,#ff9a92)}
+.post{padding:13px 0;border-top:1px solid var(--line)}.post p{margin:3px 0 6px;overflow-wrap:anywhere}.net{display:inline-block;font-size:14px;font-weight:600;color:#fff;border-radius:4px;padding:2px 9px;margin-right:6px}.net.M{background:#6a3fc4}.net.B{background:#1467bc}
+#feed{max-height:400px;overflow-y:auto;margin-top:16px}
+.lock{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.lock>div{border-top:3px solid var(--mark);padding-top:12px}
+@media(max-width:700px){.lock{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band field hero"><div class="in">
+<div><h1>Mastodon and Bluesky in one window</h1>
+<p class="lede">Twofold is a desktop app for both networks. Write once, post to either or both, and read everything in one timeline.</p>
+<p class="lede">Write something and send it. Nothing leaves this page.</p>
+<div class="row"><a class="btn go" href="#how">How it works</a><a class="btn" href="https://gitlab.com/torstenalbrecht/apps/twofold">Source on GitLab</a></div></div>
+<div class="panel"><label class="small" for="text">New post</label><textarea id="text" maxlength="900">Good morning from Hannover! The first frost is here: https://example.org/weather/a-rather-long-address-for-a-short-story</textarea>
+<div class="cnt small"><label class="row"><input type="checkbox" id="m" checked> Mastodon <span id="mc"></span></label><label class="row"><input type="checkbox" id="b" checked> Bluesky <span id="bc"></span></label></div>
+<div id="sw" hidden><label class="small" for="short">Short version for Bluesky <span id="sc"></span></label><textarea id="short" maxlength="600"></textarea></div>
+<div class="row"><button class="go" id="send">Send</button><label class="small row"><input type="checkbox" id="fail"> Bluesky is down</label><button id="long">Try a long text</button></div>
+<p id="say" role="status" style="margin:12px 0 0;font-weight:600;min-height:1.6em"></p><div id="feed" tabindex="0" aria-label="Timeline"></div>
+<p class="note">Simulated, with invented accounts. Counting and merging follow Twofold’s code.</p></div>
+</div></header>
+
+<section class="band" id="how"><div class="in">
+<div class="head"><h2>One window, two networks</h2><p>The app shows what both have in common and respects where they differ.</p></div>
+<ol class="flow">
+<li><h3>Count like the network counts</h3><p>Mastodon counts every link as 23 characters and leaves out the server in a mention. Bluesky counts everything. Emoji count as one, however they are built.</p><code>500 / 300 characters</code></li>
+<li><h3>Write a short version</h3><p>Too long for Bluesky? Write a second, shorter text for it instead of having yours cut off.</p><code>short_text</code></li>
+<li><h3>Show a post only once</h3><p>Same author, same words, at most 30 minutes apart: that is one post on two networks. Likes and shares go to both.</p><code>merge()</code></li>
+<li><h3>Lose nothing</h3><p>If one network fails, the draft stays open for that one. Sending it again unchanged does not create a double.</p><code>retry without duplicates</code></li>
+<li><h3>Do not jump</h3><p>New posts wait for a click, so the text you are reading stays in place.</p><code>feed.rs</code></li>
+<li><h3>Protect pictures</h3><p>Up to four, with alt text. Hidden data such as the location is removed before upload.</p><code>images</code></li></ol></div></section>
+
+<section class="band soft"><div class="in"><div class="head"><h2>Protected against tomorrow</h2><p>Traffic recorded today could be decrypted one day by a quantum computer. Twofold takes precautions for everything that carries your credentials.</p></div>
+<div class="lock"><div><h3>Hybrid key exchange</h3><p>Classical and post-quantum methods combined. An attacker would have to break both.</p></div><div><h3>Ask instead of giving in</h3><p>If a server cannot do that, the app stops before it sends anything secret and asks you.</p></div><div><h3>Never your password</h3><p>You sign in through your browser. On a Mac, the access tokens are kept in the keychain.</p></div></div>
+<p class="note">Certificates and signatures are still classical, and pictures or public lookups may use an ordinary connection. The code has not been independently audited.</p></div></section>
+
+<section class="band"><div class="in two"><div><h2>Messages are not secret</h2><p>Twofold shows direct messages from both networks in one inbox. Neither network encrypts them end to end, and the app cannot change that.</p><p>On Mastodon, the operators of the servers involved can read them, on Bluesky the company can. Use a messenger such as Signal for anything confidential.</p></div>
+<div><h2>An early prototype</h2><ul class="plain"><li>Once you are signed in, everything is real and takes effect at once.</li><li>Still missing: notifications, whole threads, pictures in messages and HEIC pictures.</li><li>Videos and polls open in the browser. GIFs are sent as still images.</li><li>Made for macOS. On other systems, you have to sign in again after every start. The interface is in German.</li></ul></div></div></section>
+
+<section class="band" id="run" style="background:var(--field);color:var(--on)"><div class="in two"><div><h2>Try it</h2><p>Without an account, Twofold starts as a demo. You need Rust. Free software under GPL-3.0.</p><p class="small">Not affiliated with Mastodon or Bluesky.</p></div>
+<pre>git clone https://gitlab.com/torstenalbrecht/apps/twofold.git
+cd twofold
+cargo run --release
+
+# as a Mac app with an icon
+cargo install cargo-bundle
+cargo bundle --release</pre></div></section>
+
+<footer><div class="in"><p>A project by <a href="../">Torsten Albrecht</a>. More projects:</p><a href="../aliasd/">aliasd</a><a href="../custody/">Custody</a><a href="../assay/">Assay</a><a href="../witch-monitor/">witch-monitor</a><a href="../groove/">Groove</a><a href="../isms/">Sample ISMS</a><a href="../mini-llm/">mini·llm</a><a href="../quakebot/">quakebot</a><a href="../minecraft-llm-agent/">minecraft-llm-agent</a><p style="margin-top:14px"><a href="../impressum.html">Legal notice (Impressum)</a> &nbsp; <a href="../datenschutz.html">Privacy (Datenschutz)</a></p></div></footer>
+<script src="app.js"></script>
+</body>
+</html>

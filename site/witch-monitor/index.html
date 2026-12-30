@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>witch-monitor</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Collects reports about people in Africa who are accused of witchcraft and attacked for it, and joins them into incidents.">
+<!-- nosemgrep: missing-integrity -- our own address, nothing is loaded from it -->
+<link rel="canonical" href="https://torstenalbrecht.com/witch-monitor/"><meta property="og:url" content="https://torstenalbrecht.com/witch-monitor/">
+<meta property="og:title" content="witch-monitor"><meta property="og:description" content="Collects reports about people in Africa who are accused of witchcraft and attacked for it, and joins them into incidents.">
+<!-- nosemgrep: missing-integrity -- built-in picture, nothing is loaded -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233f3b56'/%3E%3Cg fill='%23f0cfa8'%3E%3Crect x='14' y='14' width='16' height='16' rx='4'/%3E%3Crect x='34' y='34' width='16' height='16' rx='4'/%3E%3C/g%3E%3Cg fill='%23fff'%3E%3Crect x='34' y='14' width='16' height='16' rx='4'/%3E%3Crect x='14' y='34' width='16' height='16' rx='4'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<style>
+@font-face{font-family:"Source Serif 4";src:url(fonts/source-serif-4.woff2) format("woff2");font-weight:200 900;font-display:swap}
+:root{--display:"Source Serif 4",Figtree,system-ui,sans-serif;--codeink:#f2f4fa;--field:#3f3b56;--on:#fff;--accent:#f0cfa8;--onaccent:#3a2510;--mark:light-dark(#5a5480,#bdb5e6);--bg:light-dark(#fff,#16151e);--ink:light-dark(#262436,#efedf7);--soft:light-dark(#eceaf4,#24222f);--line:light-dark(#cfcbe0,#46425a);--code:light-dark(#262436,#0d0c13)}
+</style>
+</head>
+<body>
+<nav><b>witch-monitor</b><a href="#how">How it works</a><a href="#run">Try it</a><a href="https://gitlab.com/privacy-and-activism/witch-monitor">GitLab</a></nav>
+<style>
+.desk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}.desk h3{font-size:17px}.rep{border-left:0;background:var(--soft);border-radius:6px;padding:11px 13px;margin-bottom:8px;font-size:15px;line-height:1.45}.rep small{display:block;font-size:13.5px;opacity:.85}.rep.out{opacity:.62}.rep.out p{text-decoration:line-through}.rep p{margin:0}
+.inc{border:2px solid var(--line);border-radius:6px;padding:12px 14px;margin-bottom:8px;font-size:15px}.inc b{font:700 18px var(--display);display:block}.st{display:inline-block;font-size:14px;font-weight:600;border-radius:4px;padding:2px 9px;margin-top:6px;background:var(--soft)}.st.s2{background:var(--mark);color:var(--bg)}.st.s1{background:var(--accent);color:var(--onaccent)}
+@media(max-width:560px){.desk{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band field hero"><div class="in">
+<div><h1>Violence that rarely makes the news</h1>
+<p class="lede">In several African countries, people are accused of witchcraft and then attacked, driven out or killed. Reports are scattered across languages, local papers and social media.</p>
+<p class="lede">witch-monitor collects them, joins reports about the same case and sends you a daily overview.</p>
+<div class="row"><a class="btn go" href="#how">How it works</a><a class="btn" href="https://gitlab.com/privacy-and-activism/witch-monitor">Source on GitLab</a></div></div>
+<div class="panel"><div class="desk"><div><h3>Incoming reports</h3><div id="reps"></div></div><div><h3>Incidents</h3><div id="incs"></div></div></div>
+<div class="row" style="margin-top:8px"><button class="go" id="next">Next report</button><button id="reset">Start again</button></div>
+<p id="why" role="status" style="margin:12px 0 0;min-height:4.8em"></p>
+<p class="note">All reports, places and outlets here are invented. What the language model would answer is written down in advance. The matching is computed with the project’s rules.</p></div>
+</div></header>
+
+<section class="band" id="how"><div class="in">
+<div class="head"><h2>How it works</h2><p>Search broadly, sort strictly, and always show how well a report is supported.</p></div>
+<ol class="flow">
+<li><h3>Search in four languages</h3><p>English, French, Portuguese and Swahili, in worldwide online media and in the African editions of Google News.</p><code>GDELT, Google News</code></li>
+<li><h3>Ask X only when it helps</h3><p>Optional and paid. In the recommended mode, X is searched only after news media have reported a case, and only for that area. A monthly budget stops it.</p><code>X_MODE=triggered</code></li>
+<li><h3>Sort with a local model</h3><p>The search terms also find films, sermons and satire. A language model on your own server decides whether a text describes a specific, real case in Africa, and extracts place, date and kind of violence.</p><code>Ollama, qwen2.5:7b</code></li>
+<li><h3>Join reports</h3><p>Same country, a similar place name and at most three days apart: then two reports belong to one incident. Without a place, the summaries must be very similar.</p><code>dedupe.py</code></li>
+<li><h3>Mark the support</h3><p>Two or more different media, one medium, or social media only. The last group must be checked before anyone uses it.</p><code>mehrfach, gemeldet, unbestaetigt</code></li>
+<li><h3>Send the overview</h3><p>Once a day, as a file or by Signal message.</p><code>digest</code></li></ol></div></section>
+
+<section class="band soft"><div class="in"><div class="head"><h2>Protecting the people behind the reports</h2><p>Those affected did not choose to be in the news. The monitor is built to repeat as little as possible.</p></div>
+<div class="two"><ul class="plain"><li>No pictures and no videos are downloaded, only links and text.</li><li>The model is instructed to leave out victims’ names and cruel details.</li></ul><ul class="plain"><li>Full texts are deleted after a set period. Link and basic data remain.</li><li>Before anything is published, a person has to check names and exact places, above all when children are involved.</li></ul></div></div></section>
+
+<section class="band"><div class="in two"><div><h2>What it cannot show</h2><p>The number of reports is not the number of cases. Many never reach a newspaper, some languages are missing, and countries with a lively press appear more often than others.</p><p>Hausa, Amharic, Lingala and Chichewa are not covered yet, and there may be little coverage in Swahili.</p></div>
+<div><h2>Mistakes stay visible</h2><p>Discarded reports are kept for a while, together with the reason. So you can check whether the model throws away too much, and which search terms only bring noise.</p></div></div></section>
+
+<section class="band field" id="run"><div class="in two"><div><h2>Run it</h2><p>Needs a computer with Ollama for the language model. News sources are free of charge.</p></div>
+<pre>git clone https://gitlab.com/privacy-and-activism/witch-monitor.git
+cd witch-monitor
+cp .env.example .env
+ollama pull qwen2.5:7b-instruct
+docker compose up -d --build</pre></div></section>
+
+<footer><div class="in"><p>A project by <a href="../">Torsten Albrecht</a>. More projects:</p><a href="../aliasd/">aliasd</a><a href="../custody/">Custody</a><a href="../assay/">Assay</a><a href="../groove/">Groove</a><a href="../twofold/">Twofold</a><a href="../isms/">Sample ISMS</a><a href="../mini-llm/">mini·llm</a><a href="../quakebot/">quakebot</a><a href="../minecraft-llm-agent/">minecraft-llm-agent</a><p style="margin-top:14px"><a href="../impressum.html">Legal notice (Impressum)</a> &nbsp; <a href="../datenschutz.html">Privacy (Datenschutz)</a></p></div></footer>
+<script src="app.js"></script>
+</body>
+</html>

@@ -12,14 +12,12 @@ const text = (strengths) => {
   return o;
 };
 const refresh = () => {
-  const names = Object.keys(cut);
+  const names = Object.keys(cut), d = model.info.damage;
   $("heal").disabled = !names.length;
-  document.querySelectorAll("#heads [data-p]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.p in cut));
-  const layers = [...new Set(names.map((n) => n.slice(0, 2)))], L = model.info.loss;
-  const mask = names.reduce((m, n) => m | (1 << n[4]), 0);
-  $("dmg").textContent = !names.length ? `Healthy model, loss ${L.toFixed(2)} on unseen text.`
-    : layers.length === 1 ? `Without ${names.length === 4 ? `all heads of layer ${layers[0][1]}` : names.sort().join(", ")} the loss rises from ${L.toFixed(2)} to ${(L + model.info.combos[layers[0]][mask]).toFixed(2)}.`
-    : `${names.length} heads removed in ${layers.length} layers.`;
+  document.querySelectorAll("#heads button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.p in cut));
+  $("dmg").textContent = !names.length ? `Healthy model, loss ${model.info.loss.toFixed(2)} on unseen text.`
+    : names.length === 1 ? `Without ${names[0]} the loss rises from ${model.info.loss.toFixed(2)} to ${(model.info.loss + d[names[0]]).toFixed(2)}.`
+    : `${names.length} heads removed: ${names.join(", ")}.`;
   clearTimeout(timer);
   timer = setTimeout(() => {
     const t = names.length ? text(cut) : healthy;
@@ -31,17 +29,17 @@ const refresh = () => {
   }, 20);
 };
 const rows = (id, data, max, mark) => ($(id).innerHTML = data.map(([n, v, s]) => `<span>${n}</span><i class="${mark(n) ? "b" : ""}" style="width:${(v / max) * 100}%"></i><span>${s}</span>`).join(""));
-rows("loss", [["Right after", 2.690], ["10 steps", 2.278], ["20 steps", 2.141], ["50 steps", 1.944], ["100 steps", 1.852], ["200 steps", 1.797]].map(([n, v]) => [n, v, v.toFixed(2)]), 2.7, () => true);
-rows("gain", [["L1.H3", 0.145], ["MLP layer 2", 0.125], ["MLP layer 1", 0.060], ["L2.H1", 0.039], ["L1.H1", 0.033], ["L2.H3", 0.030]].map(([n, v]) => [n, v, "+" + v.toFixed(2)]), 0.15, () => true);
+rows("loss", [["Right after", 2.379], ["10 steps", 1.803], ["20 steps", 1.691], ["50 steps", 1.623], ["100 steps", 1.59], ["200 steps", 1.558]].map(([n, v]) => [n, v, v.toFixed(2)]), 2.4, () => true);
+rows("gain", [["L0.H0", 0.385], ["L0.H1", 0.192], ["L0.H2", 0.101], ["L2.H0", 0.006], ["L1.H2", 0.003], ["others", 0.002]].map(([n, v]) => [n, v, n === "others" ? "≤ 0" : "+" + v.toFixed(2)]).map((r) => (r[0] === "others" ? ["11 more heads", 0, "≤ 0.01"] : r)), 0.4, (n) => n.startsWith("L0"));
 MiniGPT.load().then((m) => {
   model = m;
   const max = Math.max(...Object.entries(m.info.damage).filter(([k]) => k.includes("H")).map(([, v]) => v));
-  $("heads").innerHTML = Array.from({ length: m.cfg.n_layer }, (_, l) => `<div class="lay"><button class="all" data-l="${l}">Layer ${l}</button>${Array.from({ length: m.cfg.n_head }, (_, h) => { const p = `L${l}.H${h}`; return `<button data-p="${p}" style="--h:${Math.round(Math.sqrt(Math.max(0, m.info.damage[p]) / max) * 100)}%">Head ${h}</button>`; }).join("")}</div>`).join("");
-  $("heads").onclick = (e) => { const p = e.target.dataset.p, l = e.target.dataset.l; if (l) { const all = Array.from({ length: m.cfg.n_head }, (_, h) => `L${l}.H${h}`), off = all.every((n) => n in cut); for (const n of all) if (off) delete cut[n]; else cut[n] = 0; return refresh(); } if (!p) return; if (p in cut) delete cut[p]; else cut[p] = 0; refresh(); };
+  $("heads").innerHTML = Array.from({ length: m.cfg.n_layer }, (_, l) => `<div class="lay"><span><b style="font-weight:400">Layer </b>${l}</span>${Array.from({ length: m.cfg.n_head }, (_, h) => { const p = `L${l}.H${h}`; return `<button data-p="${p}" style="--h:${Math.round(Math.sqrt(Math.max(0, m.info.damage[p]) / max) * 100)}%">Head ${h}</button>`; }).join("")}</div>`).join("");
+  $("heads").onclick = (e) => { const p = e.target.dataset.p; if (!p) return; if (p in cut) delete cut[p]; else cut[p] = 0; refresh(); };
   $("seed").disabled = false;
   $("seed").onclick = () => { seed = (Math.random() * 1e9) | 0; healthy = text({}); refresh(); };
   $("heal").onclick = () => { for (const k in cut) delete cut[k]; refresh(); };
-  for (let h = 0; h < m.cfg.n_head; h++) cut[`L0.H${h}`] = 0;
-  healthy = text({}); origin(m); refresh();
+  const worst = Object.entries(m.info.damage).filter(([k]) => k.includes("H")).sort((a, b) => b[1] - a[1])[0][0];
+  cut[worst] = 0; healthy = text({}); origin(m); refresh();
 }).catch((e) => ($("dmg").textContent = e.message));
 }

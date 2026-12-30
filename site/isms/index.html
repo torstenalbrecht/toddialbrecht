@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sample ISMS</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A sample information security management system to ISO/IEC 27001 with scripts that check part of its rules.">
+<!-- nosemgrep: missing-integrity -- our own address, nothing is loaded from it -->
+<link rel="canonical" href="https://torstenalbrecht.com/isms/"><meta property="og:url" content="https://torstenalbrecht.com/isms/">
+<meta property="og:title" content="Sample ISMS"><meta property="og:description" content="A sample information security management system to ISO/IEC 27001 with scripts that check part of its rules.">
+<!-- nosemgrep: missing-integrity -- built-in picture, nothing is loaded -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4d3f'/%3E%3Cg fill='%23f4cf5e'%3E%3Crect x='14' y='14' width='16' height='16' rx='4'/%3E%3Crect x='34' y='34' width='16' height='16' rx='4'/%3E%3C/g%3E%3Cg fill='%23fff'%3E%3Crect x='34' y='14' width='16' height='16' rx='4'/%3E%3Crect x='14' y='34' width='16' height='16' rx='4'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<style>
+@font-face{font-family:"Instrument Sans";src:url(fonts/instrument-sans.woff2) format("woff2");font-weight:200 900;font-display:swap}
+:root{--display:"Instrument Sans",Figtree,system-ui,sans-serif;--codeink:#f2f4fa;--field:#1d4d3f;--on:#fff;--accent:#f4cf5e;--onaccent:#2d2400;--mark:light-dark(#1d6b55,#7fd1b5);--bg:light-dark(#fff,#0f1b17);--ink:light-dark(#14302a,#e9f5f0);--soft:light-dark(#e3f0eb,#1a2c26);--line:light-dark(#bdd8ce,#365249);--code:light-dark(#14302a,#07100d)}
+</style>
+</head>
+<body>
+<nav><b>Sample ISMS</b><a href="#how">How it works</a><a href="#run">Try it</a><a href="https://gitlab.com/torstenalbrecht/security/isms">GitLab</a></nav>
+<style>
+[data-v][aria-pressed=true]{background:var(--field);color:var(--on);border-color:var(--field)}.mx{display:grid;grid-template-columns:22px repeat(5,minmax(0,1fr));gap:4px}.mx>div{min-height:58px;border-radius:5px;display:flex;flex-wrap:wrap;gap:3px;align-content:center;justify-content:center;padding:3px}.mx .ax{background:none;min-height:0;font-size:14px;font-weight:600}
+.lo{background:light-dark(#dcefe3,#1d3f31)}.mi{background:light-dark(#fdf0c4,#4d421a)}.hi{background:light-dark(#f9d3ca,#5a2a20)}
+.mx button{min-height:28px;padding:2px 6px;font-size:14px;border:1px solid var(--ink);border-radius:4px;background:var(--bg)}.mx button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.chain{display:grid;gap:0;margin:0;padding:0;list-style:none}.chain li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:4px 18px;padding:12px 0;border-top:1px solid var(--line)}.chain b{font-size:15px}.chain ul{margin:0;padding:0;list-style:none}.tag{font-size:14px;border-radius:4px;padding:1px 8px;background:var(--soft);white-space:nowrap}
+.sw{height:26px;display:flex;border-radius:5px;overflow:hidden;margin:8px 0 10px}.sw i{display:block}
+@media(max-width:560px){.chain li{grid-template-columns:minmax(0,1fr)}.mx>div{min-height:50px}.mx button{font-size:13px;padding:1px 3px}}
+</style>
+<header class="band field hero"><div class="in">
+<div><h1>Security rules you can follow to the end</h1>
+<p class="lede">A complete sample of an information security management system to ISO/IEC 27001:2022, for a small software company. With scripts that check part of its rules on real systems.</p>
+<p class="lede">Pick a risk and follow it: which controls answer it, what is still to be done, and what remains.</p>
+<div class="row"><a class="btn go" href="#how">How it hangs together</a><a class="btn" href="https://gitlab.com/torstenalbrecht/security/isms">Source on GitLab</a></div></div>
+<div class="panel"><div class="row" role="group" aria-label="View"><button data-v="0">Before measures</button><button data-v="1">After measures</button></div>
+<p class="small" style="margin:12px 0 6px">Impact upwards, likelihood to the right</p><div class="mx" id="mx"></div>
+<h3 id="rn" style="margin:18px 0 8px"></h3><ol class="chain" id="chain"></ol>
+<p class="note">Sample Software GmbH and all its risks, dates and decisions are fictional. The table is the register from the repository.</p></div>
+</div></header>
+
+<section class="band" id="how"><div class="in">
+<div class="head"><h2>One thread through the whole system</h2><p>Example: “One customer sees another customer’s data.” The same sentence can be followed from the risk to the decision.</p></div>
+<ol class="flow">
+<li><h3>Risk</h3><p>Likelihood 3, impact 5, value 15. That is high and has to be treated at once.</p><code>R-08</code></li>
+<li><h3>Controls</h3><p>Four of the 93 controls in Annex A answer it, from access restriction to separate environments.</p><code>8.3, 8.26, 8.29, 8.31</code></li>
+<li><h3>Rule</h3><p>Every database query is bound to one customer, and the database enforces it even if the app makes a mistake.</p><code>policies/02-access.md</code></li>
+<li><h3>Check</h3><p>User A asks for a record of user B by its number. Expected: refused, no content. Four more tests follow.</p><code>B-1 to B-5</code></li>
+<li><h3>Measure</h3><p>An external penetration test that concentrates on exactly this.</p><code>M-02</code></li>
+<li><h3>Decision</h3><p>Management looks at the result and decides whether the remaining risk is acceptable.</p><code>management review</code></li></ol></div></section>
+
+<section class="band soft"><div class="in"><div class="head"><h2>What is inside</h2><p>For a small company without the goal of certification, the first three are enough.</p></div>
+<div class="two"><table><tr><th style="width:34%">Core</th><td>Scope, policy, roles, risk method, objectives</td></tr><tr><th>Policies</th><td>Twelve short ones, from devices to incidents</td></tr><tr><th>Registers</th><td>Assets, risks, measures, suppliers, legal requirements and controls</td></tr><tr><th>Extended</th><td>Audit, management review and corrections, for certification</td></tr></table>
+<div class="panel"><h3>93 controls, honestly marked</h3><div class="sw" aria-hidden="true"><i style="width:80.6%;background:var(--mark)"></i><i style="width:15.1%;background:var(--accent)"></i><i style="width:2.2%;background:#c2563c"></i><i style="width:2.1%;background:var(--line)"></i></div><p style="margin:0">75 implemented, 14 partial, 2 planned, 2 not applicable. A sample in which everything is finished would teach nothing.</p></div></div></div></section>
+
+<section class="band"><div class="in"><div class="head"><h2>Scripts that check, but do not attack</h2><p>They only read. They exploit nothing, guess no passwords and create no load.</p></div>
+<table><tr><th style="width:22%">From outside</th><td>Encryption, certificates and the DNS records that protect email</td></tr><tr><th>Web and API</th><td>Headers, cookies, accidentally exposed files, error messages, open descriptions</td></tr><tr><th>SOAP services</th><td>Transport, public interface descriptions, error messages that reveal too much</td></tr><tr><th>Servers</th><td>SSH, firewall, services, updates, containers</td></tr><tr><th>Code</th><td>Secrets in the repository, container files, images used in the pipeline</td></tr></table>
+<div class="two" style="margin-top:36px"><div><h3>No permission, no test</h3><p>Nothing starts without an authorisation number, a valid period and a list of allowed systems. A dry run shows beforehand what would be checked. This prevents accidents, it does not replace the written permission.</p></div><div><h3>Practise first</h3><p>A small practice server comes with the project, in a weak and a clean version. So you can see that the scripts find real weaknesses and stay quiet when there are none.</p></div></div></div></section>
+
+<section class="band soft"><div class="in two"><h2>A sample, not a shortcut</h2><ul class="plain"><li>Do not copy the risk values. Assess your own with the people responsible.</li><li>Mark a control as implemented only if you can prove it.</li><li>Errors in permissions and business logic are not found by scripts. The manual test plan covers those.</li><li>The text of the standard is not included. The control titles are short forms of our own. This is not legal advice.</li></ul></div></section>
+
+<section class="band field" id="run"><div class="in two"><div><h2>Try it</h2><p>Python 3.11 or later is enough. The first command looks for contradictions between registers, policies and scripts. The others test the weak practice server on your own computer.</p></div>
+<pre>git clone https://gitlab.com/torstenalbrecht/security/isms.git
+cd isms
+python3 tools/isms_check.py
+
+cd pentest
+python3 lab/target.py --mode unsafe &amp;
+python3 -m checks --scope lab/scope.lab.toml \
+  external web api webservice
+kill %1</pre></div></section>
+
+<footer><div class="in"><p>A project by <a href="../">Torsten Albrecht</a>. More projects:</p><a href="../aliasd/">aliasd</a><a href="../custody/">Custody</a><a href="../assay/">Assay</a><a href="../witch-monitor/">witch-monitor</a><a href="../groove/">Groove</a><a href="../twofold/">Twofold</a><a href="../mini-llm/">mini·llm</a><a href="../quakebot/">quakebot</a><a href="../minecraft-llm-agent/">minecraft-llm-agent</a><p style="margin-top:14px"><a href="../impressum.html">Legal notice (Impressum)</a> &nbsp; <a href="../datenschutz.html">Privacy (Datenschutz)</a></p></div></footer>
+<script src="app.js"></script>
+</body>
+</html>

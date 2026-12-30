@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>aliasd</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="An email alias service for your own server: one address per website, replies included, and a complete mail server if you want one.">
+<!-- nosemgrep: missing-integrity -- our own address, nothing is loaded from it -->
+<link rel="canonical" href="https://torstenalbrecht.com/aliasd/"><meta property="og:url" content="https://torstenalbrecht.com/aliasd/">
+<meta property="og:title" content="aliasd"><meta property="og:description" content="An email alias service for your own server: one address per website, replies included, and a complete mail server if you want one.">
+<!-- nosemgrep: missing-integrity -- built-in picture, nothing is loaded -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234f2460'/%3E%3Cg fill='%23a6ecc6'%3E%3Crect x='14' y='14' width='16' height='16' rx='4'/%3E%3Crect x='34' y='34' width='16' height='16' rx='4'/%3E%3C/g%3E%3Cg fill='%23fff'%3E%3Crect x='34' y='14' width='16' height='16' rx='4'/%3E%3Crect x='14' y='34' width='16' height='16' rx='4'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<style>
+@font-face{font-family:"Schibsted Grotesk";src:url(fonts/schibsted-grotesk.woff2) format("woff2");font-weight:200 900;font-display:swap}
+:root{--display:"Schibsted Grotesk",Figtree,system-ui,sans-serif;--codeink:#f2f4fa;--field:#4f2460;--on:#fff;--accent:#a6ecc6;--onaccent:#0f3322;--mark:light-dark(#7a3a94,#d3a2e8);--bg:light-dark(#fff,#1a0f20);--ink:light-dark(#2b1435,#f6ecfa);--soft:light-dark(#f3e8f7,#2b1935);--line:light-dark(#dcc6e4,#523860);--code:light-dark(#2b1435,#0f0813)}
+</style>
+</head>
+<body>
+<nav><b>aliasd</b><a href="#how">How it works</a><a href="#run">Try it</a><a href="https://gitlab.com/privacy-and-activism/aliasd">GitLab</a></nav>
+<style>
+.mails{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:14px}
+.mail{background:var(--soft);border-radius:4px 4px 10px 10px;padding:16px;font:14px/1.6 ui-monospace,Menlo,Consolas,monospace;position:relative;border-top:14px solid var(--mark)}
+.mail b{display:block;font:700 15px var(--display);margin-bottom:8px}.mail div{overflow-wrap:anywhere;margin-bottom:5px}.mail span{opacity:.7}.mail del{opacity:.55}.mail mark{background:var(--accent);color:var(--onaccent);padding:1px 3px;border-radius:3px}
+.gate{display:flex;gap:12px;align-items:center;font-weight:600;margin-top:14px;min-height:52px}.gate i{width:14px;height:14px;border-radius:50%;background:#2e9e6b;flex:none}.gate.no i{background:#d1453b}
+.tabs button[aria-pressed=true]{background:var(--field);color:var(--on);border-color:var(--field)}
+@media(max-width:620px){.mails{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band field hero"><div class="in">
+<div><h1>Give every website its own address</h1>
+<p class="lede">aliasd is an email alias service for your own server. Shops, forums and newsletters get an alias. Your real address stays yours, even when you reply.</p>
+<p class="lede">Send a mail through it and compare both sides.</p>
+<div class="row"><a class="btn go" href="#how">How it works</a><a class="btn" href="https://gitlab.com/privacy-and-activism/aliasd">Source on GitLab</a></div></div>
+<div class="panel">
+<div class="row"><label class="small" for="site" style="flex:1">You sign up at<input type="text" id="site" value="shop.example" maxlength="40" spellcheck="false"></label><button id="new" style="align-self:end">New alias</button></div>
+<p class="small mono" id="alias" style="margin:10px 0 14px;overflow-wrap:anywhere"></p>
+<div class="row tabs" role="group" aria-label="What happens"><button data-m="forward">They write to you</button><button data-m="reply">You reply</button><button data-m="forged">Someone forges a reply</button></div>
+<label class="small row" style="margin-top:10px"><input type="checkbox" id="off"> Alias switched off</label>
+<div class="gate" id="gate" role="status"><i></i><span id="verdict"></span></div>
+<div class="mails"><div class="mail" id="in"></div><div class="mail" id="out"></div></div>
+<p class="note">Simulated in your browser with example domains. The rewriting follows aliasd’s rules.</p></div>
+</div></header>
+
+<section class="band" id="how"><div class="in">
+<div class="head"><h2>How a mail travels</h2><p>Postfix does what it does best, receiving and sending. aliasd sits in between and rewrites the envelope, the headers and, where needed, the text.</p></div>
+<ol class="flow">
+<li><h3>Refuse early</h3><p>Postfix asks aliasd’s database whether the address exists. Unknown, deleted and disabled aliases are rejected before the mail is accepted. So no bounces ever go to strangers.</p><code>at RCPT TO</code></li>
+<li><h3>Create a reverse alias</h3><p>Every sender gets a contact with a random address of its own. Your mail program shows who wrote, but a reply goes to aliasd first.</p><code>ra+16 characters@…</code></li>
+<li><h3>Rewrite everything that replies</h3><p>Not only the sender: Reply-To, other recipients and the unsubscribe address are replaced as well. “Reply all” and “unsubscribe” stay behind the alias.</p><code>From, Reply-To, To, Cc</code></li>
+<li><h3>Encrypt, if you like</h3><p>With a PGP key per mailbox, body and attachments are encrypted before they leave your server. The subject stays readable.</p><code>PGP/MIME, RFC 3156</code></li>
+<li><h3>Check your reply</h3><p>A reply must come from a verified mailbox of the alias owner and carry a valid DKIM signature of that domain. A forged one is dropped and logged.</p><code>aligned DKIM</code></li>
+<li><h3>Send as the alias</h3><p>Only a short list of headers survives. Your provider, your IP address and your message ID disappear, and your address is replaced in quoted text too.</p><code>header whitelist</code></li></ol></div></section>
+
+<section class="band soft"><div class="in">
+<div class="head"><h2>Start small or run the whole mail server</h2><p>The same project covers both. You can begin next to an existing Postfix and grow later.</p></div>
+<div class="two"><div class="panel"><h3>Alias service</h3><p>Runs next to your Postfix. Web interface in English and German, REST API, logins with password and TOTP or passkeys.</p><ul class="plain"><li>Import from SimpleLogin, including reverse aliases and API keys</li><li>Deleted aliases are never handed out again</li><li>API keys with narrow rights and an expiry date</li></ul></div>
+<div class="panel"><h3>All-in-one mail server</h3><p>One container adds mailboxes, IMAP, a spam filter and a resolver, next to PostgreSQL and Redis.</p><ul class="plain"><li>DNS records and certificates set up through Cloudflare</li><li>Mail encrypted on disk, app passwords per device</li><li>Import from Stalwart, including the mail itself</li></ul></div></div></div></section>
+
+<section class="band"><div class="in two"><div><h2>Where you create aliases</h2><table>
+<tr><th style="width:36%">Browser extension</th><td>Firefox and Chrome. One click creates an alias for the current site and fills it in.</td></tr>
+<tr><th>Bitwarden</th><td>As a forwarding service in the username generator. aliasd speaks the interfaces of addy.io and SimpleLogin.</td></tr>
+<tr><th>Web and API</th><td>For everything else, including new conversations that you start yourself.</td></tr></table></div>
+<div><h2>What it does not do</h2><ul class="plain"><li>No catch-all and no aliases that appear on first use.</li><li>Refused replies and bounces show up in the log, not as a notification.</li><li>Mail needs a public IP address and port 25. A tunnel is not enough for that.</li><li>1Password offers no place to plug in your own alias service.</li></ul></div></div></section>
+
+<section class="band field" id="run"><div class="in two"><div><h2>Run it</h2><p>One command checks the whole setup and tells you what to fix. The project is free software under AGPL-3.0.</p></div>
+<pre>git clone https://gitlab.com/privacy-and-activism/aliasd.git
+cd aliasd
+cp .env.example .env     # host name, passwords, login
+docker compose -f docker-compose.allinone.yml \
+  up -d --build
+docker compose -f docker-compose.allinone.yml \
+  exec aliasd aliasd doctor</pre></div></section>
+
+<footer><div class="in"><p>A project by <a href="../">Torsten Albrecht</a>. More projects:</p><a href="../custody/">Custody</a><a href="../assay/">Assay</a><a href="../witch-monitor/">witch-monitor</a><a href="../groove/">Groove</a><a href="../twofold/">Twofold</a><a href="../isms/">Sample ISMS</a><a href="../mini-llm/">mini·llm</a><a href="../quakebot/">quakebot</a><a href="../minecraft-llm-agent/">minecraft-llm-agent</a><p style="margin-top:14px"><a href="../impressum.html">Legal notice (Impressum)</a> &nbsp; <a href="../datenschutz.html">Privacy (Datenschutz)</a></p></div></footer>
+<script src="app.js"></script>
+</body>
+</html>

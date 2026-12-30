@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Groove</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A lean Spotify player for the desktop: tidy playlists, your own files and listening statistics that stay on your computer.">
+<!-- nosemgrep: missing-integrity -- our own address, nothing is loaded from it -->
+<link rel="canonical" href="https://torstenalbrecht.com/groove/"><meta property="og:url" content="https://torstenalbrecht.com/groove/">
+<meta property="og:title" content="Groove"><meta property="og:description" content="A lean Spotify player for the desktop: tidy playlists, your own files and listening statistics that stay on your computer.">
+<!-- nosemgrep: missing-integrity -- built-in picture, nothing is loaded -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b8164f'/%3E%3Cg fill='%23ffe14d'%3E%3Crect x='14' y='14' width='16' height='16' rx='4'/%3E%3Crect x='34' y='34' width='16' height='16' rx='4'/%3E%3C/g%3E%3Cg fill='%23fff'%3E%3Crect x='34' y='14' width='16' height='16' rx='4'/%3E%3Crect x='14' y='34' width='16' height='16' rx='4'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<style>
+@font-face{font-family:"Hanken Grotesk";src:url(fonts/hanken-grotesk.woff2) format("woff2");font-weight:200 900;font-display:swap}
+:root{--display:"Hanken Grotesk",Figtree,system-ui,sans-serif;--codeink:#f2f4fa;--field:#b8164f;--on:#fff;--accent:#ffe14d;--onaccent:#3a1024;--mark:light-dark(#b8164f,#ff8db1);--bg:light-dark(#fff,#200d18);--ink:light-dark(#35101f,#fdeef4);--soft:light-dark(#fde8ef,#341a28);--line:light-dark(#efc4d3,#5e3547);--code:light-dark(#35101f,#12060d)}
+</style>
+</head>
+<body>
+<nav><b>Groove</b><a href="#how">How it works</a><a href="#run">Try it</a><a href="https://gitlab.com/torstenalbrecht/apps/groove">GitLab</a></nav>
+<style>
+.hero{position:relative;overflow:hidden}.disc{position:absolute;width:min(760px,96vw);aspect-ratio:1;left:-190px;bottom:-330px;border-radius:50%;background:radial-gradient(circle,var(--accent) 0 3%,#1c0b18 3% 3.6%,#ff7aa2 3.6% 17%,#1c0b18 17% 18%,transparent 18%),repeating-radial-gradient(circle,#2a1024 0 3px,#1c0b18 3px 6px);opacity:.55}.hero .in{position:relative}
+.list{list-style:none;margin:12px 0;padding:0;position:relative}.list li{display:grid;grid-template-columns:28px minmax(0,1.5fr) minmax(0,1fr) 48px;gap:10px;align-items:center;padding:0 10px;height:42px;border-radius:6px;font-size:15.5px;transition:transform .45s,background .3s}.list li:nth-child(odd){background:var(--soft)}.list span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.list span:last-child,.list span:first-child{font-variant-numeric:tabular-nums;opacity:.8}.list li.dup{outline:2px solid var(--mark);outline-offset:-2px}.list li.mv{background:var(--accent);color:var(--onaccent)}
+.hrs{display:flex;align-items:flex-end;gap:4px;height:170px}.hrs i{flex:1;background:var(--mark);border-radius:3px 3px 0 0;min-height:2px}
+@media(max-width:560px){.list li{grid-template-columns:22px minmax(0,1.4fr) minmax(0,1fr) 42px;gap:7px;padding:0 6px;font-size:14.5px}}
+</style>
+<header class="band field hero"><div class="disc" aria-hidden="true"></div><div class="in">
+<div><h1>Your music, and nothing else</h1>
+<p class="lede">Groove is a lean Spotify player for the desktop. No podcasts, no audiobooks, no recommendations. In return, playlists that can be tidied up and statistics that stay on your computer.</p>
+<p class="lede">Here is a messy playlist. Clean it up.</p>
+<div class="row"><a class="btn go" href="#how">What it can do</a><a class="btn" href="https://gitlab.com/torstenalbrecht/apps/groove">Source on GitLab</a></div></div>
+<div class="panel"><div class="row"><button class="go" id="dup">Find duplicates</button><button id="title">Sort by title</button><button id="artist">Sort by artist</button><button id="len">Sort by length</button><button id="mix">Shuffle</button></div>
+<ol class="list" id="list"></ol><p id="say" role="status" style="margin:0;font-weight:600;min-height:3.2em"></p>
+<p class="note">Invented songs. Duplicate search and the plan for sorting follow Groove’s own code.</p></div>
+</div></header>
+
+<section class="band" id="how"><div class="in">
+<div class="head"><h2>Playlists you can trust again</h2><p>Spotify’s interface has two traps: deleting a song removes every copy of it, and replacing a list resets the date each song was added. Groove works around both.</p></div>
+<ol class="flow">
+<li><h3>Find real duplicates</h3><p>The same song, the same recording, or the same title and artist at nearly the same length. A remaster counts as a duplicate, a live version does not.</p><code>at most 3 seconds apart</code></li>
+<li><h3>Sort with few moves</h3><p>Groove works out which songs can stay where they are and moves only the rest. Dates and local files are preserved.</p><code>longest increasing run</code></li>
+<li><h3>Put back what must stay</h3><p>If you delete one of two copies, Spotify deletes both. Groove adds the other one again at its old place. It then carries today’s date.</p><code>remove, then add</code></li>
+<li><h3>Back up first</h3><p>Before every removal, sorting and deletion, Groove saves the playlist. You can restore it as a new one.</p><code>SQLite on your computer</code></li></ol></div></section>
+
+<section class="band soft"><div class="in"><div class="head"><h2>Statistics that belong to you</h2><p>What counts is the time you actually heard. A song counts as played after 30 seconds.</p></div>
+<div class="two"><div class="panel"><h3>Listening time by hour</h3><div class="hrs" id="hrs" aria-hidden="true"></div><div class="row small" style="justify-content:space-between"><span>0:00</span><span>6:00</span><span>12:00</span><span>18:00</span><span>23:00</span></div><p class="note">Sample data. Groove also shows days, months, years, records and a searchable history.</p></div>
+<ul class="plain"><li>Top songs, artists and albums for a week, a month, a year or all time.</li><li>Bring your past with you: Groove reads the full history that Spotify sends you on request, and data from your_spotify. Overlaps are not counted twice.</li><li>IP addresses, countries and devices in that export are thrown away.</li><li>Everything lives in one file on your computer. Switch it off or delete it whenever you like.</li></ul></div></div></section>
+
+<section class="band"><div class="in two"><div><h2>Your own files, too</h2><p>MP3, FLAC, M4A, OGG Vorbis, WAV and AIFF play without a network connection and without signing in. They mix with Spotify songs in one queue.</p>
+<h3>Quiet by design</h3><p>While you type, Groove searches only your computer. Spotify is asked when you press Enter. Groove sends no usage data of its own.</p></div>
+<div><h2>What you should know first</h2><ul class="plain"><li>You need Spotify Premium for Spotify’s music. The sound comes from Soloist, Spotify’s own player without a window.</li><li>That player runs on Macs with Apple silicon and on Linux. Groove cannot set it up on Windows or Intel Macs.</li><li>Each version of Soloist expires after 90 days. Groove reminds you, and one click updates it.</li><li>There can be a short pause between songs. Media keys do not work yet. The interface is in German.</li></ul></div></div></section>
+
+<section class="band field" id="run"><div class="in two"><div><h2>Try it</h2><p>The demo needs no account, plays no sound and uses made-up music. You need Rust 1.92 or later. MIT licence.</p><p class="small">Groove is not a Spotify product and is not affiliated with Spotify.</p></div>
+<pre>git clone https://gitlab.com/torstenalbrecht/apps/groove.git
+cd groove
+# look around without an account
+cargo run --features demo -- --demo
+# for real
+cargo run --release --locked</pre></div></section>
+
+<footer><div class="in"><p>A project by <a href="../">Torsten Albrecht</a>. More projects:</p><a href="../aliasd/">aliasd</a><a href="../custody/">Custody</a><a href="../assay/">Assay</a><a href="../witch-monitor/">witch-monitor</a><a href="../twofold/">Twofold</a><a href="../isms/">Sample ISMS</a><a href="../mini-llm/">mini·llm</a><a href="../quakebot/">quakebot</a><a href="../minecraft-llm-agent/">minecraft-llm-agent</a><p style="margin-top:14px"><a href="../impressum.html">Legal notice (Impressum)</a> &nbsp; <a href="../datenschutz.html">Privacy (Datenschutz)</a></p></div></footer>
+<script src="app.js"></script>
+</body>
+</html>

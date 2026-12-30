@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Custody</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Saves public posts on X as evidence: several sources, compared with each other and sealed with checksums.">
+<!-- nosemgrep: missing-integrity -- our own address, nothing is loaded from it -->
+<link rel="canonical" href="https://torstenalbrecht.com/custody/"><meta property="og:url" content="https://torstenalbrecht.com/custody/">
+<meta property="og:title" content="Custody"><meta property="og:description" content="Saves public posts on X as evidence: several sources, compared with each other and sealed with checksums.">
+<!-- nosemgrep: missing-integrity -- built-in picture, nothing is loaded -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f6f8f'/%3E%3Cg fill='%23ffd27a'%3E%3Crect x='14' y='14' width='16' height='16' rx='4'/%3E%3Crect x='34' y='34' width='16' height='16' rx='4'/%3E%3C/g%3E%3Cg fill='%23fff'%3E%3Crect x='34' y='14' width='16' height='16' rx='4'/%3E%3Crect x='14' y='34' width='16' height='16' rx='4'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<style>
+@font-face{font-family:"Archivo";src:url(fonts/archivo.woff2) format("woff2");font-weight:200 900;font-display:swap}
+:root{--display:"Archivo",Figtree,system-ui,sans-serif;--codeink:#f2f4fa;--field:#2f6f8f;--on:#fff;--accent:#ffd27a;--onaccent:#3a2600;--mark:light-dark(#2f6f8f,#86c5e2);--bg:light-dark(#fff,#121820);--ink:light-dark(#1d2430,#e9eff5);--soft:light-dark(#e6eff4,#1d2935);--line:light-dark(#c3d3dd,#3b4d5c);--code:light-dark(#1d2430,#0b0f15)}
+</style>
+</head>
+<body>
+<nav><b>Custody</b><a href="#how">How it works</a><a href="#run">Try it</a><a href="https://gitlab.com/privacy-and-activism/custody">GitLab</a></nav>
+<style>
+.srcs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.src{background:var(--soft);border-radius:8px;padding:12px}.src b{font-size:15px}.src textarea{height:92px;font:14px/1.45 ui-monospace,Menlo,monospace;resize:vertical;padding:8px;margin-top:4px}.src input{font-size:16px;padding:6px 8px;width:100px}
+#flags{min-height:58px;margin:12px 0;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}#flags span{border-radius:5px;padding:5px 10px;font:14px ui-monospace,Menlo,monospace;background:#b3302a;color:#fff}#flags .ok{background:#4e7f2f}
+#man{font:13.5px/1.7 ui-monospace,Menlo,monospace}#man div{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:10px}#man .bad{color:var(--red);font-weight:700}#man span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+:root{--red:light-dark(#b3302a,#ff9a92)}
+@media(max-width:560px){.srcs{grid-template-columns:minmax(0,1fr)}#man div{grid-template-columns:minmax(0,1fr);gap:0;margin-bottom:6px}}
+</style>
+<header class="band field hero"><div class="in">
+<div><h1>Secure a post before it disappears</h1>
+<p class="lede">Custody saves public posts on X as evidence. It asks several sources, compares their answers and seals everything with checksums, so that a later change is noticed.</p>
+<p class="lede">Try to cheat: change a source, seal the package, change it again.</p>
+<div class="row"><a class="btn go" href="#how">How a capture works</a><a class="btn" href="https://crisisindata.org/custody/">Get Custody</a><a class="btn" href="https://gitlab.com/privacy-and-activism/custody">Source on GitLab</a></div></div>
+<div class="panel"><div class="srcs" id="srcs"></div><div id="flags" role="status"></div>
+<div class="row"><button class="go" id="seal">Seal the package</button><button id="verify" disabled>Verify integrity</button><button id="again" disabled>Start over</button></div>
+<p id="say" style="margin:14px 0 8px;font-weight:600;min-height:1.6em"></p><div id="man"></div>
+<p class="note">Invented post and account. Comparison and SHA-256 checksums are really computed in your browser, by Custody’s rules.</p></div>
+</div></header>
+
+<section class="band" id="how"><div class="in">
+<div class="head"><h2>How a capture works</h2><p>You paste one link or many. No X account, no API key and no database are needed. Every capture is a plain folder.</p></div>
+<ol class="flow">
+<li><h3>Ask four sources</h3><p>The embed service of X, two independent mirrors and the page itself. If one fails, that is recorded, and the capture goes on.</p><code>syndication, fxtwitter, vxtwitter, x_page</code></li>
+<li><h3>Keep the raw answers</h3><p>Each response is stored byte for byte, with address, status, time and relevant headers. Everything else is derived from these files.</p><code>sources/</code></li>
+<li><h3>Compare them</h3><p>Text, author, time, number of pictures and counters. Small differences in likes or views are normal and tolerated: up to 5, or 2 percent.</p><code>text_differs_between_sources</code></li>
+<li><h3>Save pictures and videos</h3><p>Photos in original size, videos in the best quality. Text recognition makes writing in pictures searchable, marked as derived.</p><code>media/, ocr.txt</code></li>
+<li><h3>Seal it</h3><p>The manifest lists the SHA-256 checksum of every file. A final checksum covers the manifest. Change one character anywhere, and it no longer matches.</p><code>manifest.json, manifest.sha256</code></li>
+<li><h3>Hand it over</h3><p>A ZIP with a readable record as web page and PDF. Anyone can check it with standard tools, without Custody.</p><code>sha256sum -c SHA256SUMS</code></li></ol></div></section>
+
+<section class="band soft"><div class="in"><div class="head"><h2>Three ways to use it</h2><p>The package format is the same everywhere, so one version can check what another has saved.</p></div>
+<table><tr><th style="width:26%">Firefox extension</th><td>A button on every post. The package is built in the browser and lands in your downloads. No server involved.</td></tr>
+<tr><th>Desktop app</th><td>With archive, search and tags, for Windows, macOS and Linux. No terminal needed.</td></tr>
+<tr><th>Server</th><td>For teams and automatic monitoring, with an API. In the mode without storage, each package can be downloaded once and is then deleted.</td></tr></table></div></section>
+
+<section class="band"><div class="in two"><div><h2>What it proves, and what not</h2><ul class="plain"><li>A checksum shows that the package has not changed since it was sealed. It does not show that the post was true.</li><li>It is your own capture, not a notary’s. To make the time hold up, store the final checksum somewhere else, for example with a timestamp service.</li><li>The sources are unofficial and can change or block access at any time.</li><li>Private and deleted posts are out of reach.</li></ul></div>
+<div><h2>What it is for</h2><p>Disinformation, hate speech, threats and statements of public interest. Not for watching private individuals.</p><p>Whoever runs Custody stores other people’s personal data. That needs a purpose, a legal basis, access control and a date for deletion.</p></div></div></section>
+
+<section class="band field" id="run"><div class="in two"><div><h2>Run it</h2><p>The web interface has no login of its own. Put one in front before you make it reachable. Free software under AGPL-3.0.</p></div>
+<pre>git clone https://gitlab.com/privacy-and-activism/custody.git
+cd custody
+docker compose up -d --build
+# http://127.0.0.1:8077</pre></div></section>
+
+<footer><div class="in"><p>A project by <a href="../">Torsten Albrecht</a>. More projects:</p><a href="../aliasd/">aliasd</a><a href="../assay/">Assay</a><a href="../witch-monitor/">witch-monitor</a><a href="../groove/">Groove</a><a href="../twofold/">Twofold</a><a href="../isms/">Sample ISMS</a><a href="../mini-llm/">mini·llm</a><a href="../quakebot/">quakebot</a><a href="../minecraft-llm-agent/">minecraft-llm-agent</a><p style="margin-top:14px"><a href="../impressum.html">Legal notice (Impressum)</a> &nbsp; <a href="../datenschutz.html">Privacy (Datenschutz)</a></p></div></footer>
+<script src="app.js"></script>
+</body>
+</html>
