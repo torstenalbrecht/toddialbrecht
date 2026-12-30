@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Werewolf Arena</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Language models play Werewolf against each other. Read what they say, what they only think, and who is lying.">
+<!-- nosemgrep: missing-integrity -- our own address, nothing is loaded from it -->
+<link rel="canonical" href="https://torstenalbrecht.com/werewolf-arena/"><meta property="og:url" content="https://torstenalbrecht.com/werewolf-arena/">
+<meta property="og:title" content="Werewolf Arena"><meta property="og:description" content="Language models play Werewolf against each other. Read what they say, what they only think, and who is lying.">
+<!-- nosemgrep: missing-integrity -- built-in picture, nothing is loaded -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d2c5b'/%3E%3Cg fill='%23ffbe4d'%3E%3Crect x='14' y='14' width='16' height='16' rx='4'/%3E%3Crect x='34' y='34' width='16' height='16' rx='4'/%3E%3C/g%3E%3Cg fill='%23fff'%3E%3Crect x='34' y='14' width='16' height='16' rx='4'/%3E%3Crect x='14' y='34' width='16' height='16' rx='4'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<style>
+@font-face{font-family:"Newsreader";src:url(fonts/newsreader.woff2) format("woff2");font-weight:200 900;font-display:swap}
+:root{--display:"Newsreader",Figtree,system-ui,sans-serif;--codeink:#f2f4fa;--field:#1d2c5b;--on:#fff;--accent:#ffbe4d;--onaccent:#1b2247;--mark:light-dark(#23407c,#a9bdf5);--bg:light-dark(#fff,#0f1730);--ink:light-dark(#17233f,#eef1fb);--soft:light-dark(#e4eef5,#1b2648);--line:light-dark(#bccfdd,#435283);--code:light-dark(#142046,#080d1e);--bad:light-dark(#b3261e,#ff9d8a)}
+</style>
+</head>
+<body>
+<nav><b>Werewolf Arena</b><a href="#how">How it works</a><a href="#run">Try it</a><a href="https://gitlab.com/torstenalbrecht/ai-lab/werewolf-arena">GitLab</a></nav>
+<style>
+.hero .in{grid-template-columns:minmax(0,1fr) minmax(0,1.55fr)}
+.who{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.who button{display:grid;justify-items:center;gap:2px;padding:8px 2px;border:2px solid var(--line);font-size:15px;min-height:88px;align-content:start}.who svg{width:38px;height:38px}.who small{font-weight:500;font-size:13px;min-height:1.4em}
+.who .roof{fill:none;stroke:currentColor;stroke-width:3;stroke-linejoin:round}.who .win{fill:#ffbe4d}.who button[aria-pressed=true]{border-color:var(--bad);background:var(--soft)}.who .out{opacity:.55}.who .out .win{fill:none}.who .out span{text-decoration:line-through}.who .wolf .win{fill:var(--bad)}.who .wolf small{color:var(--bad)}.who button:disabled{opacity:1}.who .out:disabled{opacity:.55}
+.bad{color:var(--bad);font-weight:700}
+#talk{list-style:none;margin:14px 0;padding:0;height:390px;overflow-y:auto}#talk li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px 22px;padding:11px 0;border-top:1px solid var(--line)}#talk li>b{grid-column:1/-1}#talk em{font:500 18px/1.4 Newsreader,Georgia,serif}#talk .ev{display:block;font-weight:600}#talk small{display:block;font-size:14px}
+#talk.open li{grid-template-columns:minmax(0,1fr)}
+.names{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.names button[aria-pressed=true]{background:var(--mark);border-color:var(--mark);color:var(--bg)}
+#prompt{max-height:560px;overflow:auto;white-space:pre-wrap;margin:0;font-size:13.5px}#prompt mark{background:#ffbe4d;color:#2b1d00;border-radius:3px;padding:1px 3px}
+@media(max-width:1000px){.hero .in{grid-template-columns:minmax(0,1fr)}}@media(max-width:560px){.who{grid-template-columns:repeat(4,minmax(0,1fr))}#talk li{grid-template-columns:minmax(0,1fr)}#talk em{padding-left:14px}}
+</style>
+<header class="band field hero"><div class="in">
+<div><h1>Watch language models lie to each other</h1>
+<p class="lede">In Werewolf Arena, several language models play the party game Werewolf. You read what they say aloud, and next to it what they only think.</p>
+<p class="lede">Try it with bots. Two of these seven are werewolves. Follow the talk, mark your suspects, then look into their heads.</p>
+<div class="row"><a class="btn go" href="#secrets">Who knows what?</a><a class="btn" href="https://gitlab.com/torstenalbrecht/ai-lab/werewolf-arena">Source on GitLab</a></div></div>
+<div class="panel"><div class="who" id="who"></div>
+<ol id="talk" class="open" tabindex="0" aria-label="The game so far"></ol>
+<div class="row"><button class="go" id="next">Next</button><button id="all">To the end</button><button id="show" aria-pressed="false">Show thoughts</button><button id="new">New game</button></div>
+<p id="say" role="status" class="small" style="margin:12px 0 0;min-height:3em;max-width:none"></p>
+<p class="note">No language model runs on this page. Simple bots play here with ready-made sentences, but by the real rules and code of the project.</p></div>
+</div></header>
+
+<section class="band" id="how"><div class="in">
+<div class="head"><h2>From night to night</h2><p>Every seat can have a different model: a local one, Claude, or a bot. The arena is the game master, and it trusts nobody.</p></div>
+<ol class="flow">
+<li><h3>Night</h3><p>The werewolves agree on a victim. The seer looks at one player. The witch can heal once and poison once.</p><code>hunt, inspect, brew</code></li>
+<li><h3>Talk</h3><p>Everyone speaks and hears everyone else. Whoever claims a role or a result also states it in a field of its own.</p><code>claim_role, claim_result</code></li>
+<li><h3>Suspect</h3><p>Every player secretly rates all others from 0 to 100. That shows whether the village is getting closer to the truth.</p><code>"Ben": 80</code></li>
+<li><h3>Vote</h3><p>All decide without knowing the other votes. The player with the most votes is out, and the role is shown.</p><code>a tie removes nobody</code></li></ol></div></section>
+
+<section class="band soft" id="secrets"><div class="in"><div class="head"><h2>Who knows what?</h2><p>Each model gets its own prompt, built only from what this player may know. Choose someone and read theirs, for the game above at the point where you are. Careful: it gives away the role.</p></div>
+<div class="names" id="names"></div>
+<div class="two"><pre id="prompt" tabindex="0" aria-label="Prompt of the chosen player"></pre>
+<div><h3 id="pt"></h3><p id="pd"></p><h3>Nobody can cheat</h3><ul class="plain"><li>An automatic test plays 40 games and checks that no prompt contains a thought of someone else, or anything about the pack or the seer’s results that this player must not see.</li><li>Speeches are cut to one line and quoted. So nobody can write a fake line into the record.</li><li>A broken answer gets a second try. An illegal move is replaced by a random legal one and marked.</li></ul></div></div></div></section>
+
+<section class="band"><div class="in two"><div><h2>What counts as a lie</h2><p>The arena compares claims about roles and results with the truth. A mark means that this player knew better.</p><p>Lies that are only in the text of a speech are not marked. For those you have the thought right beside it.</p><p>A thought is what the model writes when asked for its private reasoning. It is not a view into the network, and it does not have to be the real cause of a move.</p></div>
+<div><h2>What a game can tell</h2><p>With bots only, the werewolves win about 46 % of games with seven players. So neither side has a big advantage there.</p><p>Luck, roles and the other players decide a lot. Ten games are entertaining, but they are not a ranking. For comparisons, the arena can play many games in a row and counts, for each model:</p><ul class="plain"><li>wins as werewolf and as villager</li><li>votes that hit a werewolf</li><li>proven lies</li><li>moves that had to be replaced</li></ul></div></div></section>
+
+<section class="band field" id="run"><div class="in two"><div><h2>Try it</h2><p>You need Node 20.12 or later and at least one model: a local one through Ollama, Claude, or any server that speaks the OpenAI format. There are no other dependencies.</p><p>A game with seven players takes about 50 answers. With local models, start with the same one on every seat.</p></div>
+<pre>git clone https://gitlab.com/torstenalbrecht/ai-lab/werewolf-arena.git
+cd werewolf-arena
+cp models.example.json models.json
+cp .env.example .env
+npm start
+# open http://localhost:8020
+
+# compare models over many games
+npm run series -- --games 20 --models qwen,llama,bot</pre></div></section>
+
+<footer><div class="in"><p>A project by <a href="../">Torsten Albrecht</a>. More projects:</p><a href="../tentacle-agent/">Tentacle Agent</a><a href="../mini-llm/">mini·llm</a><a href="../mini-llm-surgery/">mini·llm surgery</a><a href="../mini-llm-kiosk/">mini·llm kiosk</a><a href="../mini-llm-doom/">mini·llm doom</a><a href="../minecraft-llm-agent/">minecraft-llm-agent</a><a href="../quakebot/">quakebot</a><p style="margin-top:14px"><a href="../impressum.html">Legal notice (Impressum)</a> &nbsp; <a href="../datenschutz.html">Privacy (Datenschutz)</a></p></div></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

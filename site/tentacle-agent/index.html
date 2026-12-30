@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tentacle Agent</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A language model plays adventure games. Play the bewitched dwarf mine yourself and see what the model would read at every step.">
+<!-- nosemgrep: missing-integrity -- our own address, nothing is loaded from it -->
+<link rel="canonical" href="https://torstenalbrecht.com/tentacle-agent/"><meta property="og:url" content="https://torstenalbrecht.com/tentacle-agent/">
+<meta property="og:title" content="Tentacle Agent"><meta property="og:description" content="A language model plays adventure games. Play the bewitched dwarf mine yourself and see what the model would read at every step.">
+<!-- nosemgrep: missing-integrity -- built-in picture, nothing is loaded -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234a3277'/%3E%3Cg fill='%23a4dd67'%3E%3Crect x='14' y='14' width='16' height='16' rx='4'/%3E%3Crect x='34' y='34' width='16' height='16' rx='4'/%3E%3C/g%3E%3Cg fill='%23fff'%3E%3Crect x='34' y='14' width='16' height='16' rx='4'/%3E%3Crect x='14' y='34' width='16' height='16' rx='4'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<style>
+@font-face{font-family:"Outfit";src:url(fonts/outfit.woff2) format("woff2");font-weight:200 900;font-display:swap}
+:root{--display:"Outfit",Figtree,system-ui,sans-serif;--codeink:#f2f4fa;--field:#4a3277;--on:#fff;--accent:#a4dd67;--onaccent:#1c2c0a;--mark:light-dark(#4a3277,#b9e986);--bg:light-dark(#fff,#1a102b);--ink:light-dark(#2a1b45,#f3eefb);--soft:light-dark(#efeaf8,#291b42);--line:light-dark(#cfc4e4,#51407a);--code:light-dark(#23163d,#0e0819)}
+</style>
+</head>
+<body>
+<nav><b>Tentacle Agent</b><a href="#how">How it works</a><a href="#run">Try it</a><a href="https://gitlab.com/torstenalbrecht/ai-lab/tentacle-agent">GitLab</a></nav>
+<style>
+.hero .in{grid-template-columns:minmax(0,1fr) minmax(0,1.75fr)}
+#scene{display:block;width:100%;border-radius:10px;background:#35224f}
+.txt{min-height:4.9em;margin:12px 0 10px;max-width:none}.txt b{display:block}
+.keys{display:grid;grid-template-columns:62px minmax(0,1fr);gap:8px 10px;align-items:start}.keys>span{font-size:14.5px;padding-top:9px}.keys .row{gap:6px}
+.keys button{min-height:38px;padding:5px 12px;font-size:15px;border-width:1px;border-color:var(--line)}.keys button[aria-pressed=true]{background:var(--mark);border-color:var(--mark);color:var(--bg)}
+.lamps{display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin-top:12px;font-size:14.5px}.lamps i{width:16px;height:16px;border-radius:50%;border:2px solid var(--line)}.lamps i.on{background:#ffc83d;border-color:#b67d00}.lamps span{margin-left:6px}
+.room{transition:opacity .5s;opacity:.6}.room.here{opacity:1}.label{font:600 15px Figtree,sans-serif;fill:#fff;text-anchor:middle;paint-order:stroke;stroke:#23163d;stroke-width:4px;stroke-linejoin:round}.zzz{font:700 22px Outfit,sans-serif;fill:#fff}
+.glow{fill:#ffe9a3;opacity:0}.glow.on{opacity:.4}.dwarf{transition:transform .7s ease-in-out,opacity .4s}.dwarf.active .glow{opacity:.32}.dwarf.far{opacity:.55}.labels,.people{pointer-events:none}.pick{cursor:pointer}.pick:hover{filter:brightness(1.18)}
+.dance{animation:dance .7s ease-in-out infinite alternate}@keyframes dance{from{transform:rotate(-7deg)}to{transform:rotate(7deg) translateY(-5px)}}
+#prompt{max-height:560px;overflow:auto;white-space:pre-wrap;margin:0;font-size:13.5px}#prompt mark{background:#a4dd67;color:#1c2c0a;border-radius:3px;padding:1px 3px}
+.aid{display:grid;grid-template-columns:24px minmax(0,1fr);gap:2px 12px;padding:14px 0;border-top:1px solid var(--line);cursor:pointer}.aid input{width:22px;height:22px;margin:2px 0;accent-color:var(--mark)}.aid span{grid-column:2}
+.race{display:grid;gap:14px;margin-top:8px}.race div{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr) 40px;gap:12px;align-items:center}.race i{display:block;height:26px;background:var(--mark);border-radius:0 5px 5px 0}.race b{font-variant-numeric:tabular-nums}
+@media(max-width:1000px){.hero .in{grid-template-columns:minmax(0,1fr)}.label{font-size:20px}}@media(max-width:560px){.race div{grid-template-columns:minmax(0,1fr) 40px}.race span{grid-column:1/-1}.keys{grid-template-columns:minmax(0,1fr);gap:4px}}
+</style>
+<header class="band field hero"><div class="in">
+<div><h1>A language model gets stuck in an adventure</h1>
+<p class="lede">Tentacle Agent lets a language model play adventure games and shows what it thinks, what it wants and what it writes down. Here it is not speed that counts, but a plan.</p>
+<p class="lede">Your turn first. Three dwarves, three bewitched levels, one lift. Can you repair the spell?</p>
+<div class="row"><a class="btn go" href="#prompt-box">See it through the model’s eyes</a><a class="btn" href="https://gitlab.com/torstenalbrecht/ai-lab/tentacle-agent">Source on GitLab</a></div></div>
+<div class="panel"><svg id="scene" viewBox="0 0 1000 712" role="group" aria-label="Cross-section of the mine"></svg>
+<p class="txt" id="txt" role="status"></p>
+<div class="keys"><span>Action</span><div class="row" id="verbs"></div><span>Here</span><div class="row" id="here"></div><span>Bag</span><div class="row" id="bag"></div><span>Play as</span><div class="row" id="people"></div></div>
+<div class="lamps" id="lamps"></div>
+<div class="row" style="margin-top:14px"><button id="hint">Show me the next step</button><button id="again">Start again</button></div></div>
+</div></header>
+
+<section class="band" id="how"><div class="in">
+<div class="head"><h2>One step, over and over</h2><p>A model forgets everything between two answers. So the program has to put together what it needs to know, every single time.</p></div>
+<ol class="flow">
+<li><h3>Describe the scene</h3><p>Who am I, where am I, what do I see, what do I carry? No solution and no hint about things that are still hidden.</p><code>things, ways, bag</code></li>
+<li><h3>Add the memory</h3><p>The last 12 steps, the open goals, the notebook and the list of what did not work.</p><code>goals, notes, tried</code></li>
+<li><h3>Let the model decide</h3><p>It answers with a thought, new goals, perhaps a note, and exactly one action.</p><code>{"verb": "use", …}</code></li>
+<li><h3>Check and carry out</h3><p>The game accepts only what is possible here. An unusable answer costs a step.</p><code>valid, changed</code></li></ol></div></section>
+
+<section class="band soft" id="prompt-box"><div class="in"><div class="head"><h2>What the model would read right now</h2><p>This is the real prompt for the game above, at the point where you are. Make a move, and it changes.</p></div>
+<div class="two"><div><h3>What is each aid worth?</h3><p>All three can be switched off, so you can measure how much a model plays worse without them.</p>
+<label class="aid"><input type="checkbox" value="goals" checked><b>Open goals</b><span>Written by the model, anew in every step. Without them it easily forgets why it came here.</span></label>
+<label class="aid"><input type="checkbox" value="notebook" checked><b>Notebook</b><span>One fact at a time, chosen by the model. When it holds more than 40, the model condenses it.</span></label>
+<label class="aid"><input type="checkbox" value="tried" checked><b>Tried without effect</b><span>Kept by the program. It stops the model from running into the same wall again.</span></label>
+<p class="note">There is no model on this page. Goals and notes in the example are filled in by a simple rule, everything else is real.</p></div>
+<pre id="prompt" tabindex="0" aria-label="Prompt for the current situation"></pre></div></div></section>
+
+<section class="band"><div class="in two"><div><h2>Trying everything is not enough</h2><p>What one dwarf needs, another one finds, and a third has to change it on the way. A player without a model, which always does what it has tried least, shows how far one gets without understanding.</p>
+<p>That is the line a language model has to beat.</p></div>
+<div><h3>Milestones reached, out of 12</h3><div class="race">
+<div><span>Trying, 100 steps</span><i data-w="1.5"></i><b>1.5</b></div><div><span>Trying, 200 steps</span><i data-w="2.1"></i><b>2.1</b></div><div><span>Trying, 1000 steps</span><i data-w="5"></i><b>5.0</b></div><div><span>With a plan, 57 steps</span><i data-w="12"></i><b>12</b></div></div>
+<p class="note">Averages of 40 games. Results of language models are not in here yet.</p></div></div></section>
+
+<section class="band soft"><div class="in two"><div><h2>Zork and its relatives</h2><p>The agent also plays classic text adventures through the interpreter dfrotz. It types commands such as <code>open mailbox</code>, and the score of the game shows how far it gets.</p><p>Microsoft released Zork I to III under the MIT licence in 2025, so you can start with the original.</p></div>
+<div><h2>What the results can tell</h2><ul class="plain"><li>The mine was written for this project. A model released before it cannot know the solution.</li><li>Walkthroughs of Zork are all over the internet. A good score there may simply be memory.</li><li>A thought is what the model writes down. It does not have to be the real reason for its move.</li><li>The same model can play very differently twice. Compare several runs.</li></ul></div></div></section>
+
+<section class="band field" id="run"><div class="in two"><div><h2>Try it</h2><p>You need Node 20.12 or later and a model: a local one through Ollama, Claude, or any server that speaks the OpenAI format. There are no other dependencies.</p><p>Every run is saved and can be watched again step by step.</p></div>
+<pre>git clone https://gitlab.com/torstenalbrecht/ai-lab/tentacle-agent.git
+cd tentacle-agent
+cp models.example.json models.json
+cp .env.example .env
+npm start
+# open http://localhost:8021
+
+# what is the notebook worth?
+npm run series -- --models qwen --runs 5
+npm run series -- --models qwen --runs 5 --without notebook</pre></div></section>
+
+<footer><div class="in"><p>A project by <a href="../">Torsten Albrecht</a>. More projects:</p><a href="../werewolf-arena/">Werewolf Arena</a><a href="../mini-llm/">mini·llm</a><a href="../mini-llm-surgery/">mini·llm surgery</a><a href="../mini-llm-kiosk/">mini·llm kiosk</a><a href="../mini-llm-doom/">mini·llm doom</a><a href="../minecraft-llm-agent/">minecraft-llm-agent</a><a href="../quakebot/">quakebot</a><p style="margin-top:14px"><a href="../impressum.html">Legal notice (Impressum)</a> &nbsp; <a href="../datenschutz.html">Privacy (Datenschutz)</a></p></div></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
