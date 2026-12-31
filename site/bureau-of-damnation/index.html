@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bureau of Damnation</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="An endless colony sim with black humour, inspired by Dwarf Fortress. The afterlife is a government office, and you run it.">
+<link rel="canonical" href="https://torstenalbrecht.com/bureau-of-damnation/"><meta property="og:url" content="https://torstenalbrecht.com/bureau-of-damnation/">
+<meta property="og:title" content="Bureau of Damnation"><meta property="og:description" content="An endless colony sim with black humour, inspired by Dwarf Fortress. The afterlife is a government office, and you run it.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234a0d12'/%3E%3Cg fill='%23ff8a3d'%3E%3Crect x='14' y='12' width='36' height='6' rx='2'/%3E%3Crect x='17' y='22' width='30' height='6' rx='2'/%3E%3Crect x='20' y='32' width='24' height='6' rx='2'/%3E%3Crect x='23' y='42' width='18' height='6' rx='2'/%3E%3Crect x='27' y='52' width='10' height='4' rx='2'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<style>
+@font-face{font-family:"Hanken Grotesk";src:url(fonts/hanken-grotesk.woff2) format("woff2");font-weight:200 900;font-display:swap}
+:root{--display:"Hanken Grotesk",Figtree,system-ui,sans-serif;--codeink:#fbeee6;--field:#4a0d12;--on:#fff4ec;--accent:#ff8a3d;--onaccent:#2a0507;--mark:light-dark(#a3221b,#ff8a5c);--bg:light-dark(#fff,#160b0c);--ink:light-dark(#2a0f10,#f6e9e4);--soft:light-dark(#fbefe9,#241213);--line:light-dark(#ecc9bd,#4d2a29);--code:light-dark(#2a0f10,#0c0505)}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.stamp{display:inline-block;margin-top:18px;padding:6px 12px;border:2px solid var(--accent);border-radius:6px;color:var(--accent);font:700 14px/1.3 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;text-transform:uppercase;transform:rotate(-2deg)}
+.tower{list-style:none;margin:0;padding:0;display:grid;gap:5px;font:14px/1.3 ui-monospace,Menlo,Consolas,monospace}
+.tower li{display:grid;grid-template-columns:34px minmax(0,1fr) 22px;align-items:center;gap:10px;padding:7px 10px;border-radius:6px;background:var(--soft)}
+.tower li b{color:var(--mark)}
+.tower li i{font-style:normal;text-align:center;opacity:.6}
+.tower li.lift i{opacity:1;color:var(--mark)}
+.tower li.deep{background:none;border:1px dashed var(--line)}
+.views{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+.views>div{border-top:3px solid var(--mark);padding-top:12px}
+kbd{font:14px ui-monospace,Menlo,Consolas,monospace;padding:2px 7px;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;white-space:nowrap}
+@media(max-width:700px){.views{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<nav><b>Bureau of Damnation</b><a href="#game">The game</a><a href="#views">Two views</a><a href="#controls">Controls</a><a href="#status">Status</a></nav>
+
+<header class="band field hero"><div class="in">
+<div><h1>You have been appointed <em>Lord of Hell</em></h1>
+<p class="lede">You receive a throne, four kobolds, one bruiser and no training whatsoever.</p>
+<p class="lede">An endless colony sim with black humour, inspired by Dwarf Fortress. The afterlife is a government office, and you run it, one circle of Hell per floor. Your predecessor was moved upstairs, in several pieces.</p>
+<span class="stamp">In development</span></div>
+<div class="panel" aria-label="The tower, one floor per circle">
+<p class="small" style="margin-bottom:10px">Tower view · Head office, sub-basement</p>
+<ol class="tower">
+<li class="lift"><b>C1</b><span>Reception, throne room</span><i>▣</i></li>
+<li><b>C2</b><span>Soul Kitchen</span><i>│</i></li>
+<li><b>C3</b><span>Treasury</span><i>│</i></li>
+<li><b>C4</b><span>Rubble, being dug</span><i>│</i></li>
+<li><b>C5</b><span>Dungeon</span><i>│</i></li>
+<li><b>C6</b><span>Rubble, not yet dug</span><i>│</i></li>
+<li><b>C7</b><span>Rubble, not yet dug</span><i>│</i></li>
+<li><b>C8</b><span>Rubble, not yet dug</span><i>│</i></li>
+<li><b>C9</b><span>Head of department, still in office</span><i>│</i></li>
+<li class="deep"><b>C10</b><span>It keeps going</span><i>?</i></li>
+</ol>
+<p class="note">Illustration. Floors and rooms are examples.</p></div>
+</div></header>
+
+<section class="band" id="game"><div class="in">
+<div class="head"><h2>The game</h2><p>You cannot give anyone direct orders. You are only the boss.</p></div>
+<ol class="flow">
+<li><h3>Dig and build</h3><p>Kobolds clear rubble and set up 15 types of room, from the Soul Kitchen and the Treasury to the Dungeon.</p><code>15 room types</code></li>
+<li><h3>Nine circles</h3><p>Each has its own rules, a special building and a head of department who has to be removed from office. Below the ninth circle, it keeps going.</p><code>9 + ∞</code></li>
+<li><h3>Staff with character</h3><p>Demons have moods, vices and rivalries. The unhappy ones brawl, dip into the treasury or resign.</p><code>moods, vices, rivalries</code></li>
+<li><h3>Visitors</h3><p>Gold attracts treasure hunters, fame attracts heroes, construction noise wakes worse things, and the Heavenly Audit wants to see your books. Captured heroes are retrained using Form 66-B.</p><code>Form 66-B</code></li>
+<li><h3>Paperwork</h3><p>Head office sends directives with deadlines, and some matters need your personal decision.</p><code>directives</code></li>
+<li><h3>Masterpieces</h3><p>Now and then a demon is struck by inspiration and creates something unique. Heroes may steal it and come back with it.</p><code>unique items</code></li>
+<li><h3>No ending</h3><p>Lords fall, the office remains. A successor takes over, and the annals record everything.</p><code>annals</code></li>
+</ol></div></section>
+
+<section class="band soft" id="views"><div class="in">
+<div class="head"><h2>Two views</h2><p>The same Hell, seen from the side and from above.</p></div>
+<div class="views">
+<div><h3>Tower</h3><p>A cross-section with one floor per circle and a lift for the Lord of Hell.</p></div>
+<div><h3>Floor plan</h3><p>The same floor from above, for digging and building tile by tile.</p></div>
+</div></div></section>
+
+<section class="band" id="controls"><div class="in two">
+<div><h2>Controls</h2><p>Keyboard and mouse.</p></div>
+<table>
+<thead><tr><th>Input</th><th>Effect</th></tr></thead>
+<tbody>
+<tr><td><kbd>Space</kbd></td><td>pause</td></tr>
+<tr><td><kbd>1</kbd> to <kbd>0</kbd>, <kbd>Q</kbd> <kbd>E</kbd> <kbd>R</kbd> <kbd>T</kbd> <kbd>Z</kbd></td><td>pick a tool</td></tr>
+<tr><td><kbd>,</kbd> <kbd>.</kbd></td><td>switch circles</td></tr>
+<tr><td><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></td><td>move the view</td></tr>
+<tr><td>Mouse wheel</td><td>travel through the tower, zoom with <kbd>Ctrl</kbd></td></tr>
+</tbody></table>
+</div></section>
+
+<section class="band soft" id="status"><div class="in two">
+<div><h2>Status</h2><p>The game is in development and not yet playable here. The repository is private for now.</p></div>
+<ul class="plain">
+<li>Plain JavaScript that runs in the browser. A desktop app for macOS and Windows is part of the plan.</li>
+<li>In English and German.</li>
+<li>A code transfers a saved game between browser and desktop app.</li>
+</ul>
+</div></section>
+
+<footer><div class="in"><p>A project by <a href="../">Torsten Albrecht</a>. More projects:</p><a href="../aliasd/">aliasd</a><a href="../custody/">Custody</a><a href="../assay/">Assay</a><a href="../witch-monitor/">witch-monitor</a><a href="../groove/">Groove</a><a href="../twofold/">Twofold</a><a href="../isms/">Sample ISMS</a><a href="../mini-llm/">mini·llm</a><a href="../quakebot/">quakebot</a><a href="../minecraft-llm-agent/">minecraft-llm-agent</a><p style="margin-top:14px"><a href="../impressum.html">Legal notice (Impressum)</a> &nbsp; <a href="../datenschutz.html">Privacy (Datenschutz)</a></p></div></footer>
+</body>
+</html>
