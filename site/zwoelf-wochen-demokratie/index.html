@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Zwölf Wochen Demokratie</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A turn-based browser strategy game about defending a city's democracy in the twelve weeks before an election.">
+<link rel="canonical" href="https://torstenalbrecht.com/zwoelf-wochen-demokratie/"><meta property="og:url" content="https://torstenalbrecht.com/zwoelf-wochen-demokratie/">
+<meta property="og:title" content="Zwölf Wochen Demokratie"><meta property="og:description" content="A turn-based browser strategy game about defending a city's democracy in the twelve weeks before an election.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2312285c'/%3E%3Cg fill='%23ffd23f'%3E%3Crect x='10' y='12' width='13' height='18' rx='3'/%3E%3Crect x='26' y='12' width='13' height='18' rx='3'/%3E%3Crect x='42' y='12' width='13' height='18' rx='3' opacity='.55'/%3E%3Crect x='10' y='34' width='13' height='18' rx='3'/%3E%3Crect x='26' y='34' width='13' height='18' rx='3' opacity='.55'/%3E%3Crect x='42' y='34' width='13' height='18' rx='3' opacity='.25'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<style>
+@font-face{font-family:"Inter";src:url(fonts/inter.woff2) format("woff2");font-weight:200 900;font-display:swap}
+:root{--display:"Inter",Figtree,system-ui,sans-serif;--codeink:#eef3ff;--field:#12285c;--on:#fff;--accent:#ffd23f;--onaccent:#1a1600;--mark:light-dark(#1d4ed8,#8fb3ff);--bg:light-dark(#fff,#0d1424);--ink:light-dark(#101a33,#e9eefb);--soft:light-dark(#eef2fb,#16213a);--line:light-dark(#c9d3ec,#34436a);--code:light-dark(#101a33,#070b14)}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.week{display:flex;align-items:center;gap:12px;margin-bottom:14px;font:600 15px Figtree,system-ui,sans-serif}
+.week .track{flex:1;display:grid;grid-template-columns:repeat(12,1fr);gap:3px}
+.week .track i{height:8px;border-radius:2px;background:var(--line)}
+.week .track i.done{background:var(--mark)}
+.map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.map div{border-radius:10px;padding:14px 12px 12px;min-height:92px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;font:600 15px Figtree,system-ui,sans-serif}
+.map div span{font-weight:400;font-size:13.5px;opacity:.9}
+.map .d1{background:#1d6fd8}.map .d2{background:#2b8a3e}.map .d3{background:#c2410c}
+.map .d4{background:#7a5bb8}.map .d5{background:#8c9198}.map .d6{background:#5f6368}
+.facts dd{color:var(--ink)}
+@media(max-width:520px){.map{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<nav><b>Zwölf Wochen Demokratie</b><a href="#game">The game</a><a href="#play">Play it</a><a href="#privacy">Privacy</a><a href="https://gitlab.com/privacy-and-activism/zwoelf-wochen-demokratie">GitLab</a></nav>
+
+<header class="band field hero"><div class="in">
+<div><h1>Twelve weeks to <em>defend a city</em></h1>
+<p class="lede">A turn-based browser strategy game. In the twelve weeks before an election you lead a civic alliance against a fascist party.</p>
+<p class="lede">Check rumours, knock on doors, build alliances, protect people under threat and lead demonstrations through the streets in real time.</p>
+<div class="row" style="margin-top:22px"><a class="btn go" href="#game">The game</a><a class="btn" href="https://gitlab.com/privacy-and-activism/zwoelf-wochen-demokratie">Source on GitLab</a></div></div>
+<div class="panel" aria-label="Illustration of the city map">
+<div class="week"><span>Week 5 of 12</span><span class="track"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+<div class="map">
+<div class="d1">District 1<span>holding</span></div>
+<div class="d2">District 2<span>holding</span></div>
+<div class="d3">District 3<span>contested</span></div>
+<div class="d4">District 4<span>contested</span></div>
+<div class="d5">District 5<span>fading</span></div>
+<div class="d6">District 6<span>fading</span></div>
+</div>
+<p class="note">Illustration. As the far right gains influence, a district loses its colour.</p></div>
+</div></header>
+
+<section class="band" id="game"><div class="in">
+<div class="head"><h2>The game</h2><p>The city, the party, all people and all posts are fictional. The game itself is in German.</p></div>
+<dl class="facts" style="margin-bottom:36px">
+<div><dt>weeks until the election</dt><dd>12</dd></div>
+<div><dt>districts</dt><dd>6</dd></div>
+<div><dt>fact checks</dt><dd>28</dd></div>
+<div><dt>team members</dt><dd>5</dd></div>
+</dl>
+<ol class="flow">
+<li><h3>Six districts</h3><p>Their colours fade as the far right gains influence. Each has a real local problem to solve.</p><code>districts</code></li>
+<li><h3>28 fact checks</h3><p>Follow the leads. Some uncomfortable claims are true, some convenient ones are fake.</p><code>rumours</code></li>
+<li><h3>Five team members</h3><p>Each has strengths, a workload and a branching story.</p><code>team</code></li>
+<li><h3>Demonstrations in real time</h3><p>Recruit along the way, deal with provocateurs and road blocks, and make decisions on the march.</p><code>march.js</code></li>
+<li><h3>An opponent with a plan</h3><p>The party changes its strategy every four weeks and announces each move.</p><code>every 4 weeks</code></li>
+<li><h3>Synthesised sound</h3><p>All sound is made in the browser with Web Audio. There are no audio files.</p><code>sound.js</code></li>
+</ol>
+<p class="note">Three difficulty levels and automatic saves. Playable by keyboard, mouse and touch.</p></div></section>
+
+<section class="band soft" id="play"><div class="in two">
+<div><h2>Play it</h2><p>There is no build step and there are no runtime dependencies. Open <code>index.html</code> in a browser, or serve the folder.</p><p>The tests need Node.js 22 or newer and check that all content is complete and that the core rules hold.</p></div>
+<div><pre>npm start   # python3 -m http.server 8080
+npm test</pre>
+<p class="small">Any static web server works: copy <code>index.html</code>, <code>icon.svg</code>, <code>LICENSE</code>, <code>css/</code>, <code>js/</code> and <code>fonts/</code>.</p></div>
+</div></section>
+
+<section class="band" id="privacy"><div class="in two">
+<div><h2>No tracking</h2><p>The game makes no requests to other servers. Fonts are bundled. The saved game and the sound setting stay in your browser’s local storage.</p></div>
+<div><h2>Free software</h2><p>Code, texts and artwork are under the GNU Affero General Public License, version 3. If you change the game and let others play it over a network, you offer them the source code of your version.</p><p class="small">Fonts: Bowlby One and Atkinson Hyperlegible, under the SIL Open Font License 1.1.</p></div>
+</div></section>
+
+<footer><div class="in"><p>A project by <a href="../">Torsten Albrecht</a>. More projects:</p><a href="../aliasd/">aliasd</a><a href="../custody/">Custody</a><a href="../assay/">Assay</a><a href="../witch-monitor/">witch-monitor</a><a href="../bureau-of-damnation/">Bureau of Damnation</a><a href="../groove/">Groove</a><a href="../twofold/">Twofold</a><a href="../isms/">Sample ISMS</a><a href="../mini-llm/">mini·llm</a><a href="../quakebot/">quakebot</a><a href="../minecraft-llm-agent/">minecraft-llm-agent</a><p style="margin-top:14px"><a href="../impressum.html">Legal notice (Impressum)</a> &nbsp; <a href="../datenschutz.html">Privacy (Datenschutz)</a></p></div></footer>
+</body>
+</html>
